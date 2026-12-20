@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahindra Scorpio N diesel, Z6 to Z8L, compared for Bangalore (Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="car-deck.css">
+<style>
+:root{
+  --paper:#E1E7E8;      /* Oceanic, washed out */
+  --card:#EFF3F3;
+  --ink:#17231F;        /* Deep Forest, near black */
+  --slate:#4F5F5E;
+  --rule:#BCC8C8;
+  /* the trim ladder climbs from grey-green to forest; the ADAS Z8L breaks out in rust */
+  --z6:#97A39E;
+  --z8s:#6C8C7D;
+  --z8:#3D6B5B;
+  --z8t:#2A5B78;        /* Oceanic */
+  --z8l:#B4472D;
+  --z8l6:#6E2B1D;
+  --a:var(--z8); --b:var(--z8t); --c:var(--z8l);
+  --good:#2F6B45;
+  --bad:#A8322A;
+}
+#s1 .lede{color:#AEBDBA}
+.hero-car .glass.dim{fill:#304540}
+.hero-car .road{stroke:#40534F}
+.hero-car .lamp{fill:none;stroke:var(--z8l);stroke-width:6;stroke-linecap:round}
+.hero-car .drl{fill:none;stroke:#E6EFEC;stroke-width:4;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){
+  .hero-car .lamp,.hero-car .drl{stroke-dasharray:200;animation:draw 1.4s .3s both}
+  @keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+}
+.mtat td.gap{font-weight:750}
+.mtat td.muted{color:var(--slate)}
+.taxline{display:grid;gap:.45rem;margin:1rem 0 1.4rem}
+.taxline .row{display:grid;grid-template-columns:12rem 1fr 6rem;gap:.8rem;align-items:center;font-size:var(--step-1)}
+.taxline .track{position:relative;height:1.3rem;background:color-mix(in srgb,var(--rule) 55%,transparent);border-radius:2px}
+.taxline .dot{position:absolute;top:50%;width:.9rem;height:.9rem;border-radius:50%;background:var(--vc);transform:translate(-50%,-50%);border:2px solid var(--card)}
+.taxline .line{position:absolute;top:-.4rem;bottom:-.4rem;width:2px;background:var(--bad)}
+.taxline .over{color:var(--bad);font-weight:700}
+@media (max-width:640px){.taxline .row{grid-template-columns:7rem 1fr 4.5rem}}
+.dpf{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.dpf > div{background:var(--card);padding:1rem 1.2rem;border-top:6px solid var(--vc)}
+.dpf h3::before{counter-increment:s;content:counter(s) ". ";color:var(--slate)}
+@media (max-width:900px){.dpf{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1" aria-label="Title">
+ <div class="inner">
+  <svg class="hero-car" viewBox="0 0 900 300" role="img" aria-label="Side profile of the Mahindra Scorpio N">
+    <line class="road" x1="0" y1="270" x2="900" y2="270"/>
+    <path class="body" d="M96 226 L96 160 Q98 144 116 140 L250 126 L316 62 Q324 54 340 54 L736 54 Q760 54 766 76 L790 150 Q796 160 796 176 L796 226 Z"/>
+    <path class="glass dim" d="M334 72 L462 72 L462 124 L270 124 Z"/>
+    <path class="glass dim" d="M476 72 L596 72 L596 124 L476 124 Z"/>
+    <path class="glass dim" d="M610 72 L732 72 Q744 72 748 84 L760 124 L610 124 Z"/>
+    <line class="body" x1="96" y1="178" x2="796" y2="178"/>
+    <line class="body" x1="340" y1="44" x2="720" y2="44"/>
+    <path class="drl" d="M100 152 L130 148 L132 170"/>
+    <path class="lamp" d="M772 132 L792 146 L792 164"/>
+    <circle class="wheel" cx="226" cy="230" r="40"/><circle class="wheel" cx="226" cy="230" r="15"/>
+    <circle class="wheel" cx="660" cy="230" r="40"/><circle class="wheel" cx="660" cy="230" r="15"/>
+  </svg>
+  <h1>Which Scorpio N diesel should you buy in Bangalore?</h1>
+  <p class="lede">The facelifted Scorpio N diesel from Z6 to Z8L, in automatic and manual, plus the six-seat Z8L. Bangalore on-road prices, road tests, running costs, every difference between trims, and the DPF and AdBlue facts every city diesel owner needs. Prices as of 19 December 2026.</p>
+  <div class="hero-variants" id="heroVariants"></div>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="At a glance">
+ <div class="inner">
+  <h2>The five trims at a glance</h2>
+  <p class="lede">Prices shown are for the automatic. Every trim here gets the 175 PS diesel; only the Z2 and Z4 below them get the weaker 132 PS tune. Each step up adds equipment, and the big jumps are at the Z8S (safety), Z8T (comfort) and Z8L (ADAS).</p>
+  <div class="glance" id="glance"></div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="Bangalore on-road price">
+ <div class="inner">
+  <h2>What you actually pay in Bangalore</h2>
+  <p class="lede">The automatics, plus the six-seat Z8L. Manual prices are on the next slide.</p>
+  <div class="legend">
+    <span><i style="background:var(--slate)"></i>Insurance (1st year)</span>
+    <span><i style="background:var(--ink)"></i>Karnataka lifetime road tax and registration</span>
+    <span><i style="background:#8A9599"></i>TCS 1% (claimable against income tax)</span>
+  </div>
+  <div id="stacks"></div>
+  <div class="table-wrap" style="max-height:none">
+   <table class="wide"><thead data-heads="num" data-first="Bangalore breakup, automatic"></thead><tbody id="priceTable"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:.8rem">The 4WD automatics cost more again: Z8T 4WD AT ₹30.76 L and Z8L 7-seat 4WD AT ₹32.13 L on the road.</p>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="The road-tax line">
+ <div class="inner">
+  <h2>The ₹20 lakh road-tax line</h2>
+  <p class="lede">Karnataka charges about 19% road tax below ₹20 L ex-showroom and about 20.1% above it. The Z8S automatic sits just ₹1,005 under the line. One step up, the Z8 automatic crosses it.</p>
+  <div class="taxline" id="taxline"></div>
+  <div class="cols">
+   <div class="callout">
+    <h3>Z8S AT: the last automatic under the line</h3>
+    <p>At ₹19,98,995 ex-showroom it pays 18.97% road tax. The Z8 AT, ₹1.42 L dearer ex-showroom, pays 20.07%. That higher rate alone adds about ₹23.6k to the ₹1.99 L on-road gap between them.</p>
+   </div>
+   <div class="callout warn">
+    <h3>Watch for the January price rise</h3>
+    <p>Mahindra has announced increases of up to 3.5% from 1 January 2027. A rise of just ₹1,005 pushes the Z8S AT over the line and adds about ₹22k of road tax. If you want this car, book and get it invoiced in December.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Manual or automatic">
+ <div class="inner">
+  <h2>Manual or automatic?</h2>
+  <p class="lede">Every trim comes with either gearbox. The automatic costs ₹1.4–2.2 L more on the road, makes 30 Nm more torque, and on the Z8L is the only way to get stop-and-go adaptive cruise.</p>
+  <div class="table-wrap" style="max-height:none">
+   <table class="mtat">
+    <thead><tr><th>Trim (diesel, 2WD)</th><th class="num">Manual, on-road</th><th class="num">Automatic, on-road</th><th class="num">Automatic costs</th><th>Notes</th></tr></thead>
+    <tbody id="mtatTable"></tbody>
+   </table>
+  </div>
+  <div class="cols" style="margin-top:1rem">
+   <div>
+    <h3>What the automatic changes</h3>
+    <ul class="clean">
+     <li>6-speed torque converter (widely reported as Aisin) instead of a 6-speed manual. Both are front-engined, rear-wheel drive.</li>
+     <li>400 Nm at 1,750–2,750 rpm instead of 370 Nm at 1,500–3,000 rpm. Power is the same 175 PS.</li>
+     <li>Reviewers praise how smooth it is in town, and the light steering makes it easy to drive in traffic.</li>
+     <li>On the Z8L, adaptive cruise control is listed only with the automatic.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>When the manual makes sense</h3>
+    <ul class="clean">
+     <li>It is cheaper, and it can push a trim under the road-tax line: the Z8 manual is under ₹20 L, the Z8 automatic is not.</li>
+     <li>Owners report about 1 km/l better overall (15 against 14 km/l on CarWale), though no one has tested the manual.</li>
+     <li>Only if most of your driving is out of town. In Bangalore traffic, a heavy SUV with a clutch gets tiring fast.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="Engine and chassis">
+ <div class="inner">
+  <h2>Engine, gearbox and chassis</h2>
+  <div class="table-wrap" style="max-height:none">
+  <table>
+   <tbody>
+    <tr><th>Engine</th><td>2,198 cc mHawk 4-cylinder turbo-diesel, common-rail</td></tr>
+    <tr><th>Power</th><td>175 PS (172 bhp) at 3,500 rpm on Z6 and above</td></tr>
+    <tr><th>Torque</th><td>370 Nm at 1,500–3,000 rpm (manual); 400 Nm at 1,750–2,750 rpm (automatic)</td></tr>
+    <tr><th>Gearboxes</th><td>6-speed manual or 6-speed torque-converter automatic, both cable-shift</td></tr>
+    <tr><th>Drive modes</th><td>Zip, Zap and Zoom. Autocar found Zap and Zoom almost the same, with only 0.1 s between modes in its tests</td></tr>
+    <tr><th>Drive</th><td>Rear-wheel drive. 4WD (4Xplor, with low range, terrain modes and a locking differential) is available on Z8T and Z8L 7-seat, manual or automatic</td></tr>
+    <tr><th>Emissions hardware</th><td><strong>Diesel particulate filter and SCR with AdBlue</strong>, plus an oxidation catalyst (owner's manual). BS6 phase 2</td></tr>
+    <tr><th>Idle start-stop</th><td>Yes</td></tr>
+    <tr><th>Chassis</th><td>Ladder frame. Double wishbone front; multi-link solid-axle rear with Watt's linkage</td></tr>
+    <tr><th>Brakes, steering</th><td>Ventilated discs all round. Electric power steering, tilt adjustment only</td></tr>
+    <tr><th>Wheels and tyres</th><td>17-inch, 245/65 R17 on Z6, Z8S and Z8; 18-inch diamond-cut, 255/60 R18 on Z8T and Z8L</td></tr>
+    <tr><th>Dimensions</th><td>4,662 × 1,917 × 1,857 mm; 2,750 mm wheelbase</td></tr>
+    <tr><th>Ground clearance, wading</th><td>187 mm unladen; 500 mm wading depth</td></tr>
+    <tr><th>Boot</th><td>Room for a couple of soft bags with all seats up; 786 L with the third row folded. False floor for a flat load bay</td></tr>
+    <tr><th>Fuel tank</th><td>57 L, plus a separate AdBlue tank</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s7" aria-label="Performance and mileage">
+ <div class="inner">
+  <h2>Performance and mileage</h2>
+  <p class="lede">The diesel automatic has not changed mechanically since Autocar tested it in 2022. Nobody has tested the manual, and Mahindra does not publish an ARAI figure.</p>
+  <div class="cols">
+   <div class="chart" id="perfChart"></div>
+   <div class="chart" id="mileageChart"></div>
+  </div>
+  <div class="callout info" style="margin-top:1.5rem">
+   <p><strong>What to expect in Bangalore:</strong> one owner on the Outer Ring Road reports 10–11 km/l in heavy traffic and 16–17 km/l on the highway. Autocar's 2026 figure of 8.6 km/l in the city is the worst case. The 18-inch wheels on the Z8T and Z8L will cost a little more fuel.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s8" aria-label="Running cost calculator">
+ <div class="inner">
+  <h2>Running cost in Bangalore</h2>
+  <div class="calc">
+   <form onsubmit="return false">
+    <label for="km">Kilometres per year <output id="kmOut"></output></label>
+    <input type="range" id="km" min="5000" max="40000" step="1000" value="12000">
+    <label for="city">Share of city driving <output id="cityOut"></output></label>
+    <input type="range" id="city" min="0" max="100" step="5" value="70">
+    <label for="yrs">Years of ownership <output id="yrsOut"></output></label>
+    <input type="range" id="yrs" min="1" max="15" step="1" value="7">
+    <div class="pair">
+     <div><label for="pp">Petrol ₹/L</label><input type="number" id="pp" value="111.68" step="0.01" disabled title="Not used: these are all diesels"></div>
+     <div><label for="dp">Diesel ₹/L</label><input type="number" id="dp" value="99.56" step="0.01"></div>
+    </div>
+    <label>Mileage source</label>
+    <div class="seg-toggle" role="group" aria-label="Mileage source">
+     <button type="button" data-src="owner" aria-pressed="true">Bangalore owner</button>
+     <button type="button" data-src="autocar" aria-pressed="false">Autocar 2026</button>
+    </div>
+    <p class="note" style="margin-top:1rem">Diesel is the Bangalore rate on 19 Dec 2026. Owner: city 10.5, highway 16.5 km/l. Autocar: city 8.6, highway 11.7. The manual is assumed 7% better (CarWale owner averages); the 18-inch trims 2% worse. AdBlue and servicing are not included.</p>
+   </form>
+   <div>
+    <div class="table-wrap" style="max-height:none">
+     <table class="wide"><thead data-heads="num"></thead><tbody id="calcTable"></tbody></table>
+    </div>
+    <div class="cols" style="margin-top:1.4rem;gap:1.5rem">
+     <div><small>Z6 automatic over the Z6 manual: extra price, less fuel saved</small><div class="big" id="atCost"></div></div>
+     <div><small>Monthly diesel bill for the Z8S automatic</small><div class="big" id="z8sMonth"></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s9" aria-label="DPF and AdBlue in Bangalore">
+ <div class="inner">
+  <h2>DPF and AdBlue: what a Bangalore diesel owner must know</h2>
+  <p class="lede">Mahindra's own owner's manual says the particulate filter may not clean itself in heavy city traffic, on short trips or with long low-speed running. That describes most Bangalore driving.</p>
+  <div class="dpf">
+   <div style="--vc:var(--z8s)">
+    <h3>Prevent it</h3>
+    <ul class="clean">
+     <li>Every week or two, drive 20–30 minutes above 60 km/h: NICE Road, the airport road or the Mysore highway.</li>
+     <li>Avoid lots of 5-minute trips with a cold engine.</li>
+     <li>Use the correct low-ash engine oil, and change it every 5,000 km or 6 months under severe city use.</li>
+    </ul>
+   </div>
+   <div style="--vc:var(--z8t)">
+    <h3>When the DPF light comes on</h3>
+    <ul class="clean">
+     <li><strong>Steady light:</strong> drive 20–30 minutes above 60 km/h.</li>
+     <li><strong>Blinking light:</strong> run a "park regeneration" from the cluster menu. It can take up to 30 minutes, standing.</li>
+     <li><strong>With the engine (OBD) light:</strong> stop and call the dealer. Owners on Team-BHP have been towed in this state, including a Z8 at 10,000 km.</li>
+    </ul>
+   </div>
+   <div style="--vc:var(--z8l)">
+    <h3>Keep AdBlue topped up</h3>
+    <ul class="clean">
+     <li>The diesel uses SCR with AdBlue (diesel exhaust fluid, ISO 22241). If it runs out, the engine may not restart.</li>
+     <li>The minimum refill is 6 litres. One mostly-highway owner covered about 10,000 km on three-quarters of a tank.</li>
+     <li>Buy sealed AdBlue from a fuel station or the dealer, and never put it in the diesel tank.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="callout">
+   <p><strong>If your driving is mostly short city trips</strong>, the petrol Scorpio N is worth a look. It avoids the DPF and AdBlue entirely, at the cost of noticeably worse mileage.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s10" aria-label="What each step adds">
+ <div class="inner">
+  <h2>What each step adds</h2>
+  <p class="lede">Each step lists only what is new compared with the trim before it, and how much more it costs on the road as an automatic. Red lines show what you give up or still don't get.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="slide" id="s11" aria-label="Z8L: ADAS and six seats">
+ <div class="inner">
+  <h2>Z8L: ADAS, and six seats or seven</h2>
+  <div class="table-wrap" style="max-height:none">
+   <table class="wide"><thead data-heads data-first="Function"></thead><tbody id="adasTable"></tbody></table>
+  </div>
+  <div class="cols" style="margin-top:1rem">
+   <div>
+    <h3>Level 2 ADAS on the Z8L</h3>
+    <ul class="clean">
+     <li>Mahindra lists 10 functions: forward collision warning, automatic emergency braking, adaptive cruise with stop-and-go, Smart Pilot Assist (lane centring), lane departure warning, lane keep assist, traffic sign recognition, high-beam assist, speed limit assist and a front-vehicle start alert.</li>
+     <li>AEB also works when turning at junctions, at 10–30 km/h against oncoming traffic at 30–70 km/h.</li>
+     <li>The 540° camera adds a view under the car, plus a blind-view monitor in the cluster when you indicate.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Six seats or seven?</h3>
+    <ul class="clean">
+     <li>The 7-seater's middle row is a 60:40 bench; only the kerb-side part tumbles forward to reach the third row.</li>
+     <li>The 6-seater has two reclining captain chairs with armrests and a walkway between them.</li>
+     <li>Neither middle row slides. The third row is short on knee room and suits children.</li>
+     <li>The 6-seater costs ₹50,559 more on the road and comes only as a 2WD automatic.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s12" aria-label="Safety">
+ <div class="inner">
+  <h2>Crash safety</h2>
+  <div class="cols">
+   <div>
+    <p class="lede">Global NCAP gave the Scorpio N 5 stars for adults and 3 stars for children in 2022. It has not been tested by Bharat NCAP.</p>
+    <div class="chart" id="ncapChart"></div>
+   </div>
+   <div>
+    <h3>Score details</h3>
+    <ul class="clean">
+     <li>Frontal impact 12.3 points, side impact 16, side pole passed. Bodyshell and footwell stable; driver and passenger chest protection marginal.</li>
+     <li>Child dynamic test 24 of 24, but seat installation only 4.93 of 12 and vehicle assessment 0 of 13. Not every seat had a 3-point belt at the time.</li>
+    </ul>
+    <h3>Airbags: the Z6's weak spot</h3>
+    <p>The Z6 has only two airbags. Every trim from the Z8S up has six. For a ₹21–24 L car, that alone makes the Z8S the sensible starting point.</p>
+    <h3>Standard on all five</h3>
+    <ul class="clean">
+     <li>ESC, hill hold, hill descent control, four-wheel disc brakes, ISOFIX</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s13" aria-label="Full feature list">
+ <div class="inner">
+  <h2>Every feature, side by side</h2>
+  <div class="toolbar">
+   <label><input type="checkbox" id="diffOnly"> Show differences only <small>(press D)</small></label>
+   <input type="search" id="featSearch" placeholder="Search features, e.g. seat" aria-label="Search features">
+   <span class="note" id="featCount"></span>
+  </div>
+  <div class="table-wrap">
+   <table class="wide"><thead data-heads data-first="Feature"></thead><tbody id="matrix"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:.8rem">Automatic versions. Sources: CarDekho variant spec sheets, Autocar and Rushlane facelift launch reports, and the owner's manual. Rows that differ between trims are highlighted.</p>
+ </div>
+</section>
+
+<section class="slide" id="s14" aria-label="Ownership">
+ <div class="inner">
+  <h2>Living with it</h2>
+  <div class="cols">
+   <div>
+    <h3>Warranty and service</h3>
+    <ul class="clean">
+     <li>3 years with unlimited kilometres. The Shield extended plan goes up to 5 years or 1.5 lakh km.</li>
+     <li>Service every 10,000 km or 1 year; labour is free for the first three. Every 5,000 km or 6 months under severe city use.</li>
+     <li>About ₹48.9k of servicing to 50,000 km for a diesel manual (V3Cars). 4WD adds transfer-case and differential servicing.</li>
+    </ul>
+    <h3>Size in Bangalore</h3>
+    <ul class="clean">
+     <li>4.66 m long and 1.92 m wide: big for city parking. Only the Z8L has the 540° camera; the others have front and rear cameras, and reviewers rate the camera image as poor.</li>
+     <li>1.86 m tall plus roof rails, so most basements are fine.</li>
+     <li>Electronic parking brake with auto hold (Z8T and Z8L) helps on flyover ramps in stop-go traffic.</li>
+    </ul>
+    <h3>Buying</h3>
+    <ul class="clean">
+     <li>The waiting period is more than 2 months on every variant. Resale is strong: used ones average ₹18.3 L.</li>
+     <li>No Mahindra discount was found for December; aggregator platforms advertise up to ₹50k. Ask about year-end stock.</li>
+    </ul>
+    <h3>Colours</h3>
+    <div class="swatches">
+     <div class="swatch"><i style="background:#ECEDEB"></i>Everest White</div>
+     <div class="swatch"><i style="background:#5F6467"></i>Galaxy Grey</div>
+     <div class="swatch"><i style="background:#1E4E63"></i>Oceanic</div>
+     <div class="swatch"><i style="background:#17191A"></i>Stealth Black</div>
+     <div class="swatch"><i style="background:#2C3D33"></i>Deep Forest</div>
+    </div>
+   </div>
+   <div>
+    <h3>What owners and reviewers complain about</h3>
+    <ul class="clean">
+     <li>The DPF can clog in city use (see slide 9).</li>
+     <li>The rear is bouncy over low-speed bumps, and the body rolls in quick direction changes.</li>
+     <li>The diesel gets noisy above 3,000 rpm.</li>
+     <li>The third row is cramped, and the boot is tiny with it in use.</li>
+     <li>The steering adjusts for tilt only, and the camera image quality is poor.</li>
+     <li>City mileage is low.</li>
+     <li>Early recalls: a 2022 clutch-housing check on about 6,600 manuals, and 2024 wiring, alternator and steering-shaft checks on some 2023 automatics. Buy new, or check the history of a used one.</li>
+     <li>A viral 2023 sunroof-leak video was put down to misuse. The 2026 panoramic roof on the Z8L is new and has no ownership history yet.</li>
+    </ul>
+    <h3>What owners like</h3>
+    <ul class="clean">
+     <li>Effortless torque, a smooth automatic and real off-road ability, especially with 4WD.</li>
+     <li>Body roll and pitch far better controlled than the old Scorpio's.</li>
+     <li>Road presence and resale.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s15" aria-label="Verdict">
+ <div class="inner">
+  <h2>Which one to buy</h2>
+  <div class="verdict multi" id="verdicts"></div>
+ </div>
+</section>
+
+<section class="slide" id="s16" aria-label="Sources">
+ <div class="inner">
+  <h2>Sources and caveats</h2>
+  <p>Researched on 19 December 2026. A dealer quote overrides anything here.</p>
+  <ol class="sources">
+   <li>CarDekho variant spec sheets: <a href="https://www.cardekho.com/overview/Mahindra_Scorpio_N/Mahindra_Scorpio_N_Z6_Diesel_AT.htm">Z6 AT</a>, <a href="https://www.cardekho.com/overview/Mahindra_Scorpio_N/Mahindra_Scorpio_N_Z8S_Diesel_AT.htm">Z8S AT</a>, <a href="https://www.cardekho.com/overview/Mahindra_Scorpio_N/Mahindra_Scorpio_N_Z8_Diesel_AT.htm">Z8 AT</a>, <a href="https://www.cardekho.com/overview/Mahindra_Scorpio_N/Mahindra_Scorpio_N_Z8T_Diesel_AT.htm">Z8T AT</a>, <a href="https://www.cardekho.com/overview/Mahindra_Scorpio_N/Mahindra_Scorpio_N_Z8L_7-Seater_Diesel_AT.htm">Z8L 7-seat AT</a>, <a href="https://www.cardekho.com/overview/Mahindra_Scorpio_N/Mahindra_Scorpio_N_Z8L_6-Seater_Diesel_AT.htm">Z8L 6-seat AT</a>, and the matching manual pages</li>
+   <li><a href="https://www.cardekho.com/mahindra/scorpio-n/price-in-bangalore">CarDekho Bangalore on-road prices</a> and <a href="https://www.carwale.com/mahindra-cars/scorpio-n/price-in-bangalore/">CarWale Bangalore prices</a></li>
+   <li><a href="https://www.rushlane.com/2026-mahindra-scorpio-n-launch-price-rs-13-69-lakh-to-rs-25-49-lakh-12552472.html">Rushlane: 2026 facelift launch</a></li>
+   <li><a href="https://www.autocarindia.com/car-news/mahindra-scorpio-n-facelift-launched-at-rs-1369-lakh-440405">Autocar: facelift launch and prices</a></li>
+   <li><a href="https://www.autopunditz.com/post/2026-mahindra-scorpio-n-price-features-z8s-launch">Autopunditz: Z8S launch</a></li>
+   <li><a href="https://www.rushlane.com/mahindra-scorpio-n-adas-variant-launch-price-rs-21-35-l-new-z8t-trim-added-12525198.html">Rushlane: Z8T and ADAS (2025)</a></li>
+   <li><a href="https://www.autocarindia.com/car-reviews/2022-mahindra-scorpio-n-review-sting-in-the-tale-424800">Autocar 2022 review (tested figures)</a></li>
+   <li><a href="https://www.autocarindia.com/cars/mahindra/scorpio-n/mileage">Autocar mileage page</a></li>
+   <li><a href="https://www.carwale.com/mahindra-cars/scorpio/expert-reviews/living-with-mahindra-scorpio-n/">CarWale long-term review</a></li>
+   <li><a href="https://mvault-cloudfront.mahindra.com/2025/08/26/Owners-Manuals/Scorpio-N/Scorpio-N-Owners-Manual.html">Mahindra Scorpio N owner's manual (DPF, AdBlue, ADAS)</a></li>
+   <li><a href="https://www.globalncap.org/s/MahindraScorpio-N-2022-fact-sheet.pdf">Global NCAP factsheet (2022)</a></li>
+   <li><a href="https://www.ridenrepair.com/blog-details/mahindra-scorpio-n-service-cost-2026">Ride N Repair: service costs and recalls</a></li>
+   <li><a href="https://www.zigwheels.com/mahindra-cars/scorpio-n/z8t-diesel-at">ZigWheels Z8T diesel AT</a></li>
+  </ol>
+  <div class="callout warn">
+   <h3>Not verified, or sources disagree</h3>
+   <ul class="clean">
+    <li>Z6 wheels: Autocar says 17-inch steel with covers, CarDekho says alloys. Speaker count on Z6, Z8S and Z8: 4 (CarDekho) or 6 (Rushlane).</li>
+    <li>The automatic's supplier (Aisin), kerb weights, turning radius, braking distances and an ARAI mileage figure.</li>
+    <li>Manual-gearbox mileage: no test exists; the 7% advantage is from owner averages.</li>
+    <li>Recall details come from a secondary source.</li>
+    <li>Owner reliability threads on Team-BHP could only be read in search snippets.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<nav class="chrome" aria-label="Slide navigation">
+  <button type="button" id="prev" aria-label="Previous slide">Prev</button>
+  <select id="jump" aria-label="Jump to slide"></select>
+  <div class="bar" aria-hidden="true"><span id="progress"></span></div>
+  <span id="count"></span>
+  <button type="button" id="next" aria-label="Next slide">Next</button>
+</nav>
+
+<script src="car-deck.js"></script>
+<script>
+const CARS = priceBlock($('stacks'), $('priceTable'), [
+  {key:'z6',   name:'Z6 AT',          ex:1882348, rto:357199, ins:101811, tcs:18823},
+  {key:'z8s',  name:'Z8S AT',         ex:1998995, rto:379210, ins:106309, tcs:19989},
+  {key:'z8',   name:'Z8 AT',          ex:2140836, rto:429739, ins:111779, tcs:21408},
+  {key:'z8t',  name:'Z8T AT',         ex:2235145, rto:448581, ins:115415, tcs:22351},
+  {key:'z8l',  name:'Z8L 7-seat AT',  ex:2358998, rto:473327, ins:120191, tcs:23589},
+  {key:'z8l6', name:'Z8L 6-seat AT',  ex:2399498, rto:481419, ins:121753, tcs:23994},
+], true);
+const [Z6,Z8S,Z8,Z8T,Z8L,Z8L6] = CARS;
+const MT = {
+  z6:  {name:'Z6 MT',  ex:1717213, rto:326038, ins:95443,  tcs:17172},
+  z8s: {name:'Z8S MT', ex:1889160, rto:358484, ins:102073, tcs:18891},
+  z8:  {name:'Z8 MT',  ex:1986061, rto:376769, ins:105810, tcs:19860},
+  z8t: {name:'Z8T MT', ex:2065001, rto:414587, ins:108854, tcs:20650},
+  z8l: {name:'Z8L 7-seat MT', ex:2199001, rto:441360, ins:114022, tcs:21990},
+};
+Object.values(MT).forEach(m=>m.onroad=m.ex+m.rto+m.ins+m.tcs);
+heads(CARS);
+$('heroVariants').innerHTML = CARS.map(chip).join('');
+
+glance($('glance'), [
+  {...Z6,  spec:[['Airbags','2'],['Screen','8-inch, wired phone link'],['Lights','Halogen'],['Climate','Manual'],['Wheels','17-inch'],['Cameras','Rear']]},
+  {...Z8S, spec:[['Airbags','6'],['Screen','12.3-inch, wireless'],['Lights','LED projector'],['Climate','Manual'],['Wheels','17-inch diamond-cut'],['Cameras','Front and rear']]},
+  {...Z8,  spec:[['Airbags','6'],['Screen','12.3-inch, wireless'],['Lights','LED projector, auto'],['Climate','Dual-zone automatic'],['Wheels','17-inch'],['Cameras','Front and rear']]},
+  {...Z8T, spec:[['Airbags','6'],['Seats','Ventilated, powered driver'],['Audio','Sony 12-speaker'],['Climate','Dual-zone automatic'],['Wheels','18-inch'],['Cameras','Front and rear']]},
+  {...Z8L, spec:[['Airbags','6'],['ADAS','Level 2, 10 functions'],['Sunroof','Panoramic'],['Seats','7, or 6 with captain chairs'],['Wheels','18-inch'],['Cameras','540° with blind-view']]},
+]);
+
+/* tax line: every MT and AT, ex-showroom on a 17–25 L ruler */
+(function(){
+  const all = [
+    ['z6','Z6 MT',MT.z6],['z6','Z6 AT',Z6],['z8s','Z8S MT',MT.z8s],['z8s','Z8S AT',Z8S],['z8','Z8 MT',MT.z8],['z8','Z8 AT',Z8],
+    ['z8t','Z8T MT',MT.z8t],['z8t','Z8T AT',Z8T],['z8l','Z8L MT',MT.z8l],['z8l','Z8L AT',Z8L],['z8l6','Z8L 6-seat AT',Z8L6]];
+  const lo=1.7e6, hi=2.45e6, pos=v=>((v-lo)/(hi-lo)*100).toFixed(2)+'%';
+  $('taxline').innerHTML = all.map(([k,n,c])=>{const r=c.rto/c.ex*100, over=c.ex>=2e6;
+    return `<div class="row"><span class="v" style="--vc:var(--${k})">${n}</span><div class="track"><span class="line" style="left:${pos(2e6)}" aria-hidden="true"></span><span class="dot" style="left:${pos(c.ex)};--vc:var(--${k})" title="${inr(c.ex)}"></span></div><b class="${over?'over':''}">${r.toFixed(2)}%</b></div>`;}).join('')
+    + `<p class="note">Dots show ex-showroom price on a ₹17–24.5 L scale; the red line is ₹20 L. The right-hand figure is the effective road-tax rate.</p>`;
+})();
+
+$('mtatTable').innerHTML = [
+  [Z6,'z6','Same equipment'],
+  [Z8S,'z8s','Both under the ₹20 L line'],
+  [Z8,'z8','Manual stays under the line; automatic crosses it'],
+  [Z8T,'z8t','4WD available with either gearbox'],
+  [Z8L,'z8l','Adaptive cruise listed on the automatic only; 4WD available with either gearbox'],
+].map(([a,k,n])=>{const m=MT[k]; return `<tr><th><span class="v" style="--vc:var(--${k})">${a.name.replace(' AT','')}</span></th><td class="num">${inr(m.onroad)}</td><td class="num">${inr(a.onroad)}</td><td class="num gap">+${lakh(a.onroad-m.onroad)}</td><td class="muted">${n}</td></tr>`;}).join('')
+ + `<tr><th><span class="v" style="--vc:var(--z8l6)">Z8L 6-seat</span></th><td class="num">${inr(2836034)}</td><td class="num">${inr(Z8L6.onroad)}</td><td class="num gap">+${lakh(Z8L6.onroad-2836034)}</td><td class="muted">2WD only</td></tr>`;
+
+barChart($('perfChart'),[
+  {title:'0–100 km/h, diesel automatic (Autocar)',unit:' s',max:12,rows:[['z8','Diesel AT',11.23]]},
+  {title:'Kickdown (Autocar, approximate)',unit:' s',max:12,rows:[['z8t','20–80 km/h, under',7.0],['z8l','40–100 km/h, about',9.3]],sub:'Autocar quotes these as "under 7 s" and "low 9 s".'},
+]);
+barChart($('mileageChart'),[
+  {title:'Diesel automatic, city',unit:' km/l',max:18,rows:[['z8l','Autocar 2026',8.6],['z8','Bangalore ORR owner',10.5],['z8s','CarWale 2022 test',12.16]]},
+  {title:'Diesel automatic, highway',unit:' km/l',max:18,rows:[['z8l','Autocar 2026',11.7],['z8s','CarWale 2022 test',14.64],['z8','Bangalore ORR owner',16.5]]},
+]);
+barChart($('ncapChart'),[
+  {title:'Adult occupant protection',unit:' / 34',max:34,rows:[['z8','All variants',29.25]]},
+  {title:'Child occupant protection',unit:' / 49',max:49,rows:[['z8l','All variants',28.93]]},
+]);
+animateCharts();
+
+const MILE = {owner:[10.5,16.5], autocar:[8.6,11.7]};
+const rc = [
+  {key:'z6', name:'Z6 MT', onroad:MT.z6.onroad, fuel:'d', f:1.07},
+  ...CARS.slice(0,5).map(c=>({...c, fuel:'d', f:(c.key==='z8t'||c.key==='z8l')?.98:1})),
+];
+const setSrc = s => rc.forEach(c=>{ c.cityNow=MILE[s][0]*c.f; c.city=c.cityNow; c.hwy=MILE[s][1]*c.f; });
+setSrc('owner');
+document.querySelectorAll('thead[data-heads="num"]').forEach(t=>{ if(t.closest('#s8')) t.innerHTML=`<tr><th></th>${rc.map(c=>`<th class="num">${chip(c)}</th>`).join('')}</tr>`; });
+runningCost(rc, {
+  onToggle: setSrc,
+  onCalc: ({total, yrs}) => {
+    const net = (rc[1].onroad - rc[0].onroad) + (total[1] - total[0]);
+    $('atCost').textContent = inr(net) + ' over ' + yrs + ' yr';
+    $('z8sMonth').textContent = inr(total[2] / yrs / 12);
+  }
+});
+
+const d=(x,y)=>'+'+lakh(y.onroad-x.onroad);
+steps($('steps'), [
+  {to:Z6, cost:lakh(Z6.onroad), adds:['Starting point: 175 PS diesel, ESC, hill hold and descent control, four-wheel discs, ISOFIX, single-pane sunroof, electric power steering, cruise control, rear camera, 8-inch touchscreen with wired Android Auto and Apple CarPlay, drive modes, 17-inch wheels'], loses:['Only 2 airbags, halogen headlamps, manual AC, fabric seats and a small 4.2-inch instrument screen']},
+  {from:Z6, to:Z8S, cost:d(Z6,Z8S), adds:['6 airbags','12.3-inch touchscreen with wireless Android Auto and Apple CarPlay; 10.25-inch digital driver display','AdrenoX connected car with Alexa, remote AC, lock and engine start, SOS','LED projector headlamps, LED DRLs and fog lamps, sequential indicators','Diamond-cut 17-inch alloys, leatherette seats, leather steering and gear lever','Front camera, driver drowsiness alert, 65 W USB-C'], loses:['Still manual AC, no TPMS, no keyless entry']},
+  {from:Z8S, to:Z8, cost:d(Z8S,Z8), adds:['Dual-zone automatic climate control','Keyless entry with push-button start','Wireless charger with cooling, TPMS','Auto headlamps, power-folding mirrors, anti-pinch passenger window'], loses:['The automatic crosses the ₹20 L road-tax line: the higher rate adds about ₹24k to this step']},
+  {from:Z8, to:Z8T, cost:d(Z8,Z8T), adds:['Ventilated front seats, 6-way powered driver seat','Sony 12-speaker audio','18-inch diamond-cut alloys (255/60 R18)','Electronic parking brake with auto hold','Front parking sensors, frameless auto-dimming mirror','4WD option'], loses:['Still a single-pane sunroof and no 360° camera']},
+  {from:Z8T, to:Z8L, cost:d(Z8T,Z8L), adds:['Level 2 ADAS: AEB, adaptive cruise with stop-and-go, lane keep and lane centring, traffic sign recognition, high-beam assist','540° camera with blind-view monitor','Panoramic sunroof','Optional 6-seat layout with captain chairs']},
+  {from:Z8L, to:Z8L6, cost:d(Z8L,Z8L6), adds:['Two reclining second-row captain chairs with armrests, and a walkway to the third row'], loses:['One seat fewer; 2WD only']},
+]);
+
+const AD = [
+ ['Automatic emergency braking, forward collision warning',[0,0,0,0,1,1]],['Adaptive cruise with stop-and-go',[0,0,0,0,1,1]],
+ ['Lane keep assist, lane departure warning, lane centring',[0,0,0,0,1,1]],['Traffic sign recognition, speed limit assist',[0,0,0,0,1,1]],
+ ['High-beam assist',[0,0,0,0,1,1]],['Driver drowsiness alert',[0,1,1,1,1,1]],['540° camera with blind-view monitor',[0,0,0,0,1,1]],
+ ['Panoramic sunroof',[0,0,0,0,1,1]],['Second-row captain chairs',[0,0,0,0,0,1]],['4WD available',[0,0,0,1,1,0]],
+];
+$('adasTable').innerHTML = AD.map(([n,v])=>`<tr class="diff"><th>${n}</th>${v.map(x=>`<td>${x?'<span class="yes">✓ Yes</span>':'<span class="no">✗ No</span>'}</td>`).join('')}</tr>`).join('');
+
+featureMatrix([
+ ['Price and powertrain',[
+  ['Ex-showroom (AT)','₹18.82 L','₹19.99 L','₹21.41 L','₹22.35 L','₹23.59 L','₹23.99 L'],
+  ['On-road Bangalore (AT)','₹23.60 L','₹25.05 L','₹27.04 L','₹28.21 L','₹29.76 L','₹30.27 L'],
+  ['On-road Bangalore (MT)','₹21.56 L','₹23.69 L','₹24.89 L','₹26.09 L','₹27.76 L','₹28.36 L'],
+  ['Road-tax slab (AT)','Lower','Lower (₹1,005 under)','Higher','Higher','Higher','Higher'],
+  ['Engine','2.2 mHawk diesel, 175 PS'],
+  ['Torque','370 Nm (MT) / 400 Nm (AT)'],
+  ['Drive modes: Zip, Zap, Zoom',Y],
+  ['4WD option',N,N,N,Y,Y,N],
+  ['DPF and AdBlue (SCR)',Y],
+  ['Idle start-stop',Y],
+ ]],
+ ['Wheels and brakes',[
+  ['Wheels','17-inch (steel or alloy; sources disagree)','17-inch diamond-cut alloy','17-inch alloy','18-inch diamond-cut alloy','18-inch diamond-cut alloy','18-inch diamond-cut alloy'],
+  ['Tyres','245/65 R17','245/65 R17','245/65 R17','255/60 R18','255/60 R18','255/60 R18'],
+  ['Disc brakes all round',Y],
+  ['Electronic parking brake with auto hold',N,N,N,Y,Y,Y],
+ ]],
+ ['Seats and comfort',[
+  ['Seats','7','7','7','7','7','6'],
+  ['Upholstery','Fabric','Leatherette','Leatherette','Leatherette','Leatherette','Leatherette'],
+  ['Ventilated front seats',N,N,N,Y,Y,Y],
+  ['Powered driver seat',N,N,N,'6-way','6-way','6-way'],
+  ['Climate control','Manual','Manual','Dual-zone automatic','Dual-zone automatic','Dual-zone automatic','Dual-zone automatic'],
+  ['Rear AC vents',Y],
+  ['Sunroof','Single-pane','Single-pane','Single-pane','Single-pane','Panoramic','Panoramic'],
+  ['Keyless entry, push-button start',N,N,Y,Y,Y,Y],
+  ['Wireless charger',N,N,Y,Y,Y,Y],
+  ['Leather steering and gear lever',N,Y,Y,Y,Y,Y],
+  ['Cruise control','Standard','Standard','Standard','Standard','Adaptive with stop-and-go','Adaptive with stop-and-go'],
+  ['Steering adjustment','Tilt only'],
+  ['Power-folding mirrors',N,N,Y,Y,Y,Y],
+  ['Auto-dimming mirror',N,N,N,Y,Y,Y],
+  ['Parking sensors','Rear','Rear','Rear','Front and rear','Front and rear','Front and rear'],
+  ['USB-C 65 W fast charging',N,Y,Y,Y,Y,Y],
+ ]],
+ ['Screens and audio',[
+  ['Touchscreen','8-inch','12.3-inch','12.3-inch','12.3-inch','12.3-inch','12.3-inch'],
+  ['Android Auto and Apple CarPlay','Wired','Wireless','Wireless','Wireless','Wireless','Wireless'],
+  ['Driver display','4.2-inch with analogue dials','10.25-inch digital','10.25-inch digital','10.25-inch digital','10.25-inch digital','10.25-inch digital'],
+  ['Speakers','4 to 6 (sources differ)','4 to 6 (sources differ)','4 to 6 (sources differ)','Sony 12','Sony 12','Sony 12'],
+  ['AdrenoX connected car with Alexa',N,Y,Y,Y,Y,Y],
+  ['Remote AC, lock and engine start; SOS',N,Y,Y,Y,Y,Y],
+ ]],
+ ['Safety and ADAS',[
+  ['Airbags','2','6','6','6','6','6'],
+  ['Global NCAP (2022)','5 stars adult, 3 stars child'],
+  ['ESC, hill hold, hill descent control',Y],
+  ['ISOFIX',Y],
+  ['TPMS',N,N,Y,Y,Y,Y],
+  ['Cameras','Rear','Front and rear','Front and rear','Front and rear','540° with blind-view','540° with blind-view'],
+  ['Driver drowsiness alert',N,Y,Y,Y,Y,Y],
+  ['Level 2 ADAS',N,N,N,N,Y,Y],
+ ]],
+ ['Exterior and lighting',[
+  ['Headlamps','Halogen','LED projector','LED projector, automatic','LED projector, automatic','LED projector, automatic','LED projector, automatic'],
+  ['LED DRLs, LED fog lamps',N,Y,Y,Y,Y,Y],
+  ['Sequential indicators',N,Y,Y,Y,Y,Y],
+  ['Roof rails, LED tail-lamps',Y],
+ ]],
+], 6, 's13');
+
+verdicts($('verdicts'), [
+  {car:Z6, title:'Hard to recommend.', body:'Only two airbags, halogen lamps, manual AC and a small screen in a ₹23.6 L automatic.', note:'The manual, at ₹21.6 L, is the cheapest way to the 175 PS engine.'},
+  {car:Z8S, title:'Best value. Our pick.', body:'Six airbags, the big screens, LED lights and connected-car features, and the automatic sits ₹1,005 under the road-tax line. It costs ₹2 L less than the Z8 AT.', note:'You do without automatic climate control, keyless entry and TPMS. Get it invoiced before the January price rise.'},
+  {car:Z8, title:'Better as a manual.', body:'Dual-zone climate, keyless entry and TPMS are welcome, but as an automatic it crosses the road-tax line, and the higher rate adds about ₹24k on top of the ₹2 L step.', note:'The Z8 manual stays under the line at ₹24.89 L.'},
+  {car:Z8T, title:'The comfort sweet spot.', body:'Ventilated and powered seats, Sony audio, 18-inch wheels and an electronic parking brake with auto hold, which is genuinely useful in Bangalore traffic.', note:'Pick it if you want 4WD without paying for ADAS.'},
+  {car:Z8L, title:'For highway families.', body:'ADAS with stop-and-go adaptive cruise, the 540° camera and a panoramic sunroof make long trips easier and parking a 4.66 m SUV much simpler.', note:'At ₹29.76 L it is ₹4.7 L more than the Z8S.'},
+  {car:Z8L6, title:'If the middle row matters most.', body:'Two reclining captain chairs and a walkway to the back, for ₹50k more than the 7-seater.', note:'2WD automatic only.'},
+]);
+
+deckNav();
+</script>
+</body>
+</html>

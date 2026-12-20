@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skoda Slavia Prestige and Monte Carlo compared for Bangalore (Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="car-deck.css">
+<style>
+:root{
+  --paper:#ECEFEC;      /* Candy White, cooled with a touch of green */
+  --card:#F7F8F6;
+  --ink:#12302A;        /* Skoda emerald, darkened */
+  --slate:#53655E;
+  --rule:#C6CFCA;
+  /* Prestige in Shimla greens, Monte Carlo in Cherry reds; 1.5 TSI is the deeper shade */
+  --p1:#93BBA0;         /* Prestige 1.0 MT */
+  --p2:#3F7E5C;         /* Prestige 1.0 AT */
+  --m1:#D0574A;         /* Monte Carlo 1.0 AT */
+  --p5:#1C4A38;         /* Prestige 1.5 DSG */
+  --m5:#8A1E24;         /* Monte Carlo 1.5 DSG */
+  --a:var(--p2); --b:#2D6B8F; --c:var(--m1);
+  --good:#2F6B45;
+  --bad:#A8322A;
+}
+#s1 .lede{color:#AFC4BB}
+.hero-car .glass.dim{fill:#2E4A42}
+.hero-car .lamp{fill:none;stroke:var(--m1);stroke-width:6;stroke-linecap:round}
+.hero-car .drl{fill:none;stroke:#E8F2EC;stroke-width:5;stroke-linecap:round}
+.hero-car .road{stroke:#3F5A52}
+@media (prefers-reduced-motion:no-preference){
+  .hero-car .lamp,.hero-car .drl{stroke-dasharray:200;animation:draw 1.4s .3s both}
+  @keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+}
+.cabins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;margin:1rem 0 1.5rem}
+.cabin{background:var(--card);border-top:8px solid var(--vc);padding:1rem 1.2rem}
+.cabin .band{display:flex;height:2.2rem;border-radius:3px;overflow:hidden;margin:.6rem 0 .8rem}
+.cabin .band i{flex:1}
+@media (max-width:800px){.cabins{grid-template-columns:minmax(0,1fr)}}
+.gearbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.gearbox > div{background:var(--card);padding:1rem 1.2rem;border-top:6px solid var(--vc)}
+.gearbox .fit{font-size:var(--step-1);color:var(--slate);margin-bottom:.4rem}
+@media (max-width:900px){.gearbox{grid-template-columns:minmax(0,1fr)}}
+.swatch .tags{font-size:.7rem;color:var(--slate)}
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1" aria-label="Title">
+ <div class="inner">
+  <svg class="hero-car" viewBox="0 0 900 300" role="img" aria-label="Side profile of the Skoda Slavia sedan">
+    <line class="road" x1="0" y1="270" x2="900" y2="270"/>
+    <path class="body" d="M90 226 L90 178 Q92 162 112 160 L236 154 Q292 102 344 92 L540 88 Q574 88 602 106 L662 150 L782 162 Q806 166 808 186 L808 226 Z"/>
+    <path class="glass dim" d="M348 102 L452 100 L452 146 L284 146 Z"/>
+    <path class="glass dim" d="M466 100 L540 98 Q566 98 590 114 L630 146 L466 146 Z"/>
+    <line class="body" x1="90" y1="188" x2="808" y2="188"/>
+    <path class="lamp" d="M94 172 L128 168"/>
+    <path class="drl" d="M770 170 L804 176"/>
+    <circle class="wheel" cx="222" cy="230" r="38"/><circle class="wheel" cx="222" cy="230" r="14"/>
+    <circle class="wheel" cx="680" cy="230" r="38"/><circle class="wheel" cx="680" cy="230" r="14"/>
+  </svg>
+  <h1>Which Slavia should you buy in Bangalore?</h1>
+  <p class="lede">The facelifted Skoda Slavia in its two top trims, Prestige and Monte Carlo, with the 1.0 TSI manual, the new 8-speed automatic and the 1.5 TSI DSG. Bangalore on-road prices, road tests, running costs, every difference and what owners say. Prices as of 19 December 2026.</p>
+  <div class="hero-variants" id="heroVariants"></div>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="At a glance">
+ <div class="inner">
+  <h2>The five cars at a glance</h2>
+  <p class="lede">All five have the same body, sunroof, 360° camera, ventilated front seats and rear-seat massage. What changes is the engine, the gearbox and the look.</p>
+  <div class="glance" id="glance"></div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="The line-up">
+ <div class="inner">
+  <h2>How the line-up fits together</h2>
+  <p class="lede">Read across for the gearbox and the look, and down for the engine. Bangalore on-road prices are shown.</p>
+  <div class="tp" id="grid"></div>
+  <div class="cols">
+   <div class="callout warn">
+    <h3>Combinations you can no longer buy</h3>
+    <ul class="clean">
+     <li><strong>1.5 TSI manual</strong>: dropped in September 2024. The 1.5 is DSG only.</li>
+     <li><strong>Monte Carlo manual</strong>: the facelift's Monte Carlo is automatic only.</li>
+     <li><strong>6-speed automatic</strong>: replaced by an 8-speed Aisin unit on every 1.0 TSI automatic in October 2026. Older stock or used cars will have the 6-speed.</li>
+    </ul>
+   </div>
+   <div class="callout info">
+    <h3>No Slavia has ADAS</h3>
+    <p>There is no adaptive cruise, automatic emergency braking or blind-spot monitor on any trim. Its sister car, the Volkswagen Virtus, is due for a facelift with Level 2 ADAS and the same 8-speed automatic. If ADAS matters to you, compare it before you book.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="Bangalore on-road price">
+ <div class="inner">
+  <h2>What you actually pay in Bangalore</h2>
+  <div class="legend">
+    <span><i style="background:var(--slate)"></i>Insurance (1st year)</span>
+    <span><i style="background:var(--ink)"></i>Karnataka lifetime road tax and registration</span>
+    <span><i style="background:#8A9599"></i>TCS 1% (claimable against income tax)</span>
+  </div>
+  <div id="stacks"></div>
+  <div class="table-wrap" style="max-height:none">
+   <table class="wide"><thead data-heads="num" data-first="Bangalore breakup"></thead><tbody id="priceTable"></tbody></table>
+  </div>
+  <div class="cols" style="margin-top:1rem">
+   <div class="callout">
+    <h3>All five stay under the ₹20 L road-tax line</h3>
+    <p>Each pays about 19.0% road tax. The Monte Carlo 1.5 DSG, the most expensive, is ₹1.16 L below the line at ₹18.84 L ex-showroom.</p>
+   </div>
+   <div class="callout info">
+    <h3>The 999 cc engine is cheaper to insure</h3>
+    <p>Third-party insurance is priced by engine size. The 1.0 TSI sits in the under-1,000 cc bracket and the 1.5 TSI in the 1,000–1,500 cc bracket. At the last published IRDAI rates, that is ₹6,521 against ₹10,640 for the 3-year cover on a new car, then ₹2,094 against ₹3,416 a year. It is part of why the DSG's first-year premium is ₹14k higher than the 1.0 AT's.</p>
+   </div>
+  </div>
+  <p class="note">CarDekho's Bangalore page shows a Delhi road-tax figure for the Monte Carlo 1.5 DSG. Its road tax here (marked ≈) is estimated at the same 18.98% rate as the Prestige DSG, which matches CarWale's ₹31k gap between the two.</p>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Engines and gearboxes">
+ <div class="inner">
+  <h2>Engines, gearboxes and chassis</h2>
+  <div class="table-wrap" style="max-height:none">
+  <table class="wide">
+   <thead><tr><th></th><th><span class="v" style="--vc:var(--p1)">1.0 TSI manual</span></th><th><span class="v" style="--vc:var(--p2)">1.0 TSI automatic</span> <span class="v" style="--vc:var(--m1)"></span></th><th><span class="v" style="--vc:var(--p5)">1.5 TSI DSG</span> <span class="v" style="--vc:var(--m5)"></span></th></tr></thead>
+   <tbody>
+    <tr><th>Engine</th><td colspan="2">999 cc, 3-cylinder turbo-petrol, direct injection</td><td>1,498 cc, 4-cylinder turbo-petrol, direct injection</td></tr>
+    <tr><th>Power</th><td colspan="2">115 PS (114 bhp) at 5,000–5,500 rpm</td><td class="win">150 PS (148 bhp) at 5,000–6,000 rpm</td></tr>
+    <tr><th>Torque</th><td colspan="2">178 Nm at 1,850–4,500 rpm</td><td class="win">250 Nm at 1,600–3,500 rpm</td></tr>
+    <tr><th>Cylinder deactivation (ACT)</th><td colspan="2">No</td><td>Yes: runs on two cylinders at light load</td></tr>
+    <tr><th>Gearbox</th><td>6-speed manual</td><td>8-speed Aisin torque-converter automatic (new in October 2026)</td><td>7-speed DSG with a <strong>dry</strong> dual clutch</td></tr>
+    <tr><th>Paddle shifters</th><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><th>ARAI mileage</th><td class="win">19.76 km/l</td><td>19.50 km/l</td><td>18.79 km/l</td></tr>
+    <tr><th>Kerb weight</th><td class="win">1,175–1,213 kg</td><td>1,234–1,258 kg</td><td>1,269–1,271 kg</td></tr>
+    <tr><th>Rear brakes</th><td colspan="2">Drum</td><td class="win">Disc (new with the facelift)</td></tr>
+    <tr><th>Idle start-stop</th><td colspan="3">Yes</td></tr>
+    <tr><th>Fuel</th><td colspan="3">Petrol, E20-compatible; 45 L tank</td></tr>
+    <tr><th>Suspension</th><td colspan="3">MacPherson strut front, twist-beam rear. Front-wheel drive</td></tr>
+    <tr><th>Wheels and tyres</th><td colspan="3">16-inch alloys, 205/55 R16. Space-saver spare (R16) with the subwoofer mounted inside it</td></tr>
+    <tr><th>Dimensions</th><td colspan="3">4,552 × 1,752 × 1,507 mm; 2,651 mm wheelbase</td></tr>
+    <tr><th>Ground clearance</th><td colspan="3">179 mm unladen as advertised; 145 mm laden per the brochure's technical table</td></tr>
+    <tr><th>Boot</th><td colspan="3">521 L, or 1,050 L with the 60:40 rear seat folded</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="Tested performance">
+ <div class="inner">
+  <h2>Tested performance</h2>
+  <p class="lede">Autocar India's figures; shorter bars are quicker. Nobody has tested the facelifted 1.5 DSG or 1.0 manual yet, so the 1.5 figures are from the closest tested cars.</p>
+  <div class="chart" id="perfChart"></div>
+  <ul class="clean" style="margin-top:1.2rem">
+   <li>The new 8-speed automatic is slightly quicker than the old 6-speed (0–100 km/h in 11.16 s). Its gears are short: third runs out at about 102 km/h, and 100 km/h in eighth is about 2,000–2,100 rpm.</li>
+   <li>It pauses for about a second before kicking down, so plan overtakes.</li>
+   <li>No braking distances have been published for the facelift.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="slide" id="s7" aria-label="Mileage">
+ <div class="inner">
+  <h2>Mileage: claimed and tested</h2>
+  <p class="lede">Two tests of the same 1.0 automatic gave very different city figures. Autocar's ran on a 40°C day with the AC working hard; CarWale's in December did not.</p>
+  <div class="chart" id="mileageChart"></div>
+  <div class="callout info" style="margin-top:1.5rem">
+   <p><strong>What to expect in Bangalore:</strong> high 8s to about 11 km/l in heavy traffic from either petrol. Autocar found the 1.0 automatic about 1.15 km/l better than the 1.5 in town, while the 1.5 edges ahead on the highway when it shuts two cylinders. Owners report 16–19 km/l on the highway, and one DSG owner 18–19 km/l when kept below 2,400 rpm.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s8" aria-label="Running cost calculator">
+ <div class="inner">
+  <h2>Running cost in Bangalore</h2>
+  <div class="calc">
+   <form onsubmit="return false">
+    <label for="km">Kilometres per year <output id="kmOut"></output></label>
+    <input type="range" id="km" min="5000" max="40000" step="1000" value="12000">
+    <label for="city">Share of city driving <output id="cityOut"></output></label>
+    <input type="range" id="city" min="0" max="100" step="5" value="70">
+    <label for="yrs">Years of ownership <output id="yrsOut"></output></label>
+    <input type="range" id="yrs" min="1" max="15" step="1" value="7">
+    <div class="pair">
+     <div><label for="pp">Petrol ₹/L</label><input type="number" id="pp" value="111.68" step="0.01"></div>
+     <div><label for="dp">Diesel ₹/L</label><input type="number" id="dp" value="99.56" step="0.01" disabled title="Not used: every Slavia is petrol"></div>
+    </div>
+    <label>Mileage source</label>
+    <div class="seg-toggle" role="group" aria-label="Mileage source">
+     <button type="button" data-src="autocar" aria-pressed="true">Autocar, hot day</button>
+     <button type="button" data-src="carwale" aria-pressed="false">CarWale, December</button>
+    </div>
+    <p class="note" style="margin-top:1rem">Petrol is the Bangalore rate on 19 Dec 2026. 1.0 AT: city 8.73 or 11.12, highway 15.39 or 16.66 km/l. The 1.5 DSG uses the Kushaq 1.5 DSG test (8.9 city, 15.4 highway) or, in CarWale mode, 1.15 km/l less than the 1.0 in the city and the same on the highway. The manual is assumed 1% better than the automatic, in line with ARAI. These are estimates.</p>
+   </form>
+   <div>
+    <div class="table-wrap" style="max-height:none">
+     <table class="wide"><thead data-heads="num"></thead><tbody id="calcTable"></tbody></table>
+    </div>
+    <div class="cols" style="margin-top:1.4rem;gap:1.5rem">
+     <div><small>Total extra cost of the 1.0 automatic over the manual (price plus fuel)</small><div class="big" id="atOverMt"></div></div>
+     <div><small>Total extra cost of the 1.5 DSG over the 1.0 automatic (price plus fuel)</small><div class="big" id="dsgOverAt"></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s9" aria-label="Which gearbox for Bangalore">
+ <div class="inner">
+  <h2>Which gearbox for Bangalore traffic?</h2>
+  <div class="gearbox">
+   <div style="--vc:var(--p1)">
+    <h3>6-speed manual</h3>
+    <p class="fit">Prestige 1.0 only</p>
+    <ul class="clean">
+     <li>The cheapest by ₹1.23 L and the lightest car here.</li>
+     <li>No paddles and no creep, so every crawl on Outer Ring Road is clutch work.</li>
+     <li>Worth it only if most of your driving is out of town, or you simply prefer a manual.</li>
+    </ul>
+   </div>
+   <div style="--vc:var(--p2)">
+    <h3>8-speed torque converter</h3>
+    <p class="fit">Prestige and Monte Carlo 1.0</p>
+    <ul class="clean">
+     <li>New with the facelift: an Aisin AQ300 replacing the old 6-speed AQ250.</li>
+     <li>It pulls away smoothly; the old 6-speed's lurch off the line is gone. Autocar calls it "easier to drive than the 6AT in stop-and-go traffic".</li>
+     <li>A torque converter has no clutch plates to wear out from creeping. It is the low-risk choice for daily city use.</li>
+     <li>Downsides: a one-second hesitation on kickdown, and no drive modes.</li>
+    </ul>
+   </div>
+   <div style="--vc:var(--p5)">
+    <h3>7-speed DSG</h3>
+    <p class="fit">Prestige and Monte Carlo 1.5</p>
+    <ul class="clean">
+     <li>Skoda's brochure says it uses a <strong>dry dual clutch</strong> (the DQ200 family). That makes it quick and efficient, but heat and constant creeping are what wear dry clutches.</li>
+     <li>Earlier versions of this gearbox in India have a history of low-speed judder and mechatronics failures. We could not verify current-generation reports.</li>
+     <li>There is no DSG-specific warranty, only the standard 4 years or 1 lakh km. Extending to 6 years is strongly advised.</li>
+     <li>In traffic, use the brake and avoid holding the car on a slope with the throttle.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="callout">
+   <p><strong>Rule of thumb:</strong> if the car will spend most of its life in Bangalore traffic, take the 8-speed automatic. Choose the 1.5 DSG only if you want its performance and do regular highway runs, and budget for the extended warranty.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s10" aria-label="Prestige or Monte Carlo">
+ <div class="inner">
+  <h2>Prestige or Monte Carlo?</h2>
+  <p class="lede">The equipment is identical. The Monte Carlo is a styling pack that costs ₹49k more on the 1.0 and ₹31k more on the 1.5.</p>
+  <div class="cabins">
+   <div class="cabin" style="--vc:var(--p2)">
+    <h3>Prestige cabin</h3>
+    <div class="band" aria-hidden="true"><i style="background:#D9CDB8"></i><i style="background:#B8B1A6"></i><i style="background:#B07A4E"></i><i style="background:#C9CCCF"></i></div>
+    <ul class="clean">
+     <li>Beige and greige leatherette seats, armrests and door pads</li>
+     <li>Copper and beige dashboard accents, chrome trim</li>
+     <li>Feels lighter and airier, but shows dirt sooner</li>
+    </ul>
+   </div>
+   <div class="cabin" style="--vc:var(--m1)">
+    <h3>Monte Carlo cabin</h3>
+    <div class="band" aria-hidden="true"><i style="background:#1A1A1A"></i><i style="background:#2C2C2C"></i><i style="background:#B3262C"></i><i style="background:#A9ADB1"></i></div>
+    <ul class="clean">
+     <li>All-black leatherette with red stitching on the seats, steering wheel and armrests</li>
+     <li>"Nashik Red" dashboard strip, aluminium pedals, Monte Carlo scuff plates</li>
+     <li>Red themes on the driver display and touchscreen, red ambient lighting</li>
+    </ul>
+   </div>
+  </div>
+  <div class="table-wrap" style="max-height:none">
+   <table>
+    <thead><tr><th>Outside</th><th><span class="v" style="--vc:var(--p2)">Prestige</span></th><th><span class="v" style="--vc:var(--m1)">Monte Carlo</span></th></tr></thead>
+    <tbody>
+     <tr><th>16-inch "Savio" alloys</th><td>Dual-tone</td><td>Black</td></tr>
+     <tr><th>Grille</th><td>Chrome</td><td>Red stripes and a chequered-flag element</td></tr>
+     <tr><th>Trim</th><td>Chrome</td><td>Gloss black pillars, window line, spoilers and diffusers; dark-chrome door handles</td></tr>
+     <tr><th>Badging</th><td>Standard</td><td>Monte Carlo fender and rear badges</td></tr>
+     <tr><th>Red brake calipers</th><td>No</td><td>1.5 TSI only</td></tr>
+     <tr><th>Colours</th><td>10 single tones</td><td>2 single tones and 6 with a black roof</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s11" aria-label="What each step adds">
+ <div class="inner">
+  <h2>What each step adds</h2>
+  <p class="lede">Each step lists only what is new compared with the car before it, and how much more it costs on the road. Red lines show what you give up.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="slide" id="s12" aria-label="Safety">
+ <div class="inner">
+  <h2>Crash safety</h2>
+  <div class="cols">
+   <div>
+    <p class="lede">Global NCAP gave the Slavia and Virtus 5 stars for both adult and child protection in 2023. The facelift has not been retested, and the Slavia has not been through Bharat NCAP.</p>
+    <div class="chart" id="ncapChart"></div>
+   </div>
+   <div>
+    <h3>Score details</h3>
+    <ul class="clean">
+     <li>Frontal impact 14.5 points, side impact 14.2, side pole passed. The body shell was rated stable.</li>
+     <li>Chest protection was adequate in the frontal and side tests, and marginal in the pole test.</li>
+     <li>Child dynamic test 24 of 24, seat installation 12 of 12, vehicle assessment 6 of 13. There is no switch to turn off the front passenger airbag for a rear-facing child seat.</li>
+    </ul>
+    <h3>Standard on all five</h3>
+    <ul class="clean">
+     <li>6 airbags, ESC, traction control, engine-drag control, electronic differential lock (XDS+), multi-collision braking, brake-disc wiping</li>
+     <li>TPMS, ISOFIX with top tether, 3-point belts and reminders for all five seats, three rear headrests, hill-hold</li>
+     <li>360° camera, front and rear parking sensors</li>
+    </ul>
+    <h3>Not available on any trim</h3>
+    <ul class="clean">
+     <li>ADAS, automatic emergency braking, blind-spot monitor, electronic parking brake</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s13" aria-label="Full feature list">
+ <div class="inner">
+  <h2>Every feature, side by side</h2>
+  <div class="toolbar">
+   <label><input type="checkbox" id="diffOnly"> Show differences only <small>(press D)</small></label>
+   <input type="search" id="featSearch" placeholder="Search features, e.g. seat" aria-label="Search features">
+   <span class="note" id="featCount"></span>
+  </div>
+  <div class="table-wrap">
+   <table class="wide"><thead data-heads data-first="Feature"></thead><tbody id="matrix"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:.8rem">Sources: Skoda brochure (updated 29 October 2026), CarDekho variant spec sheets and Autocar's variant guide. Rows that differ between the five are highlighted.</p>
+ </div>
+</section>
+
+<section class="slide" id="s14" aria-label="Ownership">
+ <div class="inner">
+  <h2>Living with it</h2>
+  <div class="cols">
+   <div>
+    <h3>Warranty and service (Škoda Super Care)</h3>
+    <ul class="clean">
+     <li>4 years or 1 lakh km warranty, extendable to 6 years. 4 years of roadside assistance.</li>
+     <li>The first four services are labour-free: at 1,000, 7,500, 15,000 and 30,000 km.</li>
+     <li>6-year corrosion warranty and 3-year paint warranty.</li>
+     <li>CarWale lists a 5-year extended warranty at ₹11,499 and a maintenance package at ₹27,499 (quoted for the base trim; expect more on these).</li>
+     <li>Owners report ₹10–15k per paid service. One owner paid ₹40k for rear suspension parts at 24,000 km.</li>
+    </ul>
+    <h3>In Bangalore</h3>
+    <ul class="clean">
+     <li>18 Skoda outlets, including PPS Skoda (Sadashivanagar, Jakkur, Rajajinagar, Kalyan Nagar, Mysore Road), Tafe Access (St Marks Road, HSR Layout, Varthur Road), Raja Skoda (Brookfield, Attibele) and Karr Skoda (Magadi Road, Nelamangala). Check which have workshops.</li>
+     <li>Used Slavias in Bangalore average ₹12.74 L across 33 listings.</li>
+     <li>No December offers were listed for the two-month-old facelift. Ask for exchange and corporate benefits.</li>
+    </ul>
+    <h3>Colours</h3>
+    <div class="swatches" id="swatches"></div>
+   </div>
+   <div>
+    <h3>What owners and reviewers complain about</h3>
+    <ul class="clean">
+     <li>Rear headroom is tight for tall passengers, and the rear seat is really for two adults. The backrest does not recline.</li>
+     <li>The ride is firm at low speed over broken roads.</li>
+     <li>The 1.0 three-cylinder vibrates at idle and sounds gravelly above 3,000 rpm.</li>
+     <li>The ventilated-seat fans and massage motors are noisy, and the massage has one setting.</li>
+     <li>The driver display cannot show full-screen maps. The start button is awkwardly placed. The USB-C ports do not fast-charge, and the rear ones are charge-only.</li>
+     <li>Single-zone climate control and no rear sunshades; Skoda chose the rear massage instead.</li>
+     <li>145 mm laden ground clearance: take speed breakers slowly with a full car.</li>
+     <li>"Higher maintenance" is a recurring owner comment.</li>
+    </ul>
+    <h3>What reviewers praise</h3>
+    <ul class="clean">
+     <li>The new variable-displacement AC compressor cools much better than before.</li>
+     <li>High-speed stability, steering feel and the 521 L boot.</li>
+     <li>Small touches: cooled glovebox, phone pockets in the seat backs, ticket clip, a centre rear headrest.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s15" aria-label="Verdict">
+ <div class="inner">
+  <h2>Which one to buy</h2>
+  <div class="verdict multi" id="verdicts"></div>
+ </div>
+</section>
+
+<section class="slide" id="s16" aria-label="Sources">
+ <div class="inner">
+  <h2>Sources and caveats</h2>
+  <p>Researched on 19 December 2026. A dealer quote overrides anything here.</p>
+  <ol class="sources">
+   <li>CarDekho variant spec sheets: <a href="https://www.cardekho.com/overview/Skoda_Slavia/Skoda_Slavia_Prestige.htm">Prestige</a>, <a href="https://www.cardekho.com/overview/Skoda_Slavia/Skoda_Slavia_Prestige_AT.htm">Prestige AT</a>, <a href="https://www.cardekho.com/overview/Skoda_Slavia/Skoda_Slavia_Monte_Carlo_AT.htm">Monte Carlo AT</a>, <a href="https://www.cardekho.com/overview/Skoda_Slavia/Skoda_Slavia_Prestige_DSG.htm">Prestige DSG</a>, <a href="https://www.cardekho.com/overview/Skoda_Slavia/Skoda_Slavia_Monte_Carlo_DSG.htm">Monte Carlo DSG</a></li>
+   <li><a href="https://www.cardekho.com/skoda/slavia/price-in-bangalore">CarDekho Bangalore on-road prices</a> and <a href="https://www.carwale.com/skoda-cars/slavia/price-in-bangalore/">CarWale Bangalore prices</a></li>
+   <li><a href="https://stc.aeplcdn.com/f/brochure/15/2909/7jbjjen.pdf">Skoda Slavia brochure (29.10.2026)</a></li>
+   <li><a href="https://www.autocarindia.com/car-reviews/skoda-slavia-facelift-review-small-changes-add-up-440590">Autocar facelift review</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/skoda-slavia-new-vs-old-differences-and-similarities-explained-440931">Autocar: new vs old</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/which-variant-of-the-2026-skoda-slavia-should-you-buy-441140">Autocar variant guide</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/2026-skoda-slavia-10-tsi-8at-real-world-mileage-tested-explained-441275">Autocar: 1.0 8AT real-world mileage</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/hyundai-verna-vs-skoda-slavia-petrol-automatic-performance-compared-441262">Autocar: Slavia vs Verna performance</a></li>
+   <li><a href="https://www.autocarindia.com/cars/skoda/kushaq/monte-carlo-15-tsi-dct">Autocar: Kushaq 1.5 DSG tested data</a></li>
+   <li><a href="https://www.carwale.com/news/skoda-slavia-facelift-real-world-mileage-tested/">CarWale: real-world mileage</a></li>
+   <li><a href="https://www.rushlane.com/new-skoda-slavia-review-better-automatic-12557474.html">Rushlane review</a> and <a href="https://www.rushlane.com/new-skoda-slavia-launch-price-rs-9-99-l-to-rs-18-84-l-ex-sh-12557661.html">launch report</a></li>
+   <li><a href="https://www.rushlane.com/skoda-slavia-and-kushaq-1-5l-mt-variants-discontinued-only-dsg-12453197.html">Rushlane: 1.5 manual discontinued</a></li>
+   <li><a href="https://www.globalncap.org/s/VWVirtus-SkodaSlavia-factsheet2023-frch.pdf">Global NCAP factsheet (2023)</a></li>
+   <li><a href="https://www.carwale.com/dealer-showrooms/skoda/bangalore/">CarWale: Skoda dealers in Bangalore</a></li>
+   <li><a href="https://www.cardekho.com/skoda/slavia/user-reviews">CarDekho owner reviews</a></li>
+  </ol>
+  <div class="callout warn">
+   <h3>Not verified</h3>
+   <ul class="clean">
+    <li>The facelifted 1.5 DSG and 1.0 manual have not been tested; their performance and mileage figures are estimates from related cars.</li>
+    <li>Road tax for the Monte Carlo 1.5 DSG is estimated (CarDekho's Bangalore page shows a Delhi figure).</li>
+    <li>Current reliability reports for the dry-clutch DSG (Team-BHP could not be reached).</li>
+    <li>Hill descent control: listed by Autocar but not in the brochure.</li>
+    <li>Paid service costs, parts prices and waiting periods.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<nav class="chrome" aria-label="Slide navigation">
+  <button type="button" id="prev" aria-label="Previous slide">Prev</button>
+  <select id="jump" aria-label="Jump to slide"></select>
+  <div class="bar" aria-hidden="true"><span id="progress"></span></div>
+  <span id="count"></span>
+  <button type="button" id="next" aria-label="Next slide">Next</button>
+</nav>
+
+<script src="car-deck.js"></script>
+<script>
+const CARS = priceBlock($('stacks'), $('priceTable'), [
+  {key:'p1', name:'Prestige 1.0 MT',     ex:1589000, rto:301844, ins:63595, tcs:15890},
+  {key:'p2', name:'Prestige 1.0 AT',     ex:1689000, rto:320714, ins:67100, tcs:16890},
+  {key:'m1', name:'Monte Carlo 1.0 AT',  ex:1729000, rto:328262, ins:68502, tcs:17290},
+  {key:'p5', name:'Prestige 1.5 DSG',    ex:1859000, rto:352793, ins:81170, tcs:18590},
+  {key:'m5', name:'Monte Carlo 1.5 DSG', ex:1884000, rto:357538, ins:82090, tcs:18840, est:true},
+], true);
+const [P1,P2,M1,P5,M5] = CARS;
+heads(CARS);
+$('heroVariants').innerHTML = CARS.map(chip).join('');
+
+glance($('glance'), [
+  {...P1, spec:[['Engine','1.0 TSI, 3-cylinder, 115 PS'],['Gearbox','6-speed manual'],['Rear brakes','Drum'],['Cabin','Beige and greige'],['Tested 0–100','Not yet tested']]},
+  {...P2, spec:[['Engine','1.0 TSI, 3-cylinder, 115 PS'],['Gearbox','8-speed torque converter'],['Rear brakes','Drum'],['Cabin','Beige and greige'],['Tested 0–100','11.04 s']]},
+  {...M1, spec:[['Engine','1.0 TSI, 3-cylinder, 115 PS'],['Gearbox','8-speed torque converter'],['Rear brakes','Drum'],['Cabin','Black with red'],['Tested 0–100','11.04 s']]},
+  {...P5, spec:[['Engine','1.5 TSI, 4-cylinder, 150 PS'],['Gearbox','7-speed dry-clutch DSG'],['Rear brakes','Disc'],['Cabin','Beige and greige'],['Tested 0–100','8.96 s (pre-facelift)']]},
+  {...M5, spec:[['Engine','1.5 TSI, 4-cylinder, 150 PS'],['Gearbox','7-speed dry-clutch DSG'],['Rear brakes','Disc, red calipers'],['Cabin','Black with red'],['Tested 0–100','8.96 s (pre-facelift)']]},
+]);
+
+(function(){
+  const cell = c => `<div style="--vc:var(--${c.key})">${chip(c)}<div class="p">${lakh(c.onroad)}</div></div>`;
+  $('grid').innerHTML =
+    `<div class="h"></div><div class="h">Prestige, manual</div><div class="h">Prestige, automatic</div><div class="h">Monte Carlo, automatic</div>`+
+    `<div class="h">1.0 TSI<br><small>115 PS, 3-cylinder</small></div>${cell(P1)}${cell(P2)}${cell(M1)}`+
+    `<div class="h">1.5 TSI<br><small>150 PS, 4-cylinder</small></div><div class="empty">Discontinued in September 2024</div>${cell(P5)}${cell(M5)}`;
+})();
+
+barChart($('perfChart'),[
+  {title:'0–100 km/h',unit:' s',max:12,rows:[['p2','1.0 TSI 8-speed AT',11.04],['p5','1.5 DSG, pre-facelift Slavia',8.96],['m5','1.5 DSG, Kushaq facelift*',9.62]]},
+  {title:'20–80 km/h kickdown',unit:' s',max:7,rows:[['p2','1.0 TSI 8-speed AT',6.44],['m5','1.5 DSG, Kushaq facelift*',5.18]]},
+  {title:'40–100 km/h kickdown',unit:' s',max:9,rows:[['p2','1.0 TSI 8-speed AT',8.15],['m5','1.5 DSG, Kushaq facelift*',6.37]],sub:'*Same engine and gearbox in the taller, heavier Kushaq SUV, so the Slavia should be a little quicker.'},
+]);
+barChart($('mileageChart'),[
+  {title:'ARAI claimed',unit:' km/l',max:20,rows:[['p1','1.0 manual',19.76],['p2','1.0 8-speed AT',19.5],['p5','1.5 DSG',18.79]]},
+  {title:'Tested, city',unit:' km/l',max:20,rows:[['p2','1.0 AT, Autocar (40°C)',8.73],['m1','1.0 AT, CarWale',11.12],['p5','1.5 DSG, Kushaq (Autocar)*',8.9]]},
+  {title:'Tested, highway',unit:' km/l',max:20,rows:[['p2','1.0 AT, Autocar',15.39],['m1','1.0 AT, CarWale',16.66],['p5','1.5 DSG, Kushaq (Autocar)*',15.4]],sub:'*Autocar quotes 9.55 city and 15.29 highway for the Kushaq DSG in one article and 8.9 and 15.4 on its spec page.'},
+]);
+barChart($('ncapChart'),[
+  {title:'Adult occupant protection',unit:' / 34',max:34,rows:[['p2','All variants',29.71]]},
+  {title:'Child occupant protection',unit:' / 49',max:49,rows:[['m1','All variants',42]]},
+]);
+animateCharts();
+
+const MILE = {autocar:{at:[8.73,15.39],dsg:[8.9,15.4]}, carwale:{at:[11.12,16.66],dsg:[9.97,16.66]}};
+const rc = CARS.map(c=>({...c, fuel:'p', box: c.key==='p1'?'mt':(c.key==='p5'||c.key==='m5')?'dsg':'at'}));
+const setSrc = src => rc.forEach(c=>{ const m = MILE[src][c.box==='dsg'?'dsg':'at'], f = c.box==='mt'?1.01:1; c.cityNow = m[0]*f; c.hwy = m[1]*f; c.city = c.cityNow; });
+setSrc('autocar');
+runningCost(rc, {
+  onToggle: setSrc,
+  onCalc: ({tco}) => {
+    $('atOverMt').textContent = inr(tco[1]-tco[0]);
+    $('dsgOverAt').textContent = inr(tco[3]-tco[1]);
+  }
+});
+
+const d=(x,y)=>'+'+lakh(y.onroad-x.onroad);
+steps($('steps'), [
+  {to:P1, cost:lakh(P1.onroad), adds:['Starting point: 10.1-inch touchscreen with wireless Android Auto and Apple CarPlay, 10.25-inch driver display, powered and ventilated front seats, rear-seat massage, leatherette, 8-speaker Skoda sound system with subwoofer, single-pane sunroof, 360° camera, 15 W wireless charging, ambient lighting, cooled glovebox, auto headlamps and wipers, auto-dimming mirror, cruise control, keyless entry, embedded SIM with app, 6 airbags, 16-inch dual-tone alloys']},
+  {from:P1, to:P2, cost:d(P1,P2), adds:['8-speed Aisin torque-converter automatic with paddle shifters','Creeps in traffic, no clutch work, smooth pull-away'], loses:['About 40 kg heavier and 0.26 km/l lower ARAI rating']},
+  {from:P2, to:M1, cost:d(P2,M1), adds:['Monte Carlo look: black alloys, red grille stripes, gloss-black trim, dark-chrome handles','All-black cabin with red stitching, red dashboard strip, aluminium pedals, red ambient lighting and screen themes'], loses:['No functional features added','Fewer colour choices; most come with a black roof']},
+  {from:P2, to:P5, cost:d(P2,P5), adds:['1.5 TSI 4-cylinder, 150 PS and 250 Nm, with cylinder deactivation','7-speed DSG: about 2 s quicker to 100 km/h, much stronger overtaking','Rear disc brakes'], loses:['Dry-clutch DSG is less suited to constant creeping; no extra gearbox warranty','Higher insurance bracket: about ₹14k more in the first year','About 1 km/l worse in town']},
+  {from:P5, to:M5, cost:d(P5,M5), adds:['The same Monte Carlo look as on the 1.0, plus red brake calipers']},
+]);
+
+const sw = [
+  ['#E6E8E8','Candy White','Both'],['#C9CDD0','Brilliant Silver','Both'],['#B4B8BA','Arctic Silver','Prestige'],['#6E7377','Steel Grey','Both'],
+  ['#4A4E52','Carbon Steel','Prestige'],['#121315','Deep Black','Both'],['#9E1C24','Cherry Red','Both'],['#24456E','Lava Blue','Both'],
+  ['#3C5B48','Shimla Green','Both'],['#B49A7C','Cappuccino Beige','Both, from Dec 2026'],
+];
+$('swatches').innerHTML = sw.map(([c,n,t])=>`<div class="swatch"><i style="background:${c}"></i>${n}<span class="tags">${t}</span></div>`).join('');
+
+featureMatrix([
+ ['Price and powertrain',[
+  ['Ex-showroom','₹15.89 L','₹16.89 L','₹17.29 L','₹18.59 L','₹18.84 L'],
+  ['On-road Bangalore','₹19.70 L','₹20.94 L','₹21.43 L','₹23.12 L','₹23.42 L'],
+  ['Engine','1.0 TSI, 3-cyl','1.0 TSI, 3-cyl','1.0 TSI, 3-cyl','1.5 TSI, 4-cyl','1.5 TSI, 4-cyl'],
+  ['Power / torque','115 PS / 178 Nm','115 PS / 178 Nm','115 PS / 178 Nm','150 PS / 250 Nm','150 PS / 250 Nm'],
+  ['Gearbox','6-speed manual','8-speed AT','8-speed AT','7-speed DSG','7-speed DSG'],
+  ['Paddle shifters',N,Y,Y,Y,Y],
+  ['Cylinder deactivation',N,N,N,Y,Y],
+  ['Idle start-stop',Y],
+  ['ARAI mileage','19.76 km/l','19.50 km/l','19.50 km/l','18.79 km/l','18.79 km/l'],
+  ['Kerb weight (range)','1,175–1,213 kg','1,234–1,258 kg','1,234–1,258 kg','1,269–1,271 kg','1,269–1,271 kg'],
+  ['Fuel tank','45 L'],
+ ]],
+ ['Wheels and brakes',[
+  ['Alloys','16-inch dual-tone','16-inch dual-tone','16-inch black','16-inch dual-tone','16-inch black'],
+  ['Tyres','205/55 R16'],
+  ['Spare','R16 space-saver'],
+  ['Rear brakes','Drum','Drum','Drum','Disc','Disc'],
+  ['Red brake calipers',N,N,N,N,Y],
+  ['Handbrake','Manual lever'],
+ ]],
+ ['Seats and comfort',[
+  ['Upholstery','Beige leatherette','Beige leatherette','Black leatherette, red stitching','Beige leatherette','Black leatherette, red stitching'],
+  ['Ventilated front seats',Y],
+  ['Powered front seats (driver and passenger)',Y],
+  ['Rear-seat massage (outer seats)',Y],
+  ['Rear seat recline',N],
+  ['Rear centre armrest with cupholders',Y],
+  ['Three rear headrests',Y],
+  ['60:40 split rear seat',Y],
+  ['Rear sunshades',N],
+  ['Climate control','Single-zone automatic'],
+  ['Rear AC vents',Y],
+  ['Variable-displacement AC compressor',Y],
+  ['Cooled glovebox',Y],
+  ['Single-pane electric sunroof',Y],
+  ['Wireless charging','15 W'],
+  ['Keyless entry and push-button start',Y],
+  ['Cruise control',Y],
+  ['Auto headlamps, rain-sensing wipers, auto-dimming mirror',Y],
+  ['Aluminium pedals',N,N,Y,N,Y],
+  ['Ambient lighting','Multi-colour','Multi-colour','Red','Multi-colour','Red'],
+  ['Footwell lighting',Y],
+  ['Boot','521 L'],
+ ]],
+ ['Screens and audio',[
+  ['Touchscreen','10.1-inch'],
+  ['Driver display','10.25-inch','10.25-inch','10.25-inch, red theme','10.25-inch','10.25-inch, red theme'],
+  ['Wireless Android Auto and Apple CarPlay',Y],
+  ['Skoda Sound System: 8 speakers, subwoofer, amplifier',Y],
+  ['Embedded SIM, MyŠkoda Plus app (3 years free), AI voice assistant',Y],
+  ['USB-C','2 front (data), 2 rear (charging)'],
+ ]],
+ ['Safety',[
+  ['Airbags','6'],
+  ['Global NCAP (2023)','5 stars adult (29.71/34), 5 stars child (42/49)'],
+  ['ESC, traction control, XDS+, multi-collision braking',Y],
+  ['Hill-hold',Y],
+  ['TPMS',Y],
+  ['ISOFIX with top tether',Y],
+  ['360° camera',Y],
+  ['Front and rear parking sensors',Y],
+  ['ADAS',N],
+  ['Blind-spot monitor',N],
+  ['Electronic parking brake',N],
+ ]],
+ ['Exterior and lighting',[
+  ['LED headlamps, DRLs and tail-lamps',Y],
+  ['Sequential rear indicators',Y],
+  ['LED fog lamps',Y],
+  ['Grille','Chrome','Chrome','Red stripes, chequered flag','Chrome','Red stripes, chequered flag'],
+  ['Window line and pillars','Chrome','Chrome','Gloss black','Chrome','Gloss black'],
+  ['Colours','10 single tones','10 single tones','8 (6 with black roof)','10 single tones','8 (6 with black roof)'],
+ ]],
+], 5, 's13');
+
+verdicts($('verdicts'), [
+  {car:P1, title:'Only if you want a manual.', body:'It has every feature of the automatics and is ₹1.23 L cheaper, but in Bangalore traffic that is a lot of clutch work.', note:'Best suited to drivers who are mostly out of town.'},
+  {car:P2, title:'Our pick for Bangalore.', body:'The new 8-speed automatic is smooth in traffic and carries none of the dry-clutch risk. You get the full Prestige kit, and the 999 cc engine keeps insurance low.', note:'Expect 9–11 km/l in the city.'},
+  {car:M1, title:'The same car in black.', body:'Pay ₹49k more only if you prefer the dark, sporty cabin and exterior. It adds no features.', note:'A black leatherette cabin gets hotter when parked in the sun, though the ventilated seats help.'},
+  {car:P5, title:'For highway drivers who want performance.', body:'About 2 s quicker to 100 km/h, with much stronger overtaking and rear disc brakes, for ₹2.18 L more.', note:'Budget for the 6-year extended warranty, and go easy on the DSG in stop-go traffic.'},
+  {car:M5, title:'The fastest, best-looking Slavia.', body:'The 1.5 DSG with the Monte Carlo look and red calipers. At ₹23.42 L on-road it is the most expensive, but still under the ₹20 L ex-showroom tax line.'},
+]);
+
+deckNav();
+</script>
+</body>
+</html>

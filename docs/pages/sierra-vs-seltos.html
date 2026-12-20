@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tata Sierra vs Kia Seltos by price band, Bangalore (Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="car-deck.css">
+<style>
+:root{
+  --paper:#E9EBEC;
+  --card:#F6F7F7;
+  --ink:#1A2026;
+  --slate:#58626B;
+  --rule:#C5CBCF;
+  --s:#E0A100;          /* Sierra: Andaman Adventure */
+  --s-ink:#7A5800;
+  --k:#2F5D8A;          /* Seltos: Imperial Blue */
+  --a:#E0A100; --b:#2F5D8A; --c:#8A3A33;
+  --good:#2F6B45;
+  --bad:#8A3A33;
+}
+#s1 h1{font-size:clamp(2rem,1.3rem + 2.4vw,3.8rem);max-width:24ch}
+#s1 .lede{color:#B4BDC4;font-size:var(--step0)}
+.ruler{width:100%;margin:1.5rem 0 1rem}
+.ruler text{font-family:"Archivo",sans-serif;font-size:13px}
+.ruler .tick{fill:#8D979F;font-size:12px}
+.ruler .axis{stroke:#8D979F;stroke-width:1.5}
+.ruler .band{fill:#fff;opacity:.06}
+.ruler .bandlabel{fill:#B4BDC4;font-size:12px;font-weight:600}
+.ruler .lbl{fill:var(--paper);font-weight:600}
+.ruler .price{fill:#B4BDC4;font-size:12px}
+.ruler .standin circle{fill:var(--ink)}
+.brandkey{display:flex;flex-wrap:wrap;gap:.6rem 2rem;font-size:var(--step-1);color:#B4BDC4}
+.brandkey i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.4em;vertical-align:-.05em}
+
+.band-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.2rem;margin-bottom:.4rem}
+.band-head .range{font-size:var(--step1);font-weight:800;font-stretch:112%;color:var(--slate)}
+.band-head h2{margin:0}
+.contenders{display:grid;gap:0;margin:1.2rem 0 1rem;border-top:4px solid var(--ink)}
+.contenders > div{padding:1rem 1.2rem;border-right:1px solid var(--rule);position:relative}
+.contenders > div:last-child{border-right:0}
+.contenders .brand{font-size:var(--step-1);color:var(--slate)}
+.contenders .name{font-size:var(--step1);font-weight:750;font-stretch:108%;line-height:1.15;margin:.15rem 0 .4rem}
+.contenders .p{font-size:clamp(1.8rem,1.3rem + 1.8vw,3rem);font-weight:850;font-stretch:112%;line-height:1}
+.contenders .tagline{font-size:var(--step-1);color:var(--slate);margin-top:.35rem}
+.contenders > div::before{content:"";position:absolute;left:0;right:0;top:-4px;height:6px;background:var(--vc)}
+.standin-tag{display:inline-block;font-size:.72rem;border:1px solid var(--rule);border-radius:3px;padding:.05rem .35rem;margin-left:.4rem;color:var(--slate);vertical-align:.15em}
+@media (max-width:860px){.contenders{grid-template-columns:1fr!important}.contenders>div{border-right:0;border-bottom:1px solid var(--rule)}}
+
+table.duel td.best{background:color-mix(in srgb,var(--good) 13%,transparent);font-weight:650}
+table.duel thead th{white-space:nowrap}
+table.duel .colS{box-shadow:inset 0 4px 0 var(--s)}
+table.duel .colK{box-shadow:inset 0 4px 0 var(--k)}
+.band-verdict{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:start;background:var(--card);border-left:8px solid var(--vc);padding:1rem 1.2rem;margin-top:1.2rem}
+.band-verdict strong.w{font-size:var(--step1);font-stretch:110%;font-weight:800;grid-row:span 2}
+@media (max-width:760px){.band-verdict{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2.5rem;margin-top:1rem}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.two h3{font-size:var(--step0);margin-bottom:.3rem}
+.scoreboard td,.scoreboard th{font-size:var(--step0)}
+.deck-links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1rem;font-size:var(--step-1)}
+#s1 .deck-links a{color:#B4BDC4}
+tr.bandrow th{background:var(--paper);font-weight:750;color:var(--ink);font-size:var(--step0);padding-top:1rem}
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1" aria-label="Price map">
+ <div class="inner">
+  <h1>Tata Sierra or Kia Seltos? Compared by price band in Bangalore</h1>
+  <p class="lede">Your six shortlisted automatics are plotted by Bangalore on-road price. Where one brand has nothing near a rival's price, the closest variant from that brand fills the gap; these are marked with hollow dots.</p>
+  <svg class="ruler" id="ruler" viewBox="0 0 1000 320" role="img" aria-label="Bangalore on-road prices of Sierra variants above the axis and Seltos variants below it, grouped into five price bands"></svg>
+  <div class="brandkey">
+    <span><i style="background:var(--s)"></i>Tata Sierra (above the line)</span>
+    <span><i style="background:var(--k)"></i>Kia Seltos (below the line)</span>
+    <span><i style="border:2px solid #B4BDC4"></i>Not on your shortlist, added to make a fair comparison. Covered in full in its brand deck</span>
+  </div>
+  <p class="deck-links"><a href="tata-sierra-comparison.html">Tata Sierra deck: all 5 Sierras in this comparison</a><a href="kia-seltos-comparison.html">Kia Seltos deck: all 6 Seltos in this comparison</a></p>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="Platform differences">
+ <div class="inner">
+  <h2>Differences that apply in every band</h2>
+  <p class="lede">Some differences don't depend on the variant. Decide which of these matter to you before comparing trims.</p>
+  <div class="table-wrap" style="max-height:none">
+   <table class="duel" id="platform">
+    <thead><tr><th></th><th class="colS"><span class="v vs">Tata Sierra</span></th><th class="colK"><span class="v vk">Kia Seltos</span></th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="slide band" id="b1" aria-label="Band 1: ₹22.4–22.7 L turbo petrol"></section>
+<section class="slide band" id="b2" aria-label="Band 2: ₹23.3–23.4 L diesel"></section>
+<section class="slide band" id="b3" aria-label="Band 3: ₹23.7–24.3 L"></section>
+<section class="slide band" id="b4" aria-label="Band 4: ₹24.9–25.2 L with ADAS"></section>
+<section class="slide band" id="b5" aria-label="Band 5: ₹26.4–27.0 L top spec"></section>
+
+<section class="slide" id="s8" aria-label="Ownership cost, all cars">
+ <div class="inner">
+  <h2>Ownership cost for all ten cars</h2>
+  <div class="calc">
+   <form onsubmit="return false">
+    <label for="km">Kilometres per year <output id="kmOut"></output></label>
+    <input type="range" id="km" min="5000" max="40000" step="1000" value="12000">
+    <label for="city">Share of city driving <output id="cityOut"></output></label>
+    <input type="range" id="city" min="0" max="100" step="5" value="70">
+    <label for="yrs">Years of ownership <output id="yrsOut"></output></label>
+    <input type="range" id="yrs" min="1" max="15" step="1" value="7">
+    <div class="pair">
+     <div><label for="pp">Petrol ₹/L</label><input type="number" id="pp" value="111.68" step="0.01"></div>
+     <div><label for="dp">Diesel ₹/L</label><input type="number" id="dp" value="99.56" step="0.01"></div>
+    </div>
+    <p class="note" style="margin-top:1rem">Mileage comes from Autocar India's city and highway tests for each engine and gearbox: Sierra turbo 6.49/13.70, Sierra diesel 11.53/14.56, Seltos turbo 9.27/14.76, Seltos diesel 10.8/14.3 km/l. Variants on 19-inch wheels are assumed 2% thirstier. Fuel prices are for Bangalore, 19 Dec 2026.</p>
+   </form>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Car</th><th class="num">On-road</th><th class="num">Fuel / year</th><th class="num" id="tcoHead">On-road + fuel</th></tr></thead>
+     <tbody id="tcoTable"></tbody>
+    </table>
+   </div>
+  </div>
+  <p class="note" style="margin-top:1rem">This is the biggest hidden difference between the brands. Kia's turbo petrol was 43% more fuel-efficient than the Sierra's in Autocar's city test, so in city-heavy driving it costs roughly ₹45,000 a year less to fuel than the Sierra turbo. Over 7 years that is more than any price gap in the bands above.</p>
+ </div>
+</section>
+
+<section class="slide" id="s9" aria-label="Head-to-head tests">
+ <div class="inner">
+  <h2>What head-to-head road tests found</h2>
+  <div class="two">
+   <div>
+    <h3>Autocar India, four-car comparison (June 2026), top turbo automatics</h3>
+    <ul class="clean">
+     <li><strong>Overall pick:</strong> the Seltos, as the best all-rounder. Its weak point was the DCT at low speeds.</li>
+     <li><strong>Performance:</strong> almost identical. 0–100 km/h: Sierra 9.85 s, Seltos 9.87 s. The Seltos is quicker at overtaking (40–100 km/h in 7.07 s vs 7.44 s).</li>
+     <li><strong>Economy:</strong> the Sierra had the worst fuel economy of the four.</li>
+     <li><strong>Rear seat:</strong> the Sierra is "easily the roomiest" and boss mode lets a rear passenger move the front seat forward. The Seltos has great legroom, but headroom is only adequate and the centre seat is raised.</li>
+     <li><strong>Boot:</strong> the Sierra's is better shaped and its spare wheel sits under the car. The Seltos boot is deep but low, with a high loading lip.</li>
+     <li><strong>Ride:</strong> the Sierra absorbs bumps well, though less so on its 19-inch wheels. The Seltos has some firmness.</li>
+     <li><strong>Cabin:</strong> the Seltos has the best build quality and touchscreen. The Sierra has the best audio and the passenger screen.</li>
+     <li><strong>Braking:</strong> the Seltos felt the least sure-footed under emergency braking.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Autocar India, diesel automatics</h3>
+    <ul class="clean">
+     <li>0–100 km/h: Seltos 13.17 s, Sierra 13.37 s.</li>
+     <li>20–80 km/h: Seltos 7.72 s, Sierra 7.97 s. 40–100 km/h: Sierra is quicker at 9.42 s vs 10.04 s, helped by its extra 30 Nm of torque.</li>
+     <li>Economy: the Sierra was 0.73 km/l better in the city and about 0.5 km/l better overall.</li>
+     <li>Refinement: reviewers call the Seltos diesel "refined, muted" and the Sierra diesel "noisy… noticeable vibrations".</li>
+    </ul>
+    <h3>Owner sentiment (CarDekho)</h3>
+    <ul class="clean">
+     <li><span class="v vs">Sierra</span> 4.7 out of 5 from 361 reviews. Owners love the design and space. They complain about software glitches, inconsistent service and interior fit.</li>
+     <li><span class="v vk">Seltos</span> Owners praise quality and features. Complaints include occasional freezing electronics, glare from the dashboard in the windscreen, weaker headlamps than before and a few reliability cases.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s10" aria-label="Final verdict">
+ <div class="inner">
+  <h2>Which to buy in each band</h2>
+  <div class="table-wrap" style="max-height:none">
+   <table class="scoreboard">
+    <thead><tr><th>Band</th><th>Winner</th><th>Why</th><th>Pick the other if…</th></tr></thead>
+    <tbody id="scoreboard"></tbody>
+   </table>
+  </div>
+  <div class="cols" style="margin-top:1.5rem">
+   <div class="callout info">
+    <h3>Best car across both shortlists</h3>
+    <p><strong>Kia Seltos GTX A Turbo DCT, ₹24.86 L.</strong> It has ADAS, a 360° camera, memory seats, ventilated seats, the 12.3-inch driver display, an unlimited-km warranty and the lowest petrol running cost. Its ex-showroom price sits ₹99 under Karnataka's ₹20 L road-tax line.</p>
+   </div>
+   <div class="callout">
+    <h3>Best car if space comes first</h3>
+    <p><strong>Tata Sierra Adventure+ L Turbo AT, ₹23.73 L.</strong> It has the roomiest rear seat, a 622 L boot, a 360° camera, a powered tailgate, ventilated seats and the softer-riding 18-inch wheels. In exchange you accept higher fuel bills and Tata's patchier service.</p>
+   </div>
+  </div>
+  <p class="note">Both are worth a test drive. Try the Seltos DCT in stop-go traffic, and check the Sierra's software stability and how responsive the dealer's service team is.</p>
+ </div>
+</section>
+
+<section class="slide" id="s11" aria-label="Sources">
+ <div class="inner">
+  <h2>Sources and caveats</h2>
+  <p>All on-road prices are CarDekho's Bangalore breakups as of 19 Dec 2026, excluding optional dealer extras. Detailed sources for each brand are listed in the two individual decks.</p>
+  <ol class="sources">
+   <li><a href="https://www.cardekho.com/tata-sierra/car-price-in-bangalore.htm">CarDekho: Sierra Bangalore prices</a></li>
+   <li><a href="https://www.cardekho.com/kia/seltos/price-in-bangalore">CarDekho: Seltos Bangalore prices</a></li>
+   <li><a href="https://www.autocarindia.com/car-comparison-reviews/sierra-vs-seltos-vs-duster-vs-kushaq-mid-size-suv-comparison-440469">Autocar: Sierra vs Seltos vs Duster vs Kushaq</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/tata-sierra-vs-kia-seltos-diesel-at-performance-comparison-440905">Autocar: Sierra vs Seltos diesel AT performance</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/kia-seltos-vs-tata-sierra-diesel-automatic-real-world-mileage-compared-440900">Autocar: Sierra vs Seltos diesel AT mileage</a></li>
+   <li><a href="https://www.autocarindia.com/cars/tata/sierra/mileage">Autocar: Sierra tested mileage</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/kia-seltos-turbo-petrol-automatic-real-world-fuel-economy-tested-explained-440524">Autocar: Seltos turbo tested mileage</a></li>
+   <li><a href="https://www.autocarindia.com/car-news/tata-sierra-bharat-ncap-results-revealed-439240">Bharat NCAP: Sierra</a> and <a href="https://www.cardekho.com/news/general/new-kia-seltos-achieves-a-5star-safety-rating-in-bharat-ncap-crash-test-35824.htm">Seltos</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/every-car-tested-by-bharat-ncap-so-far-431936">Autocar: every Bharat NCAP result</a></li>
+   <li><a href="https://www.cardekho.com/news/general/new-kia-seltos-2026-vs-2025-tata-sierra-battle-of-the-2-newest-and-hottest-compact-suvs-35418.htm">CarDekho: Seltos vs Sierra on paper</a></li>
+   <li><a href="https://www.cardekho.com/news/general/kia-seltos-vs-tata-sierra-vs-hyundai-creta-which-compact-suv-to-buy-this-diwali-36861.htm">CarDekho: Seltos vs Sierra vs Creta</a></li>
+   <li>CarDekho variant spec sheets for all ten cars</li>
+  </ol>
+  <div class="callout warn">
+   <h3>Not verified</h3>
+   <ul class="clean">
+    <li>Sierra warranty terms, which are assumed to be 3 years / 1 lakh km like other Tata cars. Kia's 3 years with unlimited km is confirmed.</li>
+    <li>The Sierra's Bharat NCAP child score: 44.73 in Autocar's dedicated article, but 44.43 in its summary list.</li>
+    <li>Whether the Sierra Accomplished (non-plus) has an auto-dimming mirror; climate-zone counts for the Sierra.</li>
+    <li>The Sierra Adventure+ L Turbo, Accomplished Turbo, Seltos HTX A, GTX A and GTX(O) were not road-tested separately. Their performance and mileage are taken from the same engine and gearbox in other variants.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<nav class="chrome" aria-label="Slide navigation">
+  <button type="button" id="prev" aria-label="Previous slide">Prev</button>
+  <select id="jump" aria-label="Jump to slide"></select>
+  <div class="bar" aria-hidden="true"><span id="progress"></span></div>
+  <span id="count"></span>
+  <button type="button" id="next" aria-label="Next slide">Next</button>
+</nav>
+
+<script src="car-deck.js"></script>
+<script>
+/* ---------- data ---------- */
+const TEST = { sT:{city:6.49,hwy:13.70}, sD:{city:11.53,hwy:14.56}, kT:{city:9.27,hwy:14.76}, kD:{city:10.8,hwy:14.3} };
+const sT = {brand:'s', engine:'1.5 turbo-petrol', gearbox:'6-speed torque converter (Aisin)', power:158, torque:255, z100:9.85, k2080:5.75, k40100:7.44, weight:'1,552 kg', mpg:'sT', fuel:'p'};
+const sD = {brand:'s', engine:'1.5 diesel (DPF)', gearbox:'6-speed torque converter', power:116, torque:280, z100:13.37, k2080:7.97, k40100:9.42, weight:'n/a', mpg:'sD', fuel:'d'};
+const kT = {brand:'k', engine:'1.5 turbo-petrol', gearbox:'7-speed dry-clutch DCT', power:158, torque:253, z100:9.87, k2080:5.61, k40100:7.07, weight:'1,467 kg', mpg:'kT', fuel:'p'};
+const kD = {brand:'k', engine:'1.5 diesel (DPF)', gearbox:'6-speed torque converter', power:114, torque:250, z100:13.17, k2080:7.72, k40100:10.04, weight:'n/a', mpg:'kD', fuel:'d'};
+
+const sBase = {wheels:'18-inch, 225/60', vent:N, dseat:'Manual', memory:N, uphol:'Fabric', charger:N, climate:'Automatic', sunroof:'Panoramic',
+  screens:'10.25 cluster + 12.3 touchscreen', hud:N, audio:'4 speakers + 4 tweeters', cam360:Y, adas:N, bsm:N, tailgate:'Powered', rain:Y, irvm:'Manual day/night',
+  connected:N, boot:'622 L', rear:'Roomiest; boss mode', extras:'Terrain modes, frequency-dependent dampers'};
+const kBase = {wheels:'17-inch, 215/60', vent:Y, dseat:'Powered 8-way', memory:N, uphol:'Leatherette', charger:Y, climate:'Dual-zone automatic', sunroof:'Dual-pane panoramic',
+  screens:'12-inch LCD cluster + 12.3 touch + 5-inch climate', hud:N, audio:'Bose, 8 speakers', cam360:N, adas:N, bsm:N, tailgate:'Manual', rain:N, irvm:'Auto-dimming',
+  connected:'Kia Connect 2.0, OTA updates', boot:'447 L (low, high lip)', rear:'Good legroom; headroom only adequate', extras:'Rear sunshades, 64-colour ambient lighting'};
+
+const CARS = {
+ S1:{...sBase,...sT, name:'Adventure+ Turbo AT', short:'Sierra Adv+ Turbo', shortlist:true, ex:1824000, rto:346188, ins:79882, tcs:18240},
+ S2:{...sBase,...sD, name:'Adventure+ Diesel AT', short:'Sierra Adv+ Diesel', shortlist:true, ex:1874000, rto:355623, ins:81722, tcs:18740},
+ S3:{...sBase,...sT, name:'Adventure+ L Turbo AT', short:'Sierra Adv+ L Turbo', ex:1909000, rto:362228, ins:83011, tcs:19090,
+     vent:Y, dseat:'Powered 6-way', uphol:'Leatherette', charger:Y},
+ S4:{...sBase,...sT, name:'Accomplished Turbo AT', short:'Sierra Accomplished Turbo', ex:2009000, rto:403398, ins:86691, tcs:20090, wheels:'19-inch, 225/55', thirsty:true,
+     vent:Y, dseat:'Powered 6-way', uphol:'Leatherette', charger:Y, hud:'AR HUD', audio:'JBL, 12 speakers + subwoofer', adas:'Level 2: ACC, AEB, lane keep (no blind-spot or rear cross-traffic)', irvm:'Not confirmed',
+     extras:'Powered tailgate, terrain modes'},
+ S5:{...sBase,...sT, name:'Accomplished+ Turbo AT', short:'Sierra Acc+ Turbo', shortlist:true, ex:2109000, rto:423378, ins:90371, tcs:21090, wheels:'19-inch, 225/55', thirsty:true,
+     vent:Y, dseat:'Powered 6-way, memory', memory:Y, uphol:'Leatherette', charger:Y, screens:'Triple: 10.25 + 12.3 + 12.3 passenger', hud:'AR HUD',
+     audio:'JBL, 12 speakers + subwoofer + soundbar, Dolby Atmos', adas:'Level 2, full (14 functions)', bsm:Y, tailgate:'Powered, gesture operated', irvm:'Auto-dimming',
+     connected:'iRA: e-call, SOS, live location, built-in navigation', extras:'Air purifier, puddle lamps, rear fog lamp'},
+ K1:{...kBase,...kT, name:'HTX Turbo DCT', short:'Seltos HTX Turbo', shortlist:true, ex:1801901, rto:342018, ins:79069, tcs:18019},
+ K2:{...kBase,...kD, name:'HTX Diesel AT', short:'Seltos HTX Diesel', shortlist:true, ex:1883901, rto:357492, ins:82087, tcs:18839},
+ KA:{...kBase,...kT, name:'HTX A Turbo DCT', short:'Seltos HTX A Turbo', ex:1911901, rto:362775, ins:83117, tcs:19119,
+     screens:'Trinity: 12.3 cluster + 12.3 touch + 5-inch climate', cam360:'Yes, with blind-view monitor', adas:'Level 2 (21 features)', bsm:Y, extras:'Side parking sensors, rear sunshades'},
+ K3:{...kBase,...kT, name:'GTX Turbo DCT', short:'Seltos GTX Turbo', shortlist:true, ex:1951901, rto:370323, ins:84589, tcs:19519, wheels:'18-inch, 215/55',
+     dseat:'Powered 10-way, lumbar', memory:Y, extras:'Projector LED headlamps, relaxation seat, mirror memory'},
+ K4:{...kBase,...kT, name:'GTX A Turbo DCT', short:'Seltos GTX A Turbo', ex:1999901, rto:379381, ins:86356, tcs:19999, wheels:'18-inch, 215/55',
+     dseat:'Powered 10-way, lumbar', memory:Y, screens:'Trinity: 12.3 cluster + 12.3 touch + 5-inch climate', cam360:'Yes, with blind-view monitor', adas:'Level 2 (21 features)', bsm:Y,
+     extras:'Projector LED headlamps, side parking sensors, relaxation seat'},
+ K5:{...kBase,...kT, name:'GTX(O) Turbo DCT', short:'Seltos GTX(O) Turbo', ex:2156900, rto:432948, ins:92134, tcs:21569, wheels:'18-inch, 215/55',
+     dseat:'Powered 10-way, lumbar', memory:Y, screens:'Trinity: 12.3 cluster + 12.3 touch + 5-inch climate', hud:'Yes', cam360:'Yes, with blind-view monitor',
+     adas:'Level 2+ (28 features, highway driving assist)', bsm:Y, rain:Y, connected:'Kia Connect 2.0, OTA, built-in navigation',
+     extras:'Digital key, front and rear dashcams, air purifier, one-touch windows all round'},
+};
+Object.values(CARS).forEach(c => c.onroad = c.ex + c.rto + c.ins + c.tcs);
+
+const blend = (c,h,s) => 1/(s/c + (1-s)/h);
+function fuelYear(c, km=12000, share=.7, pp=111.68, dp=99.56){
+  const t = TEST[c.mpg], f = c.thirsty ? .98 : 1;
+  return km * (c.fuel==='d'?dp:pp) / (blend(t.city*f, t.hwy*f, share));
+}
+
+const BANDS = [
+ {id:'b1', range:'₹22.4–22.7 L', title:'Entry turbo-petrol automatics', cars:['S1','K1'],
+  lede:'The cheapest turbo automatic from each brand, both on your shortlist. They are within ₹27,000 of each other.',
+  sFor:['360° camera, powered tailgate and rain-sensing wipers, none of which the Seltos HTX has','622 L boot and the roomiest rear seat','Torque-converter gearbox: smoother when crawling in traffic','18-inch wheels with taller-sidewall 225/60 tyres'],
+  kFor:['₹27k cheaper on-road and about ₹45k a year less fuel (12,000 km, 70% city)','Ventilated seats, powered driver seat, leatherette, wireless charger','Bose audio, dual-zone climate, dual-pane sunroof, connected car with OTA updates','Quicker at overtaking (40–100 km/h in 7.07 s vs 7.44 s); 85 kg lighter'],
+  winner:'k', verdict:'Seltos HTX Turbo DCT', why:'It costs less to buy and much less to run, and it has the cabin features you use every day, like ventilated seats.', other:'you regularly carry five adults or bulky luggage, want a 360° camera, or don\'t want a DCT in heavy traffic.'},
+ {id:'b2', range:'₹23.3–23.4 L', title:'Diesel automatics', cars:['S2','K2'],
+  lede:'Both diesel automatics on your shortlist, within ₹12,000 of each other. Both have a DPF and a 6-speed torque-converter gearbox.',
+  sFor:['280 Nm vs 250 Nm: quicker from 40 to 100 km/h (9.42 s vs 10.04 s)','Better tested city mileage (11.53 vs 10.8 km/l)','360° camera, powered tailgate, rain-sensing wipers','622 L boot and the roomiest rear seat'],
+  kFor:['Much quieter diesel: reviewers call it "refined, muted", while the Sierra\'s is "noisy"','Kia warranty covers unlimited km for 3 years, which suits the high-mileage driver a diesel is for','Ventilated seats, powered seat, leatherette, wireless charger, Bose audio','Kia\'s strong resale record (Kia quotes 79% retention)'],
+  winner:'k', verdict:'Seltos HTX Diesel AT', why:'The two cost about the same to run, so refinement and the unlimited-kilometre warranty tip it for a high-mileage diesel buyer.', other:'you need the space and boot, or want a 360° camera and powered tailgate. The Sierra is also ₹12k cheaper and slightly more efficient in town.'},
+ {id:'b3', range:'₹23.7–24.3 L', title:'Well-equipped, with or without ADAS', cars:['S3','KA','K3'],
+  lede:'Your Seltos GTX Turbo falls in a gap in the Sierra range. The closest Sierra is the Adventure+ L Turbo. Kia\'s HTX A Turbo, which has ADAS, sits at the same price.',
+  sFor:['Cheapest in the band, ₹53k less than the GTX','Ventilated seats, powered seat, leatherette and wireless charger: matches Seltos comfort','360° camera, powered tailgate, rain-sensing wipers','Space, boot and softer ride on 18-inch wheels'],
+  kFor:['HTX A: Level 2 ADAS (21 features) and 360° camera for only ₹4k more than the Sierra','GTX: 10-way memory seat with lumbar, projector LED headlamps','Both: about ₹45k a year lower fuel cost, Bose audio, dual-zone climate, OTA updates','Both stay under the ₹20 L road-tax line'],
+  winner:'k', verdict:'Seltos HTX A Turbo DCT', why:'At the Sierra Adventure+ L\'s price it adds ADAS and a 360° camera, and it costs much less to run. The plain GTX is the weakest buy in this band.', other:'space and boot matter more than ADAS. The Sierra Adventure+ L is the best-value Sierra.'},
+ {id:'b4', range:'₹24.9–25.2 L', title:'The cheapest ADAS turbo automatics', cars:['S4','K4'],
+  lede:'Neither car is on your shortlist, but these are the cheapest variant from each brand with ADAS and a turbo automatic. They are the natural step up from bands 1 and 3.',
+  sFor:['Head-up display, JBL 12-speaker audio with subwoofer','Powered tailgate, rain-sensing wipers, 360° camera','Space and boot','19-inch wheels'],
+  kFor:['₹33k cheaper on-road. Its ex-showroom price stays under the ₹20 L line; the Sierra\'s ₹20.09 L puts it on the higher road-tax slab','A fuller ADAS suite, including blind-spot monitoring and rear cross-traffic alert','10-way memory seat with lumbar, Trinity screens, projector LED headlamps','About ₹45k a year lower fuel cost, unlimited-km warranty'],
+  winner:'k', verdict:'Seltos GTX A Turbo DCT', why:'It is cheaper and has the more complete ADAS suite and lower running costs. This is the best-value car across both brands.', other:'you want a head-up display and JBL audio, plus more space.'},
+ {id:'b5', range:'₹26.4–27.0 L', title:'Top-spec turbo automatics', cars:['S5','K5'],
+  lede:'Your top Sierra against the most expensive Seltos turbo, the GTX(O), which is ₹60k more. Both are over the ₹20 L road-tax line.',
+  sFor:['₹60k cheaper','Triple screens including a passenger display','JBL 12 speakers with subwoofer, soundbar and Dolby Atmos','Gesture-operated tailgate, air purifier, puddle lamps, larger cabin and boot'],
+  kFor:['Level 2+ ADAS with 28 features, including highway driving assist','Digital key, front and rear dashcams, 10-way memory seat with lumbar','About ₹45k a year lower fuel cost, which covers the price gap in about 16 months','Better-rated cabin quality, unlimited-km warranty'],
+  winner:'s', verdict:'Sierra Accomplished+ Turbo AT', why:'It gives you more car and more features for less money, and has the most impressive cabin of all ten.', other:'you drive more than 10,000 km a year, mostly in the city, where fuel savings make the Seltos cheaper within 2 years. Also pick the Seltos if you want the more advanced ADAS and the dashcams.'},
+];
+
+const ROWS = [
+ ['Price', [
+   ['On-road, Bangalore', c=>lakh(c.onroad), c=>c.onroad, 'low'],
+   ['Ex-showroom', c=>lakh(c.ex)],
+   ['Road-tax slab', c=>c.ex>2000000?'Higher (~20.1%)':'Lower (~19.0%)', c=>c.ex>2000000?1:0, 'low'],
+ ]],
+ ['Drivetrain and performance', [
+   ['Engine', c=>c.engine],
+   ['Gearbox', c=>c.gearbox],
+   ['Power / torque', c=>`${c.power} bhp / ${c.torque} Nm`],
+   ['0–100 km/h (tested)', c=>c.z100+' s', c=>c.z100, 'low'],
+   ['40–100 km/h kickdown', c=>c.k40100+' s', c=>c.k40100, 'low'],
+   ['Kerb weight', c=>c.weight],
+   ['Wheels', c=>c.wheels],
+ ]],
+ ['Running cost', [
+   ['Tested mileage, city / highway', c=>{const t=TEST[c.mpg];return `${t.city} / ${t.hwy} km/l`}, c=>-TEST[c.mpg].city, 'low'],
+   ['Fuel per year (12,000 km, 70% city)', c=>inr(fuelYear(c)), c=>fuelYear(c), 'low'],
+ ]],
+ ['Comfort', [
+   ['Ventilated front seats', c=>c.vent, null, 'yes'],
+   ['Driver seat', c=>c.dseat],
+   ['Seat memory', c=>c.memory, null, 'yes'],
+   ['Upholstery', c=>c.uphol],
+   ['Wireless charger', c=>c.charger, null, 'yes'],
+   ['Climate control', c=>c.climate],
+   ['Sunroof', c=>c.sunroof],
+ ]],
+ ['Screens and audio', [
+   ['Screens', c=>c.screens],
+   ['Head-up display', c=>c.hud, null, 'yes'],
+   ['Audio', c=>c.audio],
+   ['Connected car', c=>c.connected, null, 'yes'],
+ ]],
+ ['Safety and driving aids', [
+   ['360° camera', c=>c.cam360, null, 'yes'],
+   ['ADAS', c=>c.adas, null, 'yes'],
+   ['Blind-spot monitor', c=>c.bsm, null, 'yes'],
+   ['Rain-sensing wipers', c=>c.rain, null, 'yes'],
+   ['Inside mirror', c=>c.irvm],
+ ]],
+ ['Practicality', [
+   ['Tailgate', c=>c.tailgate],
+   ['Boot', c=>c.boot],
+   ['Rear seat', c=>c.rear],
+   ['Other highlights', c=>c.extras],
+ ]],
+];
+
+const cell = x => x===Y?'<span class="yes">✓ Yes</span>':x===N?'<span class="no">✗ No</span>':x;
+const isYes = x => x!==N && x!==undefined && x!=='Not confirmed';
+
+function duelTable(keys){
+  const cars = keys.map(k=>CARS[k]);
+  const head = `<thead><tr><th></th>${cars.map(c=>`<th class="col${c.brand.toUpperCase()}"><span class="v v${c.brand}">${c.short}</span></th>`).join('')}</tr></thead>`;
+  const body = ROWS.map(([g,rows])=>`<tr class="group"><th colspan="${cars.length+1}">${g}</th></tr>`+rows.map(([label,fmt,score,mode])=>{
+    const vals = cars.map(fmt);
+    let best = [];
+    if (mode==='low'){ const sc=cars.map(score); const m=Math.min(...sc); if (sc.some(x=>x!==m)) best=sc.map(x=>x===m); }
+    if (mode==='yes'){ const y=vals.map(isYes); if (y.some(Boolean)&&!y.every(Boolean)) best=y; }
+    return `<tr><th>${label}</th>${vals.map((v,i)=>`<td class="${best[i]?'best':''}">${cell(v)}</td>`).join('')}</tr>`;
+  }).join('')).join('');
+  return `<table class="duel">${head}<tbody>${body}</tbody></table>`;
+}
+
+function renderBand(b, i){
+  const cars = b.cars.map(k=>CARS[k]);
+  const el = $(b.id);
+  const listFor = (arr)=>`<ul class="clean">${arr.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  el.innerHTML = `<div class="inner">
+    <div class="band-head"><span class="range">Band ${i+1} · ${b.range}</span><h2>${b.title}</h2></div>
+    <p class="lede">${b.lede}</p>
+    <div class="contenders" style="grid-template-columns:repeat(${cars.length},1fr)">
+      ${cars.map(c=>`<div style="--vc:var(--${c.brand})"><div class="brand">${c.brand==='s'?'Tata Sierra':'Kia Seltos'}${c.shortlist?'':'<span class="standin-tag">not on your shortlist</span>'}</div>
+        <div class="name">${c.name}</div><div class="p">${lakh(c.onroad)}</div><div class="tagline">on-road Bangalore</div></div>`).join('')}
+    </div>
+    <div class="two">
+      <div><h3><span class="v vs">Reasons to pick the Sierra</span></h3>${listFor(b.sFor)}</div>
+      <div><h3><span class="v vk">Reasons to pick the Seltos</span></h3>${listFor(b.kFor)}</div>
+    </div>
+    <details style="margin-top:.8rem"><summary style="cursor:pointer;font-weight:650">Show the full side-by-side table (better value highlighted in green)</summary>
+      <div class="table-wrap" style="margin-top:.8rem">${duelTable(b.cars)}</div>
+    </details>
+    <div class="band-verdict" style="--vc:var(--${b.winner})"><strong class="w">${b.verdict}</strong><span>${b.why}</span><span class="note">Pick the other if ${b.other}</span></div>
+  </div>`;
+}
+BANDS.forEach(renderBand);
+
+/* ---------- price ruler ---------- */
+(function(){
+  const svg = $('ruler'), x0=40, x1=980, p0=22.0, p1=27.4, ax=165;
+  const X = p => x0 + (p-p0)/(p1-p0)*(x1-x0);
+  let h = `<line class="axis" x1="${x0}" y1="${ax}" x2="${x1}" y2="${ax}"/>`;
+  for (let p=22; p<=27; p++) h += `<line class="axis" x1="${X(p)}" y1="${ax-5}" x2="${X(p)}" y2="${ax+5}"/><text class="tick" x="${X(p)}" y="${ax+22}" text-anchor="middle">₹${p} L</text>`;
+  BANDS.forEach((b,i)=>{
+    const ps = b.cars.map(k=>CARS[k].onroad/1e5), lo=Math.min(...ps)-.08, hi=Math.max(...ps)+.08;
+    h += `<rect class="band" x="${X(lo)}" y="20" width="${X(hi)-X(lo)}" height="290" rx="4"/><text class="bandlabel" x="${(X(lo)+X(hi))/2}" y="14" text-anchor="middle">Band ${i+1}</text>`;
+  });
+  const place = (keys, dir) => {
+    keys.sort((a,b)=>CARS[a].onroad-CARS[b].onroad).forEach((k,i)=>{
+      const c=CARS[k], x=X(c.onroad/1e5), tier=i%3, y = dir<0 ? [118,80,42][tier] : [218,256,294][tier];
+      const col = c.brand==='s'?'var(--s)':'var(--k)';
+      h += `<line x1="${x}" y1="${ax}" x2="${x}" y2="${dir<0?y+8:y-20}" stroke="${col}" stroke-width="1.5" opacity=".7"/>`;
+      h += `<g class="${c.shortlist?'':'standin'}"><circle cx="${x}" cy="${ax}" r="7" stroke="${col}" stroke-width="3" fill="${c.shortlist?col:'var(--ink)'}"/></g>`;
+      h += `<text class="lbl" x="${x}" y="${dir<0?y-14:y}" text-anchor="middle">${c.name}</text><text class="price" x="${x}" y="${dir<0?y+2:y+16}" text-anchor="middle">${lakh(c.onroad)}</text>`;
+    });
+  };
+  place(Object.keys(CARS).filter(k=>k[0]==='S'), -1);
+  place(Object.keys(CARS).filter(k=>k[0]==='K'), 1);
+  svg.innerHTML = h;
+})();
+
+/* ---------- platform table ---------- */
+const PLATFORM = [
+ ['Length × width × height','4,340 × 1,841 × 1,715 mm','4,460 × 1,830 × 1,635 mm',null],
+ ['Wheelbase','2,730 mm','2,690 mm','s'],
+ ['Boot','622 L, well shaped','447 L, deep but low with a high lip','s'],
+ ['Rear seat','Autocar: "easily the roomiest"; boss mode','Good legroom; headroom only adequate; raised centre seat','s'],
+ ['Ground clearance','205 mm','190–200 mm (sources differ)','s'],
+ ['Turbo-petrol gearbox','6-speed torque converter (Aisin): smooth when creeping','7-speed dry-clutch DCT: quicker and more efficient, but can hesitate at low speed','—'],
+ ['Turbo-petrol city mileage (tested)','6.49 km/l','9.27 km/l','k'],
+ ['Diesel city mileage (tested)','11.53 km/l','10.8 km/l','s'],
+ ['Diesel refinement','"Noisy… noticeable vibrations"','"Refined, muted"','k'],
+ ['Bharat NCAP adult / child','5★ · 31.14 / 32 · 44.73 / 49','5★ · 31.70 / 32 · 45 / 49','k'],
+ ['Powered tailgate','Every variant in this comparison','Not offered on any Seltos','s'],
+ ['360° camera','Every variant in this comparison','Only on A and (O) trims','s'],
+ ['Ventilated seats','From Adventure+ L upwards','Every variant in this comparison','k'],
+ ['Connected car and OTA updates','Accomplished+ only','Every variant (Kia Connect 2.0)','k'],
+ ['Warranty','Not confirmed (Tata usually gives 3 yr / 1 lakh km)','3 yr / unlimited km, extendable to 7 yr','k'],
+ ['Resale','New model, no data yet','Kia quotes 79% retention; assured buy-back up to 75% at 3 yr','k'],
+ ['Service experience','Owners\' most common complaint is inconsistent service','Mostly positive; a few repeat-visit complaints','k'],
+ ['Reviewer verdict','Best for space, design and audio','Autocar: best all-rounder; Indian Car of the Year 2027','k'],
+];
+$('platform').querySelector('tbody').innerHTML = PLATFORM.map(([l,s,k,w])=>
+  `<tr><th>${l}</th><td class="${w==='s'?'best':''}">${s}</td><td class="${w==='k'?'best':''}">${k}</td></tr>`).join('');
+
+/* ---------- ownership cost ---------- */
+function tco(){
+  const km=+$('km').value, share=+$('city').value/100, yrs=+$('yrs').value, pp=+$('pp').value, dp=+$('dp').value;
+  $('kmOut').textContent=km.toLocaleString('en-IN')+' km'; $('cityOut').textContent=Math.round(share*100)+'% city'; $('yrsOut').textContent=yrs+(yrs>1?' years':' year');
+  $('tcoHead').textContent=`On-road + fuel, ${yrs} yr`;
+  $('tcoTable').innerHTML = BANDS.map((b,i)=>{
+    const rows=b.cars.map(k=>{const c=CARS[k], f=fuelYear(c,km,share,pp,dp); return {c,f,t:c.onroad+f*yrs};});
+    const m=Math.min(...rows.map(r=>r.t));
+    return `<tr class="bandrow"><th colspan="4">Band ${i+1} · ${b.range} · ${b.title}</th></tr>`+rows.map(r=>
+      `<tr><th><span class="v v${r.c.brand}">${r.c.short}</span></th><td class="num">${inr(r.c.onroad)}</td><td class="num">${inr(r.f)}</td><td class="num ${r.t===m?'win':''}">${inr(r.t)}${r.t===m?' ✓':''}</td></tr>`).join('');
+  }).join('');
+}
+['km','city','yrs','pp','dp'].forEach(id=>$(id).addEventListener('input',tco)); tco();
+
+/* ---------- scoreboard ---------- */
+$('scoreboard').innerHTML = BANDS.map((b,i)=>`<tr><th>Band ${i+1}<br><small>${b.range}</small></th><td><span class="v v${b.winner}">${b.verdict}</span></td><td>${b.why}</td><td>${b.other.charAt(0).toUpperCase()+b.other.slice(1)}</td></tr>`).join('');
+
+deckNav();
+</script>
+</body>
+</html>

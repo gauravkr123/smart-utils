@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Take-Home Salary — New vs Old Tax Regime Comparison (India)</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#e2e8f0; --red:#f87171; --green:#22c55e; --border:#334155; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1280px; margin:0 auto; padding:24px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; font-size:.9rem; }
+  .grid { display:grid; grid-template-columns: 380px 1fr; gap:20px; align-items:start; }
+  @media (max-width: 950px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .card + .card { margin-top:20px; }
+  .card h2 { font-size:1.05rem; margin:0 0 12px; }
+  h3 { font-size:.95rem; margin:20px 0 4px; padding-top:14px; border-top:1px solid var(--border); }
+  h3 small { color:var(--muted); font-weight:400; }
+  label { display:block; font-size:.82rem; color:var(--muted); margin:10px 0 4px; }
+  input, select { width:100%; padding:9px; border-radius:8px; border:1px solid var(--border); background:#0b1220; color:var(--text); font-size:.95rem; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .chk { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:.88rem; }
+  .chk input { width:auto; }
+  .chk label { margin:0; color:var(--text); }
+  .cards { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .rc { border:1px solid var(--border); border-radius:10px; padding:14px; background:#0b1220; position:relative; }
+  .rc.best { border-color:var(--green); background:linear-gradient(160deg,#052e16,#0b1220); }
+  .rc .nm { font-size:.82rem; color:var(--muted); }
+  .rc .val { font-size:1.55rem; font-weight:700; margin:4px 0; }
+  .rc .meta { font-size:.78rem; color:var(--muted); }
+  .rc .delta { font-size:.8rem; margin-top:6px; }
+  .badge { position:absolute; top:10px; right:10px; background:var(--green); color:#052e16; font-size:.7rem; font-weight:700; padding:2px 7px; border-radius:20px; }
+  table { width:100%; border-collapse:collapse; font-size:.88rem; }
+  td, th { padding:7px 6px; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
+  td:first-child, th:first-child { text-align:left; white-space:normal; }
+  th { color:var(--muted); font-weight:500; }
+  th.best, td.best { background:rgba(34,197,94,.08); }
+  .ded { color:var(--red); }
+  .tot td { font-weight:700; border-top:2px solid var(--border); }
+  .hl td { font-weight:700; color:var(--green); }
+  .note { font-size:.78rem; color:var(--muted); margin-top:12px; line-height:1.5; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .tabs button { background:#0b1220; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:.82rem; }
+  .tabs button.on { border-color:var(--green); color:var(--green); }
+  .bars .b { display:grid; grid-template-columns: 170px 1fr 100px; gap:8px; align-items:center; font-size:.82rem; margin:6px 0; }
+  .bars .track { background:#0b1220; border-radius:6px; height:14px; overflow:hidden; }
+  .bars .fill { height:100%; background:var(--red); }
+  .bars .b span:last-child { text-align:right; }
+  .scroll { overflow-x:auto; }
+  .callout { background:#0b1220; border-left:3px solid var(--green); padding:10px 12px; border-radius:6px; font-size:.88rem; margin-top:14px; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚖️ Take-Home Salary: New vs Old Tax Regime</h1>
+  <p class="sub">India · Private salaried employee · Compares New Regime FY 2025-26 (current), New Regime FY 2024-25 &amp; FY 2023-24 (older slabs), and the Old Regime</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Salary details</h2>
+      <label for="ctc">Annual CTC (₹)</label>
+      <input id="ctc" type="number" min="0" step="10000" value="1500000" />
+      <div class="row">
+        <div>
+          <label for="basicPct">Basic (% of fixed CTC)</label>
+          <input id="basicPct" type="number" min="10" max="100" value="40" />
+        </div>
+        <div>
+          <label for="variable">Variable / bonus (₹/yr)</label>
+          <input id="variable" type="number" min="0" step="10000" value="0" />
+        </div>
+      </div>
+      <div class="chk"><input id="includeVar" type="checkbox" /><label for="includeVar">Spread variable pay into monthly take-home</label></div>
+
+      <label for="pfMode">Employee PF contribution</label>
+      <select id="pfMode">
+        <option value="capped">12% of Basic, capped at ₹15,000 wage (₹1,800/mo)</option>
+        <option value="full">12% of full Basic</option>
+        <option value="none">Not applicable</option>
+      </select>
+      <div class="chk"><input id="employerPfInCtc" type="checkbox" checked /><label for="employerPfInCtc">Employer PF is part of CTC</label></div>
+      <div class="chk"><input id="gratuityInCtc" type="checkbox" checked /><label for="gratuityInCtc">Gratuity (4.81% of Basic) is part of CTC</label></div>
+
+      <div class="row">
+        <div>
+          <label for="ptState">Professional Tax</label>
+          <select id="ptState">
+            <option value="2500">Maharashtra (₹2,500)</option>
+            <option value="2400" selected>Karnataka (₹2,400)</option>
+            <option value="2500">Tamil Nadu (~₹2,500)</option>
+            <option value="2500">Telangana (₹2,500)</option>
+            <option value="2500">West Bengal (₹2,500)</option>
+            <option value="2400">Gujarat (₹2,400)</option>
+            <option value="2500">Andhra Pradesh (₹2,500)</option>
+            <option value="0">Delhi / UP / Haryana (₹0)</option>
+          </select>
+        </div>
+        <div>
+          <label for="npsPct">Employer NPS (% of Basic)</label>
+          <input id="npsPct" type="number" min="0" max="14" value="0" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="healthIns">Insurance / other (₹/mo)</label>
+          <input id="healthIns" type="number" min="0" value="0" />
+        </div>
+        <div>
+          <label for="otherIncome">Other taxable income (₹/yr)</label>
+          <input id="otherIncome" type="number" min="0" value="0" />
+        </div>
+      </div>
+
+      <h3>Old regime only <small>— exemptions &amp; deductions</small></h3>
+      <div class="row">
+        <div>
+          <label for="age">Age</label>
+          <select id="age">
+            <option value="0">Below 60</option>
+            <option value="1">60–79 (senior)</option>
+            <option value="2">80+ (super senior)</option>
+          </select>
+        </div>
+        <div>
+          <label for="hraPct">HRA (% of Basic)</label>
+          <input id="hraPct" type="number" min="0" max="100" value="50" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="rent">Rent paid (₹/mo)</label>
+          <input id="rent" type="number" min="0" step="1000" value="25000" />
+        </div>
+        <div>
+          <label for="metro">City</label>
+          <select id="metro">
+            <option value="1">Metro (Delhi/Mumbai/Kolkata/Chennai) — 50%</option>
+            <option value="0" selected>Non-metro — 40%</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="inv80c">80C investments excl. EPF (₹/yr)</label>
+          <input id="inv80c" type="number" min="0" step="5000" value="100000" />
+        </div>
+        <div>
+          <label for="d80d">80D health premium (₹/yr)</label>
+          <input id="d80d" type="number" min="0" step="1000" value="25000" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="nps1b">Own NPS 80CCD(1B) (₹/yr, max 50k)</label>
+          <input id="nps1b" type="number" min="0" step="5000" value="0" />
+        </div>
+        <div>
+          <label for="homeLoan">Home loan interest 24(b) (₹/yr, max 2L)</label>
+          <input id="homeLoan" type="number" min="0" step="10000" value="0" />
+        </div>
+      </div>
+      <label for="otherExempt">Other exemptions — LTA, meal coupons etc. (₹/yr)</label>
+      <input id="otherExempt" type="number" min="0" step="1000" value="0" />
+
+      <p class="note">80C is capped at ₹1.5L including your EPF. 80D limits: ₹25k self/family (₹50k if senior) + ₹25k/₹50k for parents (capped here at ₹1L total). Employer NPS deduction: 14% of Basic in the new regime from FY 2024-25, 10% in the old regime and in FY 2023-24.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>Monthly take-home by regime</h2>
+        <div class="cards" id="cards"></div>
+        <div class="callout" id="callout"></div>
+      </div>
+
+      <div class="card">
+        <h2>Side-by-side computation (annual)</h2>
+        <div class="scroll"><table id="cmpTbl"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Annual income tax</h2>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <div class="card">
+        <h2>Slab-wise tax</h2>
+        <div class="tabs" id="tabs"></div>
+        <table id="slabTbl"></table>
+        <div class="note" id="rulesNote"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Estimates only. Investments, rent and premiums are your own spending; take-home shown is salary credited after tax, PF, PT and payroll deductions. Actual TDS depends on your employer's payroll and declarations. Not tax advice.</p>
+</div>
+
+<script>
+const L = 100000;
+const REGIMES = [
+  {
+    id: "new26", name: "New Regime FY 2025-26", short: "New '25-26",
+    std: 75000, npsCap: 0.14, maxSur: 0.25, rebateLimit: 12 * L, rebateMax: 60000, rebateMarginal: true, old: false,
+    slabs: () => [[0, 4*L, 0], [4*L, 8*L, .05], [8*L, 12*L, .10], [12*L, 16*L, .15], [16*L, 20*L, .20], [20*L, 24*L, .25], [24*L, Infinity, .30]],
+    rules: "Std deduction ₹75,000 · 87A rebate up to ₹60,000 if taxable ≤ ₹12L (marginal relief above) · surcharge capped at 25%.",
+  },
+  {
+    id: "new25", name: "New Regime FY 2024-25", short: "New '24-25",
+    std: 75000, npsCap: 0.14, maxSur: 0.25, rebateLimit: 7 * L, rebateMax: 25000, rebateMarginal: true, old: false,
+    slabs: () => [[0, 3*L, 0], [3*L, 7*L, .05], [7*L, 10*L, .10], [10*L, 12*L, .15], [12*L, 15*L, .20], [15*L, Infinity, .30]],
+    rules: "Std deduction ₹75,000 · 87A rebate up to ₹25,000 if taxable ≤ ₹7L (marginal relief above) · surcharge capped at 25%.",
+  },
+  {
+    id: "new24", name: "New Regime FY 2023-24", short: "New '23-24",
+    std: 50000, npsCap: 0.10, maxSur: 0.25, rebateLimit: 7 * L, rebateMax: 25000, rebateMarginal: true, old: false,
+    slabs: () => [[0, 3*L, 0], [3*L, 6*L, .05], [6*L, 9*L, .10], [9*L, 12*L, .15], [12*L, 15*L, .20], [15*L, Infinity, .30]],
+    rules: "Std deduction ₹50,000 · 87A rebate up to ₹25,000 if taxable ≤ ₹7L (marginal relief above) · surcharge capped at 25%.",
+  },
+  {
+    id: "old", name: "Old Regime", short: "Old",
+    std: 50000, npsCap: 0.10, maxSur: 0.37, rebateLimit: 5 * L, rebateMax: 12500, rebateMarginal: false, old: true,
+    slabs: age => {
+      const nil = [2.5*L, 3*L, 5*L][age];
+      const s = [[0, nil, 0]];
+      if (nil < 5*L) s.push([nil, 5*L, .05]);
+      s.push([5*L, 10*L, .20], [10*L, Infinity, .30]);
+      return s;
+    },
+    rules: "Std deduction ₹50,000 · HRA, LTA, PT, 80C/80D/80CCD(1B), home-loan interest allowed · 87A rebate up to ₹12,500 if taxable ≤ ₹5L (no marginal relief) · surcharge up to 37%.",
+  },
+];
+
+const $ = id => document.getElementById(id);
+const num = id => Math.max(0, +$(id).value || 0);
+const inr = n => (n < 0 ? "-₹" : "₹") + Math.round(Math.abs(n)).toLocaleString("en-IN");
+let selected = "new26";
+
+function slabTax(income, slabs) {
+  let tax = 0; const rows = [];
+  for (const [lo, hi, r] of slabs) {
+    if (income <= lo) break;
+    const amt = Math.min(income, hi) - lo;
+    tax += amt * r;
+    rows.push({ lo, hi, r, tax: amt * r });
+  }
+  return { tax, rows };
+}
+
+function afterRebate(r, income, age) {
+  const t = slabTax(income, r.slabs(age)).tax;
+  if (income <= r.rebateLimit) return Math.max(0, t - r.rebateMax);
+  return r.rebateMarginal ? Math.min(t, income - r.rebateLimit) : t;
+}
+
+const SUR = [[5e6, .10], [1e7, .15], [2e7, .25], [5e7, .37]];
+function surRate(r, income) {
+  let rate = 0;
+  for (const [th, rt] of SUR) if (income > th) rate = Math.min(rt, r.maxSur);
+  return rate;
+}
+
+function regimeTax(r, income, age) {
+  const base = afterRebate(r, income, age);
+  const rate = surRate(r, income);
+  let sur = base * rate;
+  if (rate > 0) {
+    const th = SUR.find(([t, rt]) => Math.min(rt, r.maxSur) === rate)[0];
+    const maxTotal = afterRebate(r, th, age) * (1 + surRate(r, th)) + (income - th);
+    if (base + sur > maxTotal) sur = Math.max(0, maxTotal - base);
+  }
+  const cess = (base + sur) * 0.04;
+  return { slab: slabTax(income, r.slabs(age)), base, sur, cess, total: base + sur + cess };
+}
+
+function salary() {
+  const ctc = num("ctc");
+  const variable = Math.min(num("variable"), ctc);
+  const fixed = ctc - variable;
+  const basic = fixed * num("basicPct") / 100;
+  const pfMode = $("pfMode").value;
+  const empPf = pfMode === "capped" ? Math.min(basic, 15000 * 12) * 0.12 : pfMode === "full" ? basic * 0.12 : 0;
+  const employerPf = $("employerPfInCtc").checked ? empPf : 0;
+  const gratuity = $("gratuityInCtc").checked ? basic * 0.0481 : 0;
+  const employerNps = basic * Math.min(num("npsPct"), 14) / 100;
+  const grossFixed = fixed - employerPf - gratuity - employerNps;
+  const includeVar = $("includeVar").checked;
+  const hra = Math.min(basic * num("hraPct") / 100, Math.max(0, grossFixed - basic));
+  return {
+    ctc, variable, fixed, basic, empPf, employerPf, gratuity, employerNps, grossFixed, includeVar, hra,
+    grossPaid: grossFixed + (includeVar ? variable : 0),
+    grossForTax: grossFixed + variable + employerNps,
+    pt: +$("ptState").value || 0,
+    health: num("healthIns"),
+    otherIncome: num("otherIncome"),
+    age: +$("age").value,
+  };
+}
+
+function evaluate(r, s, extraOldDeduction = 0) {
+  const npsDed = Math.min(s.employerNps, s.basic * r.npsCap);
+  const salaryIncome = s.grossForTax;
+  const std = Math.min(r.std, salaryIncome);
+  const d = { hraEx: 0, otherEx: 0, pt: 0, homeLoan: 0, c80: 0, d80: 0, nps1b: 0, npsDed, std };
+  if (r.old) {
+    const rentYr = num("rent") * 12;
+    d.hraEx = Math.min(s.hra, Math.max(0, rentYr - 0.1 * s.basic), s.basic * ($("metro").value === "1" ? 0.5 : 0.4));
+    d.otherEx = Math.min(num("otherExempt"), Math.max(0, s.grossFixed - s.basic - d.hraEx));
+    d.pt = Math.min(s.pt, 2500);
+    d.homeLoan = Math.min(num("homeLoan"), 2 * L);
+    d.c80 = Math.min(1.5 * L, s.empPf + num("inv80c"));
+    d.d80 = Math.min(num("d80d"), L);
+    d.nps1b = Math.min(num("nps1b"), 50000);
+  }
+  const netSalary = Math.max(0, salaryIncome - d.hraEx - d.otherEx - std - d.pt);
+  const gti = Math.max(0, netSalary + s.otherIncome - d.homeLoan);
+  const chapVIA = d.c80 + d.d80 + d.nps1b + npsDed + extraOldDeduction;
+  const taxable = Math.max(0, gti - chapVIA);
+  const tax = regimeTax(r, taxable, s.age);
+  const monthly = (s.grossPaid - tax.total - s.empPf - s.pt - s.health * 12) / 12;
+  return { r, d, chapVIA, gti, taxable, tax, monthly };
+}
+
+// Extra old-regime deductions needed so old-regime tax equals the given target tax
+function breakEven(s, targetTax) {
+  const old = REGIMES.find(r => r.old);
+  if (evaluate(old, s).tax.total <= targetTax) return 0;
+  let lo = 0, hi = s.grossForTax + s.otherIncome;
+  for (let i = 0; i < 50; i++) {
+    const mid = (lo + hi) / 2;
+    if (evaluate(old, s, mid).tax.total > targetTax) lo = mid; else hi = mid;
+  }
+  return hi;
+}
+
+function compute() {
+  const s = salary();
+  const res = REGIMES.map(r => evaluate(r, s));
+  const best = res.reduce((a, b) => (b.monthly > a.monthly ? b : a));
+  const cur = res[0];
+
+  $("cards").innerHTML = res.map(x => {
+    const diff = x.monthly - cur.monthly;
+    const isBest = x === best;
+    return `<div class="rc ${isBest ? "best" : ""}">
+      ${isBest ? '<span class="badge">BEST</span>' : ""}
+      <div class="nm">${x.r.name}</div>
+      <div class="val">${inr(x.monthly)}</div>
+      <div class="meta">Tax ${inr(x.tax.total)}/yr · ${inr(x.tax.total / 12)}/mo</div>
+      <div class="delta" style="color:${diff > 0 ? "var(--green)" : diff < 0 ? "var(--red)" : "var(--muted)"}">
+        ${x === cur ? "Current regime (baseline)" : `${diff >= 0 ? "+" : ""}${inr(diff)}/mo vs current`}
+      </div></div>`;
+  }).join("");
+
+  const old = res[3];
+  const be = breakEven(s, cur.tax.total);
+  const oldDiff = old.monthly - cur.monthly;
+  $("callout").innerHTML = oldDiff > 0
+    ? `With your deductions, the <b>Old Regime</b> gives <b>${inr(oldDiff)}/month (${inr(oldDiff * 12)}/yr)</b> more than the current New Regime.`
+    : `The <b>current New Regime</b> beats the Old Regime by <b>${inr(-oldDiff)}/month (${inr(-oldDiff * 12)}/yr)</b>.
+       ${be > 0 ? `You'd need about <b>${inr(be)}</b> more in old-regime deductions/exemptions to break even.` : ""}`;
+  $("callout").innerHTML += `<br>Compared with the older new-regime slabs, FY 2025-26 saves you <b>${inr(cur.monthly - res[1].monthly)}/mo</b> vs FY 2024-25 and <b>${inr(cur.monthly - res[2].monthly)}/mo</b> vs FY 2023-24.`;
+
+  const bi = res.indexOf(best);
+  const cls = i => (i === bi ? ' class="best"' : "");
+  const row = (label, fn, opt = {}) => `<tr${opt.cls ? ` class="${opt.cls}"` : ""}><td>${label}</td>${res.map((x, i) => {
+    const v = fn(x);
+    return `<td${cls(i)}>${v === null ? "—" : (opt.neg && v ? "-" : "") + inr(v)}</td>`;
+  }).join("")}</tr>`;
+
+  $("cmpTbl").innerHTML = `
+    <tr><th></th>${res.map((x, i) => `<th${cls(i)}>${x.r.short}</th>`).join("")}</tr>
+    ${row("Gross salary (incl. variable" + (s.employerNps ? " + employer NPS" : "") + ")", () => s.grossForTax)}
+    ${row("HRA exemption 10(13A)", x => (x.r.old ? x.d.hraEx : null), { neg: true, cls: "ded" })}
+    ${row("Other exemptions (LTA etc.)", x => (x.r.old ? x.d.otherEx : null), { neg: true, cls: "ded" })}
+    ${row("Standard deduction", x => x.d.std, { neg: true, cls: "ded" })}
+    ${row("Professional tax 16(iii)", x => (x.r.old ? x.d.pt : null), { neg: true, cls: "ded" })}
+    ${s.otherIncome ? row("Other income", () => s.otherIncome) : ""}
+    ${row("Home loan interest 24(b)", x => (x.r.old ? x.d.homeLoan : null), { neg: true, cls: "ded" })}
+    ${row("80C (EPF + investments)", x => (x.r.old ? x.d.c80 : null), { neg: true, cls: "ded" })}
+    ${row("80D health insurance", x => (x.r.old ? x.d.d80 : null), { neg: true, cls: "ded" })}
+    ${row("80CCD(1B) own NPS", x => (x.r.old ? x.d.nps1b : null), { neg: true, cls: "ded" })}
+    ${row("80CCD(2) employer NPS", x => x.d.npsDed, { neg: true, cls: "ded" })}
+    ${row("<b>Taxable income</b>", x => x.taxable, { cls: "tot" })}
+    ${row("Tax on slabs", x => x.tax.slab.tax)}
+    ${row("Rebate 87A / marginal relief", x => x.tax.slab.tax - x.tax.base, { neg: true, cls: "ded" })}
+    ${row("Surcharge", x => x.tax.sur)}
+    ${row("Cess (4%)", x => x.tax.cess)}
+    ${row("<b>Total income tax</b>", x => x.tax.total, { cls: "tot" })}
+    ${row("Monthly gross credited", () => s.grossPaid / 12)}
+    ${row("Monthly TDS", x => x.tax.total / 12, { neg: true, cls: "ded" })}
+    ${row("Monthly employee PF", () => s.empPf / 12, { neg: true, cls: "ded" })}
+    ${row("Monthly PT + other", () => s.pt / 12 + s.health, { neg: true, cls: "ded" })}
+    ${row("Monthly take-home", x => x.monthly, { cls: "hl" })}
+    ${row("Annual take-home", x => x.monthly * 12 + (s.includeVar ? 0 : s.variable))}`;
+
+  const maxTax = Math.max(...res.map(x => x.tax.total), 1);
+  $("bars").innerHTML = res.map(x => `<div class="b"><span>${x.r.name}</span>
+    <div class="track"><div class="fill" style="width:${x.tax.total / maxTax * 100}%;${x === best ? "background:var(--green)" : ""}"></div></div>
+    <span>${inr(x.tax.total)}</span></div>`).join("");
+
+  $("tabs").innerHTML = res.map(x => `<button data-id="${x.r.id}" class="${x.r.id === selected ? "on" : ""}">${x.r.name}</button>`).join("");
+  const sel = res.find(x => x.r.id === selected);
+  $("slabTbl").innerHTML = `<tr><th>Slab (taxable ${inr(sel.taxable)})</th><th>Rate</th><th>Tax</th></tr>` +
+    sel.tax.slab.rows.map(r => `<tr><td>${inr(r.lo)} – ${r.hi === Infinity ? "above" : inr(r.hi)}</td><td>${(r.r * 100).toFixed(0)}%</td><td>${inr(r.tax)}</td></tr>`).join("") +
+    `<tr class="tot"><td>Total on slabs</td><td></td><td>${inr(sel.tax.slab.tax)}</td></tr>`;
+  $("rulesNote").textContent = sel.r.rules;
+}
+
+$("tabs").addEventListener("click", e => {
+  if (e.target.dataset.id) { selected = e.target.dataset.id; compute(); }
+});
+document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", compute));
+compute();
+</script>
+</body>
+</html>

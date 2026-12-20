@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tata Sierra automatics compared for Bangalore (Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="car-deck.css">
+<style>
+:root{
+  --paper:#E8ECE9;      /* Munnar Mist, washed out */
+  --card:#F5F7F5;
+  --ink:#1C2629;
+  --slate:#56646A;
+  --rule:#C2CBC7;
+  /* turbo-petrol trims run yellow → red as equipment rises; diesel is blue */
+  --a:#E9A916;          /* Adventure+ Turbo: Andaman Adventure */
+  --b:#3C6B88;          /* Adventure+ Diesel: Coorg Clouds */
+  --l:#C97A12;          /* Adventure+ L Turbo */
+  --m:#B4522A;          /* Accomplished Turbo */
+  --c:#9B2E35;          /* Accomplished+ Turbo: Bengal Rouge */
+  --good:#2F6B45;
+  --bad:#9B2E35;
+}
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1" aria-label="Title">
+ <div class="inner">
+  <svg class="hero-car" viewBox="0 0 900 330" role="img" aria-label="Side profile of the Tata Sierra with its wrap-around rear glass">
+    <line class="road" x1="0" y1="296" x2="900" y2="296"/>
+    <path class="body" d="M150 250 L150 180 Q152 160 172 156 L262 146 L300 72 Q306 58 322 58 L718 58 Q740 58 748 76 L772 150 L772 250 Z"/>
+    <path class="glass dim" d="M318 76 L420 76 L420 140 L284 140 Z"/>
+    <path class="glass dim" d="M434 76 L530 76 L530 140 L434 140 Z"/>
+    <path class="glass" d="M544 76 L716 76 Q728 76 733 90 L752 140 L544 140 Z"/>
+    <line class="body" x1="150" y1="206" x2="772" y2="206"/>
+    <line class="body" x1="320" y1="50" x2="700" y2="50"/>
+    <circle class="wheel" cx="260" cy="256" r="40"/><circle class="wheel" cx="260" cy="256" r="15"/>
+    <circle class="wheel" cx="664" cy="256" r="40"/><circle class="wheel" cx="664" cy="256" r="15"/>
+  </svg>
+  <h1>Which Sierra automatic should you buy in Bangalore?</h1>
+  <p class="lede">Five automatic Tata Sierras compared on Bangalore on-road prices, road tests, running costs, every feature difference and owner feedback. Your three shortlisted variants are compared with the two trims between them. Prices as of 19 December 2026.</p>
+  <div class="hero-variants" id="heroVariants"></div>
+  <p class="note" style="margin-top:2rem;color:#8FA09A">Use ← → or Page Up/Down to move between slides. Press D on the feature list to show differences only.</p>
+  <p class="note" style="display:flex;gap:1.5rem;flex-wrap:wrap"><a style="color:#B9C4C0" href="kia-seltos-comparison.html">Kia Seltos deck</a><a style="color:#B9C4C0" href="sierra-vs-seltos.html">Sierra vs Seltos by price band</a></p>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="At a glance">
+ <div class="inner">
+  <h2>The five cars at a glance</h2>
+  <p class="lede">All five share the same body, the same 5-star crash structure and a 6-speed torque-converter automatic. Four use the turbo-petrol engine and differ only in equipment. The diesel has the Adventure+'s equipment.</p>
+  <div class="glance" id="glance"></div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="Bangalore on-road price">
+ <div class="inner">
+  <h2>What you actually pay in Bangalore</h2>
+  <div class="legend">
+    <span><i style="background:var(--slate)"></i>Insurance (1st year)</span>
+    <span><i style="background:var(--ink)"></i>Karnataka lifetime road tax and registration</span>
+    <span><i style="background:#8A9599"></i>TCS 1% (claimable against income tax)</span>
+  </div>
+  <div id="stacks"></div>
+  <div class="table-wrap" style="max-height:none">
+  <table class="wide"><thead data-heads="num" data-first="Bangalore breakup"></thead><tbody id="priceTable"></tbody></table>
+  </div>
+  <div class="cols" style="margin-top:1.5rem">
+   <div class="callout warn">
+    <h3>The ₹20 lakh road tax line</h3>
+    <p>Karnataka's lifetime road tax rises from about 19.0% to about 20.1% once the ex-showroom price passes ₹20 lakh. Both Accomplished trims cross that line; the Accomplished Turbo misses it by only ₹9,000. The extra rate alone adds roughly ₹22–23k. That is why the Accomplished Turbo costs ₹1.46 lakh more on the road than the Adventure+ L, against a ₹1.00 lakh ex-showroom gap.</p>
+   </div>
+   <div class="callout info">
+    <h3>Diesel is not penalised here</h3>
+    <p>Karnataka charges the same road tax on petrol and diesel. The diesel's extra ₹61,775 is just its ₹50,000 higher ex-showroom price plus tax and insurance on that difference. Dealers will also offer about ₹22–23k of optional accessories. These are not included above and you can decline them.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="Engines and gearbox">
+ <div class="inner">
+  <h2>Engines, gearbox and chassis</h2>
+  <p class="lede">There are only two drivetrains. Everything in the turbo column applies to all four turbo trims.</p>
+  <div class="table-wrap" style="max-height:none">
+  <table>
+   <thead><tr><th></th><th>Turbo-petrol: <span id="turboChips"></span></th><th><span class="v" style="--vc:var(--b)">Adv+ Diesel AT</span></th></tr></thead>
+   <tbody>
+    <tr><th>Engine</th><td>1.5L TGDi "Hyperion", Tata's in-house design (also fitted to the Harrier)</td><td>1.5L Kryojet, common-rail with a variable-geometry turbo</td></tr>
+    <tr><th>Displacement</th><td>1,498 cc, 4 cylinders, 16 valves</td><td>1,497 cc, 4 cylinders, 16 valves</td></tr>
+    <tr><th>Power</th><td class="win">158 bhp (160 PS) at 5,000 rpm</td><td>116 bhp (118 PS) at 4,000 rpm</td></tr>
+    <tr><th>Torque</th><td>255 Nm at 1,750–4,000 rpm</td><td class="win">280 Nm at 1,500–2,750 rpm <small>(the manual gets only 260 Nm)</small></td></tr>
+    <tr><th>Fuel system</th><td>Direct injection, E20-compatible</td><td>CRDi with a diesel particulate filter (DPF)</td></tr>
+    <tr><th>Gearbox</th><td>6-speed Aisin torque-converter automatic with paddles</td><td>6-speed torque-converter automatic with paddles (supplier not published)</td></tr>
+    <tr><th>Gear lever</th><td colspan="2">Short monostable shifter. Drive modes: City and Sport. Terrain modes: Normal, Wet and Rough</td></tr>
+    <tr><th>Engine speed at 100 km/h</th><td>About 1,750 rpm in 6th gear</td><td>Not published</td></tr>
+    <tr><th>Kerb weight</th><td>1,552 kg</td><td>Not confirmed</td></tr>
+    <tr><th>Idle start-stop</th><td colspan="2">Not offered</td></tr>
+    <tr><th>Drive</th><td colspan="2">Front-wheel drive only</td></tr>
+    <tr><th>Suspension</th><td colspan="2">MacPherson strut front, twist-beam rear. Frequency-dependent ("Super Glide") dampers on Adventure+ and above</td></tr>
+    <tr><th>Wheels</th><td>18-inch, 225/60 on Adv+ and Adv+ L; 19-inch "Magnum", 225/55 on both Accomplished trims</td><td>18-inch, 225/60</td></tr>
+    <tr><th>Brakes</th><td colspan="2">Discs on all four wheels, electronic parking brake with auto hold</td></tr>
+    <tr><th>Steering</th><td colspan="2">Electric, tilt and telescopic adjustment, 5.3 m turning radius</td></tr>
+    <tr><th>Size</th><td colspan="2">4,340 × 1,841 × 1,715 mm, 2,730 mm wheelbase, 205 mm ground clearance (unladen), ARGOS platform</td></tr>
+    <tr><th>Boot</th><td colspan="2">622 L, or 1,257 L with the rear seats folded. Powered tailgate on every trim; Accomplished+ adds gesture opening</td></tr>
+    <tr><th>Fuel tank</th><td>50 L</td><td>50 L (about 650 km range at the tested average)</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Tested performance">
+ <div class="inner">
+  <h2>Tested performance</h2>
+  <p class="lede">These are Autocar India's tested figures; shorter bars mean quicker. Only the Adventure+ Turbo and Adventure+ Diesel were tested. The other three turbo trims share the same engine and gearbox, so their figures are estimates.</p>
+  <div class="chart" id="perfChart"></div>
+  <div class="cols" style="margin-top:1.6rem">
+   <div>
+    <h3>How they drive</h3>
+    <ul class="clean">
+     <li><span class="v" style="--vc:var(--a)">Turbo</span> Autocar calls it the most refined Sierra engine, with minimal turbo lag and linear power. The Aisin gearbox "shifts smoothly, if not quickly".</li>
+     <li><span class="v" style="--vc:var(--b)">Diesel</span> Smooth, strong pulling at low revs suits stop-go traffic. Autocar calls it "noisy" with "noticeable vibrations" and says it lacks mid-range punch.</li>
+     <li>The 19-inch wheels on both Accomplished trims make the low-speed ride firmer (Autocar).</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Context</h3>
+    <ul class="clean">
+     <li>The diesel automatic is slower to 100 km/h than the Harrier 2.0 diesel automatic (12.60 s) and the Seltos diesel automatic (13.17 s).</li>
+     <li>Diesel split times: 0–40 km/h in 3.53 s, 0–60 in 5.93 s, 0–80 in 9.31 s.</li>
+     <li>Claimed top speed of the turbo is 222 km/h. Braking distances have not been published.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="Mileage">
+ <div class="inner">
+  <h2>Mileage: claimed and tested</h2>
+  <p class="lede">In Autocar's test the turbo-petrol's city mileage was under half its ARAI figure, and that is the number that matters most in Bangalore traffic. The four turbo trims share the same figures; the two Accomplished trims on 19-inch wheels will be slightly worse.</p>
+  <div class="chart" id="mileageChart"></div>
+  <div class="callout info" style="margin-top:1.5rem">
+   <p><strong>Owner reports are kinder to the turbo:</strong> CarDekho owner reviews quote 8–10 km/l in city use, compared with Autocar's harsh 6.49 km/l test loop. The calculator on the next slide lets you choose either figure.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s7" aria-label="Running cost calculator">
+ <div class="inner">
+  <h2>Running cost in Bangalore</h2>
+  <div class="calc">
+   <form onsubmit="return false">
+    <label for="km">Kilometres per year <output id="kmOut"></output></label>
+    <input type="range" id="km" min="5000" max="40000" step="1000" value="12000">
+    <label for="city">Share of city driving <output id="cityOut"></output></label>
+    <input type="range" id="city" min="0" max="100" step="5" value="70">
+    <label for="yrs">Years of ownership <output id="yrsOut"></output></label>
+    <input type="range" id="yrs" min="1" max="15" step="1" value="7">
+    <div class="pair">
+     <div><label for="pp">Petrol ₹/L</label><input type="number" id="pp" value="111.68" step="0.01"></div>
+     <div><label for="dp">Diesel ₹/L</label><input type="number" id="dp" value="99.56" step="0.01"></div>
+    </div>
+    <label>Turbo-petrol city mileage source</label>
+    <div class="seg-toggle" role="group" aria-label="Turbo city mileage source">
+     <button type="button" data-src="test" aria-pressed="true">Autocar test, 6.49</button>
+     <button type="button" data-src="owner" aria-pressed="false">Owner average, 9.0</button>
+    </div>
+    <p class="note" style="margin-top:1rem">Fuel prices are for Bangalore on 19 Dec 2026. Tested mileage (Autocar): turbo 13.70 km/l highway; diesel 11.53 km/l city and 14.56 km/l highway. Trims on 19-inch wheels are assumed to use 2% more fuel.</p>
+   </form>
+   <div>
+    <div class="table-wrap" style="max-height:none">
+     <table class="wide"><thead data-heads="num"></thead><tbody id="calcTable"></tbody></table>
+    </div>
+    <div class="cols" style="margin-top:1.4rem;gap:1.5rem">
+     <div><small>The diesel's extra on-road cost over the Adv+ Turbo is paid back after</small><div class="big" id="breakeven"></div></div>
+     <div><small>Over the ownership period, the diesel saves</small><div class="big" id="dieselSave"></div></div>
+    </div>
+    <p class="note" style="margin-top:1rem">Totals include the on-road price and fuel only. Servicing costs are similar for all five; Autocar estimates about ₹13k a year including the AC service.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s8" aria-label="Diesel in Bangalore">
+ <div class="inner">
+  <h2>Should you buy the diesel for Bangalore?</h2>
+  <div class="cols">
+   <div>
+    <h3>Reasons to buy the diesel</h3>
+    <ul class="clean">
+     <li>Costs ₹3–6 less per km in city-heavy use, which saves roughly ₹35,000–80,000 a year at 12,000 km.</li>
+     <li>Tested at 11.53 km/l in the city against 6.49 km/l for the turbo, so traffic jams cost it much less fuel.</li>
+     <li>280 Nm from 1,500 rpm suits crawling traffic and fully loaded highway trips.</li>
+     <li>Karnataka has no Delhi-style 10-year ban on diesels. Registration lasts 15 years and can then be renewed in 5-year blocks after a fitness test.</li>
+     <li>Same road tax rate as petrol in Karnataka.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Reasons to avoid it</h3>
+    <ul class="clean">
+     <li><strong>DPF clogging:</strong> a Bangalore owner driving 40 km a day in the city asked Autocar about the diesel, and Autocar recommended the turbo instead.</li>
+     <li>The slowest of the five: 13.37 s to 100 km/h, about 3.5 s behind the turbo.</li>
+     <li>Noisy and rough compared with rivals' diesels.</li>
+     <li>Only offered here with Adventure+ equipment. The diesel Adventure+ L costs ₹24.35 L, and both Accomplished diesels cross the ₹20 L road-tax line.</li>
+     <li>In early 2026, diesel waiting periods were 2–4 weeks longer than petrol.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="callout">
+   <p><strong>Rule of thumb:</strong> pick the diesel if you drive more than about 15,000 km a year <em>and</em> take a 30-minute or longer run on Hosur Road, Tumkur Road or NICE Road at least every couple of weeks. If you mostly do short trips inside the Outer Ring Road, buy the turbo.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s9" aria-label="Trim-by-trim upgrades">
+ <div class="inner">
+  <h2>What each step up adds</h2>
+  <p class="lede">The turbo trims form one ladder. Each step lists only what is new compared with the trim before it, and the on-road price of that step.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="slide" id="s10" aria-label="Spend per step">
+ <div class="inner">
+  <h2>Where your money goes</h2>
+  <p class="lede">Each step is shown as a share of the ₹3.76 lakh between the Adventure+ Turbo and the Accomplished+ Turbo. About a quarter of that gap (₹0.91 L) is road tax and insurance, not equipment.</p>
+  <div class="legend"><span><i style="background:var(--slate)"></i>Price difference (equipment)</span><span><i style="background:var(--ink)"></i>Extra road tax, insurance and TCS</span></div>
+  <div id="spendBars"></div>
+  <div class="cols" style="margin-top:1rem">
+   <div class="callout">
+    <h3>Best value: Adventure+ L Turbo</h3>
+    <p>₹1.05 L more buys ventilated seats, a powered driver seat, leatherette upholstery and a wireless charger. You notice these every day in Bangalore's heat, and the car stays under the ₹20 L tax line.</p>
+   </div>
+   <div class="callout warn">
+    <h3>Weakest value: Accomplished Turbo</h3>
+    <p>It costs ₹1.46 L more and gets the head-up display, JBL audio and basic ADAS. It misses the tax line by ₹9,000. For only ₹1.25 L more, the Accomplished+ adds blind-spot monitoring, rear cross-traffic alert, a passenger screen, memory seats and connected-car features.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s11" aria-label="ADAS by trim">
+ <div class="inner">
+  <h2>ADAS: which trim gets what</h2>
+  <p class="lede">The Accomplished gets the forward-facing aids. Only the Accomplished+ adds the rear and side-facing ones, which help most in Bangalore's two-wheeler traffic.</p>
+  <div class="table-wrap" style="max-height:none">
+   <table class="wide"><thead data-heads data-first="Function"></thead><tbody id="adasTable"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:.8rem">Source: CarDekho variant spec sheets. Tata markets the full suite as "L2+ ADAS with 22 features".</p>
+ </div>
+</section>
+
+<section class="slide" id="s12" aria-label="Safety">
+ <div class="inner">
+  <h2>Crash safety</h2>
+  <div class="cols">
+   <div>
+    <p class="lede">Bharat NCAP gave the Sierra 5 stars in March 2026. The rating applies to every variant; the cars tested were the diesel Accomplished+ and Adventure+.</p>
+    <div class="chart" id="ncapChart"></div>
+   </div>
+   <div>
+    <h3>Score details</h3>
+    <ul class="clean">
+     <li>Frontal offset: 15.14 out of 16; driver chest and lower legs rated "adequate". Side barrier: 16 out of 16. Side pole: OK.</li>
+     <li>Child dynamic: 23.73 out of 24. Child-seat installation: 12 out of 12. Vehicle assessment: 9 out of 13.</li>
+    </ul>
+    <h3>Standard on all five</h3>
+    <ul class="clean">
+     <li>6 airbags, ESC, traction control, hill-start assist and hill descent control</li>
+     <li>Disc brakes on all wheels, electronic parking brake with auto hold, TPMS</li>
+     <li>360° camera, front and rear parking sensors</li>
+     <li>ISOFIX mounts; 3-point belts and adjustable headrests for all five seats</li>
+    </ul>
+    <p class="note">CarDekho's claim of a 5-star Global NCAP rating could not be verified; no Global NCAP test report exists.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s13" aria-label="Full feature list">
+ <div class="inner">
+  <h2>Every feature, side by side</h2>
+  <div class="toolbar">
+   <label><input type="checkbox" id="diffOnly"> Show differences only <small>(press D)</small></label>
+   <input type="search" id="featSearch" placeholder="Search features, e.g. seat" aria-label="Search features">
+   <span class="note" id="featCount"></span>
+  </div>
+  <div class="table-wrap">
+   <table class="wide"><thead data-heads data-first="Feature"></thead><tbody id="matrix"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:.8rem">Sources: CarDekho variant spec sheets, with additions from Autocar India and CarWale. Rows that differ between trims are highlighted.</p>
+ </div>
+</section>
+
+<section class="slide" id="s14" aria-label="Ownership">
+ <div class="inner">
+  <h2>Living with it</h2>
+  <div class="cols">
+   <div>
+    <h3>Colours</h3>
+    <p>All five trims come in all six colours, each with a black roof. Andaman Adventure yellow is offered from Adventure+ upwards. Munnar Mist had the longest waiting period at launch.</p>
+    <div class="swatches">
+     <div class="swatch"><i style="background:#E9A916"></i>Andaman Adventure</div>
+     <div class="swatch"><i style="background:#A8B7AE"></i>Munnar Mist</div>
+     <div class="swatch"><i style="background:#8FA3B3"></i>Coorg Clouds</div>
+     <div class="swatch"><i style="background:#7E2228"></i>Bengal Rouge</div>
+     <div class="swatch"><i style="background:#F4F4F1"></i>Pristine White</div>
+     <div class="swatch"><i style="background:#6B7075"></i>Pure Grey</div>
+    </div>
+    <p class="note">Dark editions of the Adv+ L and both Accomplished trims cost ₹30–35k more and add black styling.</p>
+    <h3>December 2026 offers</h3>
+    <ul class="clean">
+     <li>Up to ₹1.70 lakh off selected diesel trims, made up of: loyalty ₹40k, corporate ₹5k, other benefits ₹70k, and a scrappage bonus of ₹45k or an exchange bonus of ₹30k plus ₹10k.</li>
+     <li>Up to ₹1.25 lakh off selected petrol trims. Offers run until 31 December; get a written quote.</li>
+    </ul>
+    <h3>Bangalore dealers</h3>
+    <p>Adishakti Cars (Kalyan Nagar, Hebbal, Tumkur Road) and Bellad Enterprises (Sarjapur Road, Bommasandra).</p>
+   </div>
+   <div>
+    <h3>What owners and reviewers complain about</h3>
+    <ul class="clean">
+     <li>Software glitches and some breakdowns ("prone to glitches and breakdowns", CarDekho).</li>
+     <li>Inconsistent Tata service, the most common owner complaint.</li>
+     <li>The automatic gearbox needs refinement (owners).</li>
+     <li>Flimsy door armrests, easily scratched gloss-black cladding and distracting touch-sensitive climate controls.</li>
+     <li>No recalls or technical service bulletins (TSBs) found as of December 2026.</li>
+    </ul>
+    <h3>What owners praise</h3>
+    <ul class="clean">
+     <li>Design and road presence: 97% of 361 CarDekho owner reviews are positive.</li>
+     <li>Three six-footers fit across the rear bench, which also reclines and has thigh support.</li>
+     <li>Ride comfort on bad roads, especially on the 18-inch wheels.</li>
+    </ul>
+    <h3>Not confirmed</h3>
+    <ul class="clean">
+     <li>Warranty is likely 3 years / 1 lakh km, as on other Tata cars, but this is unconfirmed for the Sierra. Service interval and costs have not been published.</li>
+     <li>Resale: no data yet. Autocar's estimate is about 49% of the price after 3 years and 36% after 5 years.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s15" aria-label="Verdict">
+ <div class="inner">
+  <h2>Which one to buy</h2>
+  <div class="verdict multi" id="verdicts"></div>
+ </div>
+</section>
+
+<section class="slide" id="s16" aria-label="Sources">
+ <div class="inner">
+  <h2>Sources and caveats</h2>
+  <p>Researched on 19 December 2026. Prices change often; a dealer quote overrides anything here.</p>
+  <ol class="sources">
+   <li>CarDekho variant spec sheets: <a href="https://www.cardekho.com/overview/Tata_Sierra/Tata_Sierra_Adventure_Plus_Turbo.htm">Adventure+ Turbo</a>, <a href="https://www.cardekho.com/overview/Tata_Sierra/Tata_Sierra_Adventure_Plus_Diesel_AT.htm">Adventure+ Diesel AT</a>, <a href="https://www.cardekho.com/overview/Tata_Sierra/Tata_Sierra_Adventure_Plus_L_Turbo.htm">Adventure+ L Turbo</a>, <a href="https://www.cardekho.com/overview/Tata_Sierra/Tata_Sierra_Accomplished_Turbo.htm">Accomplished Turbo</a>, <a href="https://www.cardekho.com/overview/Tata_Sierra/Tata_Sierra_Accomplished_Plus_Turbo.htm">Accomplished+ Turbo</a></li>
+   <li><a href="https://www.cardekho.com/tata-sierra/car-price-in-bangalore.htm">CarDekho Bangalore on-road prices</a></li>
+   <li><a href="https://www.autocarindia.com/cars/tata/sierra/price-in-bangalore">Autocar India Bangalore prices and ownership cost model</a></li>
+   <li><a href="https://www.autocarindia.com/cars/tata/sierra/mileage">Autocar India tested mileage</a></li>
+   <li><a href="https://www.autocarindia.com/cars/tata/sierra/adventureplus-turbo-petrol-at">Autocar: Adventure+ Turbo AT test data</a></li>
+   <li><a href="https://www.autocarindia.com/cars/tata/sierra/adventureplus-diesel-at">Autocar: Adventure+ Diesel AT test data</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/tata-sierra-vs-harrier-diesel-at-performance-compared-440976">Autocar: Sierra vs Harrier diesel AT</a></li>
+   <li><a href="https://www.autocarindia.com/cars/tata/sierra/expert-reviews">Autocar expert review</a></li>
+   <li><a href="https://www.autocarindia.com/cars/tata/sierra/variants">Autocar variants explained</a></li>
+   <li><a href="https://www.autocarindia.com/advice/does-tata-sierra-diesel-have-dpf-issues-for-city-driving-506105">Autocar: Sierra diesel and DPF in Bangalore city use</a></li>
+   <li><a href="https://www.autocarindia.com/car-news/tata-sierra-bharat-ncap-results-revealed-439240">Bharat NCAP results</a></li>
+   <li><a href="https://www.autocarindia.com/car-news/tata-sierra-offers-in-december-2026-go-up-to-rs-17-lakh-441513">December 2026 offers</a></li>
+   <li><a href="https://www.autocarindia.com/car-news/tata-sierra-legend-series-launched-at-rs-1199-lakh-440781">Legend Series ("L") launch</a></li>
+   <li><a href="https://www.autocarindia.com/cars/tata/sierra/colours">Colours by trim</a></li>
+   <li><a href="https://www.carwale.com/tata-cars/sierra/">CarWale Sierra review and specs</a></li>
+   <li><a href="https://tata.cars/sierra/ice.html">Tata Motors Sierra site</a></li>
+   <li><a href="https://www.goodreturns.in/petrol-price-in-bangalore.html">Bangalore fuel prices</a></li>
+  </ol>
+  <div class="callout warn">
+   <h3>Not verified</h3>
+   <ul class="clean">
+    <li>Karnataka road tax slabs were worked out from on-road price breakdowns, not taken from the official notification.</li>
+    <li>Whether the Accomplished (non-plus) has driver-seat memory, an auto-dimming mirror and the 3-screen layout. Autocar's trim ladder places these on the Accomplished+.</li>
+    <li>Only the Adventure+ Turbo and Diesel have been road-tested. Figures for the Adv+ L, Accomplished and Accomplished+ are based on the shared turbo drivetrain.</li>
+    <li>Warranty, service interval and service costs have not been published. Team-BHP ownership threads could not be accessed.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<nav class="chrome" aria-label="Slide navigation">
+  <button type="button" id="prev" aria-label="Previous slide">Prev</button>
+  <select id="jump" aria-label="Jump to slide"></select>
+  <div class="bar" aria-hidden="true"><span id="progress"></span></div>
+  <span id="count"></span>
+  <button type="button" id="next" aria-label="Next slide">Next</button>
+</nav>
+
+<script src="car-deck.js"></script>
+<script>
+/* Order: cheapest first. The diesel sits between Adv+ Turbo and Adv+ L by price. */
+const CARS = priceBlock($('stacks'), $('priceTable'), [
+  {key:'a', name:'Adv+ Turbo AT',       ex:1824000, rto:346188, ins:79882, tcs:18240, acc:23000},
+  {key:'b', name:'Adv+ Diesel AT',      ex:1874000, rto:355623, ins:81722, tcs:18740, acc:22500},
+  {key:'l', name:'Adv+ L Turbo AT',     ex:1909000, rto:362228, ins:83011, tcs:19090, acc:22600, added:true},
+  {key:'m', name:'Accomplished Turbo AT', ex:2009000, rto:403398, ins:86691, tcs:20090, acc:22700, added:true},
+  {key:'c', name:'Acc+ Turbo AT',       ex:2109000, rto:423378, ins:90371, tcs:21090, acc:22600},
+], true);
+const [A,B,L,M,C] = CARS;
+heads(CARS);
+$('heroVariants').innerHTML = CARS.map(c=>chip(c)+(c.added?'<span class="added" style="color:#8FA09A;border-color:#3A4A50">added</span>':'')).join('');
+$('turboChips').innerHTML = [A,L,M,C].map(chip).join(' ');
+
+glance($('glance'), [
+  {...A, spec:[['Engine','Turbo-petrol, 158 bhp'],['0–100 km/h','9.85 s (tested)'],['Wheels','18-inch'],['Seats','Fabric, manual'],['Audio','4 + 4 tweeters'],['ADAS','None']]},
+  {...B, spec:[['Engine','Diesel, 116 bhp / 280 Nm'],['0–100 km/h','13.37 s (tested)'],['Wheels','18-inch'],['Seats','Fabric, manual'],['Audio','4 + 4 tweeters'],['ADAS','None']]},
+  {...L, spec:[['Engine','Turbo-petrol, 158 bhp'],['0–100 km/h','~9.85 s'],['Wheels','18-inch'],['Seats','Leatherette, ventilated, powered'],['Audio','4 + 4 tweeters'],['ADAS','None']]},
+  {...M, spec:[['Engine','Turbo-petrol, 158 bhp'],['0–100 km/h','~9.9 s'],['Wheels','19-inch'],['Seats','Leatherette, ventilated, powered'],['Audio','JBL 12, Dolby Atmos'],['ADAS','Level 2, front-facing']]},
+  {...C, spec:[['Engine','Turbo-petrol, 158 bhp'],['0–100 km/h','~9.9 s'],['Wheels','19-inch'],['Seats','Leatherette, ventilated, powered with memory'],['Audio','JBL 12, Dolby Atmos, soundbar'],['ADAS','Level 2, full suite']]},
+]);
+
+barChart($('perfChart'),[
+  {title:'0–100 km/h',unit:' s',rows:[['a','Adv+ Turbo',9.85],['b','Adv+ Diesel',13.37],['l','Adv+ L Turbo*',9.85],['m','Accomplished*',9.9],['c','Acc+ Turbo*',9.9]]},
+  {title:'20–80 km/h kickdown',unit:' s',rows:[['a','Adv+ Turbo',5.75],['b','Adv+ Diesel',7.97],['l','Adv+ L Turbo*',5.75],['m','Accomplished*',5.8],['c','Acc+ Turbo*',5.8]]},
+  {title:'40–100 km/h kickdown',unit:' s',rows:[['a','Adv+ Turbo',7.44],['b','Adv+ Diesel',9.42],['l','Adv+ L Turbo*',7.44],['m','Accomplished*',7.5],['c','Acc+ Turbo*',7.5]],sub:'*Not tested separately. These trims share the drivetrain with the Adv+ Turbo, so their figures are estimates; the 19-inch wheels on the Accomplished trims may add about 0.1 s.'},
+]);
+barChart($('mileageChart'),[
+  {title:'ARAI claimed',unit:' km/l',max:21,rows:[['a','Turbo trims',15.3],['b','Diesel',19.22]]},
+  {title:'Tested, city (Autocar)',unit:' km/l',max:21,rows:[['a','Turbo trims',6.49],['b','Diesel',11.53]]},
+  {title:'Tested, highway (Autocar)',unit:' km/l',max:21,rows:[['a','Turbo trims',13.7],['b','Diesel',14.56]]},
+  {title:'Tested, overall (Autocar)',unit:' km/l',max:21,rows:[['a','Turbo trims',10.1],['b','Diesel',13.05]]},
+]);
+barChart($('ncapChart'),[
+  {title:'Adult occupant protection',unit:' / 32',max:32,rows:[['c','All variants',31.14]]},
+  {title:'Child occupant protection',unit:' / 49',max:49,rows:[['b','All variants',44.73]]},
+]);
+animateCharts();
+
+/* running cost */
+const rc = CARS.map(c=>({...c, fuel:c.key==='b'?'d':'p', city:c.key==='b'?11.53:6.49, hwy:c.key==='b'?14.56:13.70, f:(c.key==='m'||c.key==='c')?.98:1}));
+rc.forEach(c=>{c.city*=c.f; c.hwy*=c.f;});
+runningCost(rc, {
+  onToggle: src => rc.forEach(c=>{ if(c.fuel==='p') c.cityNow=(src==='test'?6.49:9.0)*c.f; }),
+  onCalc: ({perKm,total,km}) => {
+    const save=perKm[0]-perKm[1], extra=rc[1].onroad-rc[0].onroad;
+    if(save<=0){ $('breakeven').textContent='never'; $('dieselSave').textContent='nothing'; return; }
+    const bkm=extra/save; $('breakeven').textContent=Math.round(bkm).toLocaleString('en-IN')+' km ('+(bkm/km*12).toFixed(1)+' months)';
+    $('dieselSave').textContent=inr(total[0]-total[1]-extra);
+  }
+});
+
+/* upgrade ladder */
+const d = (x,y)=>'+'+lakh(y.onroad-x.onroad).replace('₹','₹');
+steps($('steps'), [
+  {to:A, cost:lakh(A.onroad), adds:['Starting point: 18-inch wheels, fabric seats, 12.3-inch touchscreen and 10.25-inch digital display, panoramic sunroof, 360° camera, powered tailgate, rain-sensing wipers, frequency-dependent dampers, terrain modes, 6 airbags']},
+  {from:A, to:B, cost:d(A,B), adds:['The same equipment with the 1.5 Kryojet diesel: 280 Nm, 11.53 km/l in the city (tested), with a DPF'], loses:['3.5 s slower to 100 km/h; noisier']},
+  {from:A, to:L, cost:d(A,L), adds:['Ventilated front seats','Powered driver seat','Leatherette upholstery','Wireless phone charger','Live location tracking']},
+  {from:L, to:M, cost:d(L,M), adds:['Level 2 ADAS (front-facing): adaptive cruise, AEB, lane keep, lane departure warning and prevention, traffic-sign recognition, driver attention warning, adaptive high beam','AR head-up display','JBL 12-speaker system with Dolby Atmos','19-inch "Magnum" alloys (225/55)','Puddle lamps','Higher road-tax slab: about ₹22k of this step is tax'], loses:['Firmer ride on 19-inch wheels']},
+  {from:M, to:C, cost:d(M,C), adds:['Blind-spot monitor and blind-spot collision avoidance','Rear cross-traffic alert and braking','Speed assist system','Third 12.3-inch screen for the passenger; dashboard soundbar','Driver-seat memory and welcome function','Gesture-operated tailgate','BreatheIQ air purifier, rear fog lamp','Connected car: navigation with live traffic, e-call and i-call, SOS button, Alexa and Google']},
+]);
+(function(){
+  const total = C.onroad - A.onroad, parts = [[L,A],[M,L],[C,M]];
+  $('spendBars').innerHTML = parts.map(([to,from])=>{
+    const step=to.onroad-from.onroad, tax=(to.rto+to.ins+to.tcs)-(from.rto+from.ins+from.tcs), kit=step-tax;
+    return `<div style="margin:.8rem 0"><div style="display:flex;justify-content:space-between;gap:1rem;font-size:var(--step-1)"><span>${chip(from)} <span aria-hidden="true">›</span> ${chip(to)}</span><b>+${lakh(step)} (${Math.round(step/total*100)}%)</b></div>
+      <div class="stack" style="width:${step/total*100}%;min-width:16rem;--vc:var(--${to.key})"><span class="seg-ex" style="width:${kit/step*100}%">${lakh(kit)}</span><span class="seg-rto" style="width:${tax/step*100}%">${lakh(tax)}</span></div></div>`;
+  }).join('');
+})();
+
+/* ADAS table */
+const ADAS = [
+ ['Forward collision warning',0,1],['Automatic emergency braking',0,1],['Adaptive cruise control',0,1],['Lane departure warning',0,1],['Lane keep assist',0,1],
+ ['Lane departure prevention',0,1],['Traffic sign recognition',0,1],['Driver attention warning',0,1],['Adaptive high beam',0,1],
+ ['Speed assist system',0,0],['Blind spot monitor',0,0],['Blind spot collision avoidance',0,0],['Rear cross-traffic alert',0,0],['Rear cross-traffic collision avoidance',0,0],
+];
+$('adasTable').innerHTML = ADAS.map(([n,adv,acc])=>{
+  const v=[adv,adv,adv,acc,1].map(x=>x?'<span class="yes">✓ Yes</span>':'<span class="no">✗ No</span>');
+  return `<tr class="${acc?'':'diff'}"><th>${n}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+}).join('');
+
+/* feature matrix: A, B, L, M, C */
+featureMatrix([
+ ['Price and powertrain',[
+  ['Ex-showroom','₹18.24 L','₹18.74 L','₹19.09 L','₹20.09 L','₹21.09 L'],
+  ['On-road Bangalore','₹22.68 L','₹23.30 L','₹23.73 L','₹25.19 L','₹26.44 L'],
+  ['Road-tax slab','Lower','Lower','Lower','Higher','Higher'],
+  ['Engine','1.5 TGDi turbo-petrol','1.5 Kryojet diesel','1.5 TGDi turbo-petrol','1.5 TGDi turbo-petrol','1.5 TGDi turbo-petrol'],
+  ['Power / torque','158 bhp / 255 Nm','116 bhp / 280 Nm','158 bhp / 255 Nm','158 bhp / 255 Nm','158 bhp / 255 Nm'],
+  ['Transmission','6-speed AT (Aisin)','6-speed AT','6-speed AT (Aisin)','6-speed AT (Aisin)','6-speed AT (Aisin)'],
+  ['Paddle shifters',Y],
+  ['Drive and terrain modes','City/Sport; Normal/Wet/Rough'],
+  ['ARAI mileage','15.3 km/l','19.22 km/l','15.3 km/l','15.3 km/l','15.3 km/l'],
+  ['DPF',N,Y,N,N,N],
+  ['Idle start-stop',N],
+ ]],
+ ['Wheels, suspension and brakes',[
+  ['Wheels','18-inch alloy','18-inch alloy','18-inch alloy','19-inch "Magnum" alloy','19-inch "Magnum" alloy'],
+  ['Tyres','225/60 R18','225/60 R18','225/60 R18','225/55 R19','225/55 R19'],
+  ['Frequency-dependent dampers',Y],
+  ['Disc brakes all round, EPB with auto hold',Y],
+  ['Ground clearance','205 mm'],
+ ]],
+ ['Seats and comfort',[
+  ['Upholstery','Fabric','Fabric','Leatherette','Leatherette','Leatherette'],
+  ['Ventilated front seats',N,N,Y,Y,Y],
+  ['Powered driver seat',N,N,Y,Y,'6-way with memory and welcome'],
+  ['Rear seat recline, thigh support, boss mode',Y],
+  ['Adjustable rear headrests, rear armrest',Y],
+  ['Automatic climate control, rear AC vents',Y],
+  ['Air purifier with AQI display',N,N,N,N,Y],
+  ['Cooled glovebox',Y],
+  ['Panoramic sunroof (voice operated)',Y],
+  ['Rear window sunshades',Y],
+  ['Cruise control','Standard','Standard','Standard','Adaptive','Adaptive'],
+  ['Keyless entry, push-button start',Y],
+  ['Tailgate','Powered','Powered','Powered','Powered','Powered, gesture operated'],
+  ['Wireless phone charger',N,N,Y,Y,Y],
+  ['65W USB-C front and rear USB',Y],
+  ['Boot','622 L / 1,257 L'],
+ ]],
+ ['Screens and audio',[
+  ['Digital driver display','10.25-inch'],
+  ['Central touchscreen','12.3-inch'],
+  ['Passenger touchscreen',N,N,N,N,'12.3-inch'],
+  ['Head-up display',N,N,N,'AR HUD','AR HUD'],
+  ['Speakers','4 + 4 tweeters','4 + 4 tweeters','4 + 4 tweeters','JBL 12 with subwoofer','JBL 12 with subwoofer and soundbar'],
+  ['Dolby Atmos',N,N,N,Y,Y],
+  ['Wireless Android Auto and Apple CarPlay',Y],
+  ['Ambient lighting',Y],
+ ]],
+ ['Safety',[
+  ['Airbags','6'],
+  ['Bharat NCAP','5 stars'],
+  ['ESC, traction control, hill assist, hill descent control',Y],
+  ['360° camera',Y],
+  ['Front and rear parking sensors',Y],
+  ['TPMS, ISOFIX',Y],
+  ['Inside mirror','Manual day/night','Manual day/night','Manual day/night','Not confirmed','Auto-dimming'],
+ ]],
+ ['ADAS',[
+  ['Forward-facing (ACC, AEB, lane keep, traffic-sign recognition, adaptive high beam)',N,N,N,Y,Y],
+  ['Blind spot monitor and collision avoidance',N,N,N,N,Y],
+  ['Rear cross-traffic alert and braking',N,N,N,N,Y],
+  ['Speed assist system',N,N,N,N,Y],
+ ]],
+ ['Exterior and lighting',[
+  ['LED projector headlamps, DRLs, tail-lamps',Y],
+  ['LED cornering fog lamps','Front','Front','Front','Front','Front and rear'],
+  ['Puddle lamps',N,N,N,Y,Y],
+  ['Rain-sensing wipers, automatic headlamps',Y],
+  ['Flush door handles, roof rails',Y],
+ ]],
+ ['Connected car',[
+  ['Live location',N,N,Y,N,Y],
+  ['Navigation with live traffic',N,N,N,N,Y],
+  ['E-call, i-call, SOS button',N,N,N,N,Y],
+  ['Alexa / Google integration',N,N,N,N,Y],
+ ]],
+], 5, 's13');
+
+verdicts($('verdicts'), [
+  {car:A, title:'The cheapest good Sierra.', body:'It is quick and refined, has no DPF to worry about, and rides well on 18-inch wheels. It has no ventilated seats, which you will miss in the summer.'},
+  {car:B, title:'Only for high-mileage drivers.', body:'Choose it if you drive 15,000 km a year or more with regular highway runs. It pays back its extra ₹62k in under 2 years.', note:'Avoid it if most of your driving is short city trips, because of the DPF.'},
+  {car:L, title:'Best value. Our pick.', body:'For ₹1.05 L more than the Adventure+ Turbo you get ventilated seats, a powered driver seat, leatherette and a wireless charger. It stays under the tax line and keeps the more comfortable 18-inch ride.'},
+  {car:M, title:'Skip it.', body:'It costs ₹1.46 L more than the Adv+ L, but its ADAS lacks blind-spot and rear cross-traffic alerts, and the 19-inch wheels ride harder.', note:'If you want ADAS, spend ₹1.25 L more on the Accomplished+.'},
+  {car:C, title:'For buyers who want everything.', body:'The full ADAS suite, three screens, JBL audio with Atmos and a soundbar, memory seats and connected car. It costs ₹2.71 L more than the Adv+ L.'},
+]);
+
+deckNav();
+</script>
+</body>
+</html>

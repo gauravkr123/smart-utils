@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahindra Scorpio Classic S11: bench or captain seats, for Bangalore (Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="car-deck.css">
+<style>
+:root{
+  --paper:#DFE2DC;      /* dusty olive-grey, like a ghat road verge */
+  --card:#EEF0EB;
+  --ink:#1D221F;        /* Stealth Black */
+  --slate:#5A6159;
+  --rule:#BEC4BA;
+  --s:#8B8F86;          /* S 7-seater: Galaxy Grey */
+  --n:#A7AA9F;          /* S 9-seater */
+  --w:#B8862B;          /* S11 bench: mustard */
+  --x:#2F6685;          /* S11 captain seats */
+  --a:var(--w); --b:var(--x); --c:#9A3B2E;
+  --good:#2F6B45;
+  --bad:#A8322A;
+}
+#s1 .lede{color:#B7BEB4}
+.hero-car .glass.dim{fill:#38403A}
+.hero-car .road{stroke:#4C554E}
+.hero-car .lamp{fill:none;stroke:var(--w);stroke-width:6;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){
+  .hero-car .lamp{stroke-dasharray:120;animation:draw 1.2s .3s both}
+  @keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+}
+.seatmaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1rem 0}
+.seatmap{background:var(--card);border-top:8px solid var(--vc);padding:1rem 1.1rem 1.2rem}
+.seatmap svg{width:100%;max-width:170px;display:block;margin:.6rem auto}
+.seatmap .shell{fill:none;stroke:var(--ink);stroke-width:2.5}
+.seatmap .seat{fill:var(--vc);stroke:var(--ink);stroke-width:1.2}
+.seatmap .seat.nobelt{fill:var(--card);stroke-dasharray:4 3;stroke-width:2;stroke:var(--bad)}
+.seatmap .dash{fill:#9CA39A}
+.seatmap text{font:600 11px Archivo,sans-serif;fill:var(--slate)}
+.seatmap .facts{font-size:var(--step-1);display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin:.4rem 0 0}
+.seatmap .facts dt{color:var(--slate)} .seatmap .facts dd{margin:0;font-weight:600}
+@media (max-width:900px){.seatmaps{grid-template-columns:minmax(0,1fr)}}
+.key{display:flex;flex-wrap:wrap;gap:1.2rem;font-size:var(--step-1);color:var(--slate)}
+.key i{display:inline-block;width:1.1em;height:.8em;vertical-align:-.05em;margin-right:.35em;border:1px solid var(--ink)}
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1" aria-label="Title">
+ <div class="inner">
+  <svg class="hero-car" viewBox="0 0 900 300" role="img" aria-label="Side profile of the Mahindra Scorpio Classic with its tall, upright body and tailgate-mounted spare wheel">
+    <line class="road" x1="0" y1="270" x2="900" y2="270"/>
+    <path class="body" d="M110 226 L110 150 Q112 136 128 132 L232 120 L300 46 Q306 40 318 40 L720 40 Q736 40 738 56 L742 226 Z"/>
+    <path class="glass dim" d="M312 56 L440 56 L440 118 L254 118 Z"/>
+    <path class="glass dim" d="M454 56 L578 56 L578 118 L454 118 Z"/>
+    <path class="glass dim" d="M592 56 L724 56 L724 118 L592 118 Z"/>
+    <line class="body" x1="110" y1="170" x2="742" y2="170"/>
+    <line class="body" x1="300" y1="28" x2="720" y2="28"/>
+    <line class="body" x1="330" y1="28" x2="330" y2="40"/><line class="body" x1="690" y1="28" x2="690" y2="40"/>
+    <rect class="body" x="742" y="120" width="26" height="74" rx="6"/>
+    <path class="lamp" d="M114 140 L150 136"/>
+    <circle class="wheel" cx="230" cy="230" r="40"/><circle class="wheel" cx="230" cy="230" r="15"/>
+    <circle class="wheel" cx="636" cy="230" r="40"/><circle class="wheel" cx="636" cy="230" r="15"/>
+  </svg>
+  <h1>Scorpio Classic S11: bench or captain seats?</h1>
+  <p class="lede">The two S11 versions of the Mahindra Scorpio Classic cost exactly the same and have the same equipment. Only the seats differ. This deck covers which layout suits you, what the car is really like to live with in Bangalore, and what the S11 adds over the base S. Prices as of 19 December 2026.</p>
+  <div class="hero-variants" id="heroVariants"></div>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="At a glance">
+ <div class="inner">
+  <h2>The cars at a glance</h2>
+  <p class="lede">Every Scorpio Classic has the same 2.2-litre diesel, 6-speed manual and rear-wheel drive. There is no automatic and no 4x4. The base S is shown for context.</p>
+  <div class="glance" id="glance"></div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="Seating layouts">
+ <div class="inner">
+  <h2>Where everyone sits</h2>
+  <p class="lede">Top-down view, front at the top. This is the only real difference between the two S11s.</p>
+  <div class="key"><span><i style="background:var(--slate)"></i>Filled: forward-facing seat with a seatbelt</span><span><i style="background:var(--card);border:2px dashed var(--bad)"></i>Dashed: side-facing jump seat, no seatbelt</span></div>
+  <div class="seatmaps" id="seatmaps"></div>
+  <div class="cols">
+   <div class="callout">
+    <h3>Pick the bench if…</h3>
+    <ul class="clean">
+     <li>You usually carry 4–5 people and want three across the middle on a seat reviewers call "like a sofa".</li>
+     <li>You want a quick, usable boot: the jump seats fold flat against the sides, and the side-hinged tailgate makes loading easy.</li>
+     <li>Extra passengers are occasional, short-trip and preferably children.</li>
+    </ul>
+   </div>
+   <div class="callout info">
+    <h3>Pick captain seats if…</h3>
+    <ul class="clean">
+     <li>You regularly carry 6–7 people. Everyone faces forward and gets a seatbelt.</li>
+     <li>Two adults in the middle want their own seats, with a walkway to the back.</li>
+     <li>You want the flexibility of a third row that can be removed altogether.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="note">The 7CC's third row is a front-facing bench. Its seat count (three) is inferred from the 7-seat total; no review has measured its legroom. Three adults across a 1,820 mm-wide body will be tight. Sit in one before you book.</p>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="Bangalore on-road price">
+ <div class="inner">
+  <h2>What you actually pay in Bangalore</h2>
+  <div class="legend">
+    <span><i style="background:var(--slate)"></i>Insurance (1st year)</span>
+    <span><i style="background:var(--ink)"></i>Karnataka lifetime road tax and registration</span>
+    <span><i style="background:#8A9599"></i>TCS 1% (claimable against income tax)</span>
+  </div>
+  <div id="stacks"></div>
+  <div class="table-wrap" style="max-height:none">
+   <table class="wide"><thead data-heads="num" data-first="Bangalore breakup"></thead><tbody id="priceTable"></tbody></table>
+  </div>
+  <div class="cols" style="margin-top:1rem">
+   <div class="callout warn">
+    <h3>Book before 1 January if you can</h3>
+    <p>Mahindra has announced price rises of up to 3.5% (1.5% on average) from 1 January 2027. On the S11 that is up to about ₹61k ex-showroom, plus 19% road tax on top. Dealers are also advertising December benefits of ₹50–60k.</p>
+   </div>
+   <div class="callout info">
+    <h3>The captain-seat dealer pack costs more</h3>
+    <p>Both S11s cost the same. The optional dealer pack differs only because its accessories cost ₹43,000 instead of ₹35,100. The extended warranty is ₹25,900 on both.</p>
+   </div>
+  </div>
+  <p class="note">The waiting period in Bangalore was 3–4 months in November 2026.</p>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Engine and chassis">
+ <div class="inner">
+  <h2>Engine, gearbox and chassis</h2>
+  <p class="lede">The same on every Scorpio Classic. It is an old-school, body-on-frame SUV.</p>
+  <div class="table-wrap" style="max-height:none">
+  <table>
+   <tbody>
+    <tr><th>Engine</th><td>2,184 cc mHawk 4-cylinder diesel, variable-geometry turbo, common-rail injection. All-aluminium block</td></tr>
+    <tr><th>Power and torque</th><td>132 PS (130 bhp) at 3,750 rpm; 300 Nm at 1,600–2,800 rpm. Mahindra says 77% of torque is available from 1,000 rpm</td></tr>
+    <tr><th>Gearbox</th><td>6-speed manual, cable shift. <strong>No automatic is offered or planned</strong></td></tr>
+    <tr><th>Drive</th><td>Rear-wheel drive only. No 4x4, no traction control</td></tr>
+    <tr><th>Idle start-stop</th><td>Yes (micro-hybrid). It also cuts the AC compressor when the engine stops</td></tr>
+    <tr><th>ARAI mileage, tank</th><td>14.44 km/l; 60 L tank</td></tr>
+    <tr><th>Emissions</th><td>BS6 phase 2</td></tr>
+    <tr><th>Chassis</th><td>Ladder frame. Double wishbone front with coil springs; multi-link rear with coil springs and an anti-roll bar</td></tr>
+    <tr><th>Steering</th><td>Hydraulic power steering, tilt adjustment only</td></tr>
+    <tr><th>Brakes</th><td>Disc front, drum rear</td></tr>
+    <tr><th>Tyres</th><td>235/65 R17 (alloys on S11, steel on S). Full-size steel spare under the body</td></tr>
+    <tr><th>Dimensions</th><td>4,456 × 1,820 × 1,995 mm; 2,680 mm wheelbase</td></tr>
+    <tr><th>Ground clearance, turning circle</th><td>209 mm; 5.4 m turning radius</td></tr>
+    <tr><th>Kerb weight</th><td>About 1,875 kg (one source only)</td></tr>
+    <tr><th>Boot</th><td>About 460 L with the jump seats folded. Side-hinged tailgate</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="Tested performance">
+ <div class="inner">
+  <h2>Tested performance and braking</h2>
+  <p class="lede">Shorter bars are better. The in-gear times are in 3rd and 4th because it is a manual.</p>
+  <div class="chart" id="perfChart"></div>
+  <ul class="clean" style="margin-top:1.2rem">
+   <li>Autocar found it quiet, with almost no vibration. CarDekho noticed mild vibration through the steering, gear lever and footwell.</li>
+   <li>Top speed is quoted at 165 km/h. The tall body rolls a lot in quick lane changes, which CarDekho describes as "scary" on the highway.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="slide" id="s7" aria-label="Mileage">
+ <div class="inner">
+  <h2>Mileage: claimed and tested</h2>
+  <p class="lede">Estimates vary widely. Owners report about 15 km/l overall, which is close to the ARAI figure.</p>
+  <div class="chart" id="mileageChart"></div>
+  <p class="note" style="margin-top:1rem">Ranges are shown at their midpoints: CarDekho city 13–14 and highway 16–17; ZigWheels city 10.1–11.6 and highway 12.3–13.0.</p>
+ </div>
+</section>
+
+<section class="slide" id="s8" aria-label="Running cost calculator">
+ <div class="inner">
+  <h2>Running cost in Bangalore</h2>
+  <p class="lede">Both S11s cost the same to run, so the columns here are three mileage estimates for the same car.</p>
+  <div class="calc">
+   <form onsubmit="return false">
+    <label for="km">Kilometres per year <output id="kmOut"></output></label>
+    <input type="range" id="km" min="5000" max="40000" step="1000" value="12000">
+    <label for="city">Share of city driving <output id="cityOut"></output></label>
+    <input type="range" id="city" min="0" max="100" step="5" value="70">
+    <label for="yrs">Years of ownership <output id="yrsOut"></output></label>
+    <input type="range" id="yrs" min="1" max="15" step="1" value="7">
+    <div class="pair">
+     <div><label for="pp">Petrol ₹/L</label><input type="number" id="pp" value="111.68" step="0.01" disabled title="Not used: the Scorpio Classic is diesel only"></div>
+     <div><label for="dp">Diesel ₹/L</label><input type="number" id="dp" value="99.56" step="0.01"></div>
+    </div>
+    <p class="note" style="margin-top:1rem">Diesel is the Bangalore rate on 19 Dec 2026. Service costs are not included: about ₹5.5–12k a visit, every 10,000 km or a year.</p>
+   </form>
+   <div>
+    <div class="table-wrap" style="max-height:none">
+     <table class="wide"><thead id="calcHead"></thead><tbody id="calcTable"></tbody></table>
+    </div>
+    <div class="cols" style="margin-top:1.4rem;gap:1.5rem">
+     <div><small>Monthly diesel bill, range across the three estimates</small><div class="big" id="monthRange"></div></div>
+     <div><small>Fuel plus service over the period, middle estimate</small><div class="big" id="withService"></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s9" aria-label="Driving it in Bangalore">
+ <div class="inner">
+  <h2>Driving it every day in Bangalore</h2>
+  <div class="cols">
+   <div>
+    <h3>What will wear you down</h3>
+    <ul class="clean">
+     <li><strong>Manual only.</strong> Reviewers disagree on the clutch: Autocar calls it "light and consistent", while CarWale, CarDekho and owners call it heavy and "tiresome in city". Test-drive it in real traffic, not round the block.</li>
+     <li><strong>Start-stop cuts the AC.</strong> In crawling traffic the engine shuts off often, and the AC compressor with it. You can switch start-stop off each time you start the car.</li>
+     <li><strong>Heavy steering at parking speeds.</strong> It is hydraulic and adjusts for tilt only.</li>
+     <li><strong>A busy ride on broken city roads.</strong> It shrugs off big potholes, but rocks side to side on cracked tarmac; second- and third-row passengers feel it most.</li>
+     <li><strong>A high step-in.</strong> The side step helps, but CarDekho flags it for elderly passengers.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>What works in its favour</h3>
+    <ul class="clean">
+     <li>At 4.46 m long, with a 5.4 m turning radius, it is shorter than most 7-seaters and easier to park than it looks.</li>
+     <li>The 209 mm ground clearance and tall body clear any speed breaker or flooded underpass.</li>
+     <li>The commanding view over traffic, and a reputation that other drivers respect.</li>
+    </ul>
+    <div class="callout warn">
+     <h3>Check your basement</h3>
+     <p>At 1,995 mm it is about 2 m tall before you add a roof carrier. Many apartment basements and mall car parks in Bangalore have a 2.1 m height limit, and some are lower.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s10" aria-label="What the S11 adds">
+ <div class="inner">
+  <h2>What the S11 adds over the S</h2>
+  <p class="lede">The S11 costs ₹5.01 L more on the road than the base S. Here is what that buys.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="slide" id="s11" aria-label="Safety">
+ <div class="inner">
+  <h2>Safety: the weak point</h2>
+  <div class="cols">
+   <div>
+    <p class="lede">The Scorpio Classic has not been crash-tested with its current equipment. Its safety kit is well below what most cars at this price now have.</p>
+    <h3>What it has</h3>
+    <ul class="clean">
+     <li>Two front airbags, ABS with EBD</li>
+     <li>ESC, according to Mahindra's brochure, Autocar and CarWale. CarDekho's review says it is missing, so confirm it on the actual car</li>
+     <li>Rear parking sensors, speed alert, panic-brake indication, collapsible steering column</li>
+     <li>S11 only: auto door lock while driving, anti-theft alarm</li>
+    </ul>
+   </div>
+   <div>
+    <h3>What it lacks</h3>
+    <ul class="clean">
+     <li>Side and curtain airbags</li>
+     <li>ISOFIX child-seat anchors</li>
+     <li>Hill hold, hill descent control, traction control</li>
+     <li>Seatbelts on the side-facing jump seats</li>
+     <li>Seatbelt reminders for anyone except the front passengers</li>
+     <li>Any form of ADAS</li>
+    </ul>
+    <div class="callout warn">
+     <h3>Crash-test history</h3>
+     <p>The last Global NCAP test, in 2016, was of an older Scorpio without airbags. It scored 0 stars for adults and 2 stars for children. The current car has not been tested by Global NCAP or Bharat NCAP.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s12" aria-label="Full feature list">
+ <div class="inner">
+  <h2>Every feature, side by side</h2>
+  <div class="toolbar">
+   <label><input type="checkbox" id="diffOnly"> Show differences only <small>(press D)</small></label>
+   <input type="search" id="featSearch" placeholder="Search features, e.g. seat" aria-label="Search features">
+   <span class="note" id="featCount"></span>
+  </div>
+  <div class="table-wrap">
+   <table class="wide"><thead data-heads data-first="Feature"></thead><tbody id="matrix"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:.8rem">Sources: Mahindra brochure, CarDekho variant spec sheets and CarWale. Where sources disagree, it says so in the cell.</p>
+ </div>
+</section>
+
+<section class="slide" id="s13" aria-label="Ownership">
+ <div class="inner">
+  <h2>Living with it</h2>
+  <div class="cols">
+   <div>
+    <h3>Warranty and service</h3>
+    <ul class="clean">
+     <li>CarWale lists a standard warranty of 2 years or 75,000 km. Ask the dealer whether Mahindra's 3 years or 1 lakh km now applies.</li>
+     <li>The dealer's extended warranty costs ₹25,900 on the S11.</li>
+     <li>Service every 10,000 km or 1 year. Labour is free for the first 2 years or 20,000 km.</li>
+     <li>Expect ₹5.5–12k per service: about ₹39,300 over 5 years and ₹88,200 over 10 years or 1 lakh km (V3Cars), roughly 88 paise a km.</li>
+    </ul>
+    <h3>Resale</h3>
+    <p>Very strong. CarDekho estimates about 16% depreciation over 3 years, and demand holds up in cities and rural markets alike.</p>
+    <h3>Colours</h3>
+    <div class="swatches">
+     <div class="swatch"><i style="background:#5C6064"></i>Galaxy Grey</div>
+     <div class="swatch"><i style="background:#17191B"></i>Stealth Black</div>
+     <div class="swatch"><i style="background:#ECEDEB"></i>Everest White</div>
+    </div>
+    <p class="note">These three are the S11 colours. Diamond White is offered only on the S, and Red Rage has been discontinued.</p>
+   </div>
+   <div>
+    <h3>What owners and reviewers complain about</h3>
+    <ul class="clean">
+     <li>The clutch is heavy in traffic (disputed; see slide 9).</li>
+     <li>Lots of body roll, and a stiff, busy ride on broken roads.</li>
+     <li>Start-stop shutting off the AC in jams.</li>
+     <li>The 9-inch touchscreen looks like an aftermarket tablet and has <strong>no Android Auto or Apple CarPlay</strong>; it only mirrors your phone screen.</li>
+     <li>No rear USB ports, no front door bottle holders, an awkward seat-height lever and plasticky door handles.</li>
+     <li>No AC vents for the third row. The second-row vents sit behind the front armrest, not in the roof.</li>
+    </ul>
+    <h3>What owners like</h3>
+    <ul class="clean">
+     <li>The torquey engine, the road presence, and a body that shrugs off bad roads and floods.</li>
+     <li>A comfortable second-row bench with good under-thigh support.</li>
+     <li>Low running and service costs, and excellent resale value.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s14" aria-label="Verdict">
+ <div class="inner">
+  <h2>Which one to buy</h2>
+  <div class="verdict multi" id="verdicts"></div>
+  <div class="callout warn" style="margin-top:1.5rem">
+   <p><strong>Before you sign:</strong> this is a rugged, old-school SUV with a manual gearbox, two airbags and no ISOFIX. If you will mostly drive it in Bangalore traffic with children on board, weigh that carefully against its toughness and resale value.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s15" aria-label="Sources">
+ <div class="inner">
+  <h2>Sources and caveats</h2>
+  <p>Researched on 19 December 2026. A dealer quote overrides anything here.</p>
+  <ol class="sources">
+   <li>CarDekho variant spec sheets: <a href="https://www.cardekho.com/overview/Mahindra_Scorpio/Mahindra_Scorpio_S.htm">S</a>, <a href="https://www.cardekho.com/overview/Mahindra_Scorpio/Mahindra_Scorpio_S_11.htm">S11</a>, <a href="https://www.cardekho.com/overview/Mahindra_Scorpio/Mahindra_Scorpio_S_11_7CC.htm">S11 7CC</a></li>
+   <li><a href="https://www.cardekho.com/mahindra/scorpio/price-in-bangalore">CarDekho Bangalore on-road prices</a></li>
+   <li><a href="https://stc.aeplcdn.com/f/brochure/9/1985/hbkjaen.pdf">Mahindra Scorpio brochure</a></li>
+   <li><a href="https://www.carwale.com/mahindra-cars/scorpio/s11/">CarWale S11</a> and <a href="https://www.carwale.com/mahindra-cars/scorpio/offers/">offers</a></li>
+   <li><a href="https://www.autocarindia.com/car-reviews/new-mahindra-scorpio-classic-review-old-school-425601">Autocar review</a></li>
+   <li><a href="https://www.autocarindia.com/car-comparison-reviews/mahindra-scorpio-n-vs-scorpio-classic-comparison-tough-decision-425975">Autocar tested figures</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/every-car-that-does-not-have-6-airbags-as-standard-437868">Autocar: cars without 6 airbags</a></li>
+   <li><a href="https://www.cardekho.com/news/general/mahindra-announces-35-percent-price-hike-for-select-models-from-january-37063.htm">CarDekho: January 2027 price rise</a></li>
+   <li><a href="https://www.cardekho.com/news/general/scorpio-classic-facelift-leaked-lets-decode-the-myths-36509.htm">CarDekho: facelift rumours</a></li>
+   <li><a href="https://www.carwale.com/news/mahindra-scorpio-prices-increased-with-immediate-effect/">CarWale: October 2026 price rise</a></li>
+   <li><a href="https://www.v3cars.com/mahindra-cars/scorpio-classic/maintenance-cost">V3Cars maintenance cost</a> and <a href="https://www.v3cars.com/mahindra-cars/scorpio-classic/pros-cons">pros and cons</a></li>
+   <li><a href="https://www.cardekho.com/news/general/want-a-mahindra-xev-9s-you-could-be-waiting-up-to-8-months-check-out-mahindra-waiting-period-for-november-2026-36992.htm">CarDekho: November waiting periods</a></li>
+  </ol>
+  <div class="callout warn">
+   <h3>Not verified, or sources disagree</h3>
+   <ul class="clean">
+    <li>ESC, a reversing camera, auto headlamps and TPMS: listed by some sources, missing from others.</li>
+    <li>Clutch weight: Autocar says light, others say heavy.</li>
+    <li>The 7CC's third-row seat count and legroom.</li>
+    <li>Standard warranty terms and kerb weight (Mahindra's own pages did not load).</li>
+    <li>Reliability reports from long-term owners (Team-BHP could not be reached).</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<nav class="chrome" aria-label="Slide navigation">
+  <button type="button" id="prev" aria-label="Previous slide">Prev</button>
+  <select id="jump" aria-label="Jump to slide"></select>
+  <div class="bar" aria-hidden="true"><span id="progress"></span></div>
+  <span id="count"></span>
+  <button type="button" id="next" aria-label="Next slide">Next</button>
+</nav>
+
+<script src="car-deck.js"></script>
+<script>
+const CARS = priceBlock($('stacks'), $('priceTable'), [
+  {key:'s', name:'S 7-seater',           ex:1343200, rto:255461, ins:81020, tcs:13432, acc:46400, added:true},
+  {key:'w', name:'S11 bench',            ex:1748400, rto:331923, ins:96645, tcs:17484, acc:61000},
+  {key:'x', name:'S11 captain seats',    ex:1748400, rto:331923, ins:96645, tcs:17484, acc:68900},
+], true);
+const [S,W,X] = CARS;
+heads(CARS);
+$('heroVariants').innerHTML = [W,X].map(chip).join('');
+
+glance($('glance'), [
+  {...S, spec:[['Seats','7: bench plus side-facing jump seats (9-seat option)'],['Screen','None'],['Climate','Manual AC'],['Wheels','17-inch steel'],['Upholstery','Vinyl']]},
+  {...W, spec:[['Seats','7: 2 + 3-seat bench + 2 side-facing jump seats'],['Screen','9-inch touchscreen'],['Climate','Automatic'],['Wheels','17-inch diamond-cut alloys'],['Upholstery','Fabric']]},
+  {...X, spec:[['Seats','7: 2 + 2 captain chairs + removable front-facing bench'],['Screen','9-inch touchscreen'],['Climate','Automatic'],['Wheels','17-inch diamond-cut alloys'],['Upholstery','Fabric']]},
+]);
+document.querySelectorAll('#glance .added').forEach(e=>e.textContent='for context');
+
+/* top-down seat maps */
+(function(){
+  const seat=(x,y,w,h,cls='')=>`<rect class="seat ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`;
+  const shell=`<rect class="shell" x="10" y="6" width="160" height="330" rx="34"/><rect class="dash" x="24" y="40" width="132" height="12" rx="4"/>`;
+  const front=seat(28,62,50,52)+seat(102,62,50,52);
+  const L={
+    sf:{title:'S11 bench (7SF)',car:W,svg:front+seat(28,140,124,52)+`<line stroke="var(--ink)" x1="69" y1="144" x2="69" y2="188"/><line stroke="var(--ink)" x1="111" y1="144" x2="111" y2="188"/>`+seat(26,222,30,64,'nobelt')+seat(124,222,30,64,'nobelt'),
+        facts:[['Layout','2 + 3 + 2'],['Middle row','3-seat bench, 50:50 fold and tumble, armrest'],['Third row','2 side-facing jump seats, no belts, fold against the sides'],['Boot','About 460 L with jump seats folded']]},
+    cc:{title:'S11 captain seats (7CC)',car:X,svg:front+seat(30,140,48,52)+seat(102,140,48,52)+seat(28,226,124,48)+`<line stroke="var(--ink)" x1="69" y1="230" x2="69" y2="270"/><line stroke="var(--ink)" x1="111" y1="230" x2="111" y2="270"/>`,
+        facts:[['Layout','2 + 2 + 3 (third-row count inferred)'],['Middle row','2 captain chairs with a walkway'],['Third row','Front-facing bench, removable'],['Boot','Small with the third row in place']]},
+    nine:{title:'S 9-seater (9SF), for context',car:{key:'n',name:'S 9-seater'},svg:front+seat(28,140,124,52)+`<line stroke="var(--ink)" x1="69" y1="144" x2="69" y2="188"/><line stroke="var(--ink)" x1="111" y1="144" x2="111" y2="188"/>`+seat(26,212,30,48,'nobelt')+seat(26,264,30,48,'nobelt')+seat(124,212,30,48,'nobelt')+seat(124,264,30,48,'nobelt'),
+        facts:[['Layout','2 + 3 + 4'],['Third row','4 side-facing jump seats, no belts'],['Price','₹17.52 L on-road; base S trim only']]},
+  };
+  $('seatmaps').innerHTML=Object.values(L).map(l=>`<div class="seatmap" style="--vc:var(--${l.car.key})"><h3>${l.title}</h3>
+    <svg viewBox="0 0 180 342" role="img" aria-label="Seat layout of the ${l.title}">${shell}${l.svg}<text x="90" y="30" text-anchor="middle">Front</text></svg>
+    <dl class="facts">${l.facts.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`).join('');
+})();
+
+barChart($('perfChart'),[
+  {title:'0–100 km/h',unit:' s',max:15,rows:[['w','Autocar',13.00],['x','CarDekho',14.01]]},
+  {title:'In-gear acceleration (Autocar)',unit:' s',max:14,rows:[['w','20–80 km/h in 3rd',9.48],['x','40–100 km/h in 4th',12.82]]},
+  {title:'Braking distance (CarDekho)',unit:' m',max:45,rows:[['w','80–0 km/h',26.14],['x','100–0 km/h',41.50]]},
+]);
+barChart($('mileageChart'),[
+  {title:'Claimed and owner-reported',unit:' km/l',max:18,rows:[['s','ARAI claimed',14.44],['w','Owner average (CarWale, Autocar users)',15.0]]},
+  {title:'City',unit:' km/l',max:18,rows:[['w','CarDekho test',13.5],['x','ZigWheels estimate',10.85]]},
+  {title:'Highway',unit:' km/l',max:18,rows:[['w','CarDekho test',16.5],['x','ZigWheels estimate',12.65]]},
+]);
+animateCharts();
+
+/* calculator: columns are mileage scenarios for the same S11 */
+const SC = [
+  {key:'x', name:'Cautious (ZigWheels)', onroad:W.onroad, fuel:'d', city:10.85, hwy:12.65},
+  {key:'s', name:'Owner average',        onroad:W.onroad, fuel:'d', city:14.0,  hwy:16.0},
+  {key:'w', name:'Best case (CarDekho)', onroad:W.onroad, fuel:'d', city:13.5,  hwy:16.5},
+];
+$('calcHead').innerHTML = `<tr><th></th>${SC.map(c=>`<th class="num">${chip(c)}</th>`).join('')}</tr>`;
+runningCost(SC, {onCalc: ({total, km, yrs}) => {
+  const m = total.map(t => t / yrs / 12);
+  $('monthRange').textContent = inr(Math.min(...m)) + '–' + inr(Math.max(...m));
+  const svc = Math.max(0, Math.ceil(yrs * Math.max(km, 10000) / 10000) - 2) * 8800;
+  $('withService').textContent = inr(total[1] + svc);
+}});
+
+const d=(x,y)=>'+'+lakh(y.onroad-x.onroad);
+steps($('steps'), [
+  {to:S, cost:lakh(S.onroad), adds:['Base S: 2.2 diesel, 6-speed manual, two airbags, ABS, ESC (per brochure), manual AC with second-row vents, rear parking sensors, power windows (switches on the console), tilt steering, vinyl seats, 17-inch steel wheels','Available as a 7-seater or a 9-seater']},
+  {from:S, to:W, cost:d(S,W), adds:['Projector headlamps with LED "eyebrows" and DRLs, static bending lamps, front fog lamps, follow-me-home lamps','17-inch diamond-cut alloys, painted cladding, chrome grille inserts, spoiler, ski rack, skid plate, side step','9-inch touchscreen with Bluetooth and screen mirroring (no Android Auto or Apple CarPlay), 4 speakers and 2 tweeters','Automatic climate control, cruise control, steering-mounted controls, leather-wrapped steering wheel','Height-adjustable driver seat, front armrests, fabric upholstery','Remote locking, powered mirrors, auto-up driver window, rear wash-wipe and demister, anti-theft alarm, auto door lock']},
+  {from:W, to:X, cost:'₹0', adds:['Two second-row captain chairs instead of the bench','Front-facing third-row bench with seatbelts instead of two side-facing jump seats','Removable third row'], loses:['Three-across middle-row seating','The easy, flat boot of the folded jump seats']},
+]);
+
+featureMatrix([
+ ['Price and powertrain',[
+  ['Ex-showroom','₹13.43 L','₹17.48 L','₹17.48 L'],
+  ['On-road Bangalore','₹16.93 L','₹21.94 L','₹21.94 L'],
+  ['Engine','2.2 mHawk diesel, 132 PS, 300 Nm'],
+  ['Gearbox','6-speed manual'],
+  ['Drive','Rear-wheel drive'],
+  ['Idle start-stop',Y],
+  ['ARAI mileage','14.44 km/l'],
+ ]],
+ ['Seating',[
+  ['Layout','7 (2+3+2) or 9 (2+3+4)','7 (2+3+2)','7 (2+2+3)'],
+  ['Second row','3-seat bench','3-seat bench, fold and tumble','2 captain chairs'],
+  ['Third row','Side-facing jump seats','2 side-facing jump seats','Front-facing bench'],
+  ['Third-row seatbelts',N,N,Y],
+  ['Removable third row',N,N,Y],
+  ['Upholstery','Vinyl','Fabric','Fabric'],
+  ['Height-adjustable driver seat',N,Y,Y],
+  ['Front armrests',N,Y,Y],
+ ]],
+ ['Comfort and convenience',[
+  ['Climate control','Manual','Automatic','Automatic'],
+  ['Second-row AC vents (behind the console)',Y],
+  ['Third-row AC vents',N],
+  ['Cruise control',N,Y,Y],
+  ['Steering-mounted controls',N,Y,Y],
+  ['Leather-wrapped steering wheel',N,Y,Y],
+  ['Steering adjustment','Tilt only'],
+  ['Remote central locking',N,Y,Y],
+  ['Powered mirrors',N,Y,Y],
+  ['Auto-up driver window with anti-pinch',N,Y,Y],
+  ['Rear wash-wipe and demister',N,Y,Y],
+  ['Sunglass holder',N,Y,Y],
+  ['Sunroof',N],
+  ['Push-button start',N],
+  ['Rear USB ports',N],
+ ]],
+ ['Screen and audio',[
+  ['Touchscreen','None','9-inch','9-inch'],
+  ['Android Auto and Apple CarPlay',N,'No (screen mirroring only; CarWale disagrees)','No (screen mirroring only; CarWale disagrees)'],
+  ['Bluetooth',N,Y,Y],
+  ['Speakers','None','4 plus 2 tweeters','4 plus 2 tweeters'],
+ ]],
+ ['Safety',[
+  ['Airbags','2 (front)'],
+  ['ABS with EBD',Y],
+  ['ESC','Yes per brochure; disputed'],
+  ['Traction control, hill hold, hill descent control',N],
+  ['ISOFIX',N],
+  ['Rear parking sensors',Y],
+  ['Reversing camera','No','Disputed','Disputed'],
+  ['Auto door lock, anti-theft alarm',N,Y,Y],
+  ['Crash test','Not tested in current form'],
+ ]],
+ ['Exterior and lighting',[
+  ['Headlamps','Halogen','Projector with LED eyebrows','Projector with LED eyebrows'],
+  ['LED DRLs',N,Y,Y],
+  ['Static bending lamps, front fog lamps',N,Y,Y],
+  ['Automatic headlamps',N,'Disputed','Disputed'],
+  ['Wheels','17-inch steel','17-inch diamond-cut alloy','17-inch diamond-cut alloy'],
+  ['Tyres','235/65 R17'],
+  ['Side step, spoiler, ski rack',N,Y,Y],
+  ['LED tail-lamps',Y],
+  ['Colours','Galaxy Grey, Diamond White, Stealth Black','Galaxy Grey, Everest White, Stealth Black','Galaxy Grey, Everest White, Stealth Black'],
+ ]],
+], 3, 's12');
+
+verdicts($('verdicts'), [
+  {car:W, title:'The default choice.', body:'Pick it if you mostly carry four or five adults. The three-seat middle bench is genuinely comfortable, and the folded jump seats leave a useful boot.', note:'Do not put anyone in the jump seats on the highway: they have no seatbelts.'},
+  {car:X, title:'Pick it if you really use seven seats.', body:'It costs nothing extra, everyone faces forward with a seatbelt, and the walkway makes the third row easy to reach. Autocar names it the pick of the range.', note:'Sit three adults in the third row before you book; it will be tight.'},
+  {car:S, title:'Only if budget rules.', body:'It saves ₹5 L but loses the touchscreen, automatic climate control, cruise control, alloys and projector lamps.', note:'The 9-seat option makes sense only for occasional short hops with children.'},
+]);
+
+deckNav();
+</script>
+</body>
+</html>

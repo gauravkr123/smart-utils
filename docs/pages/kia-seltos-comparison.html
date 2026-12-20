@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kia Seltos automatics compared for Bangalore (Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="car-deck.css">
+<style>
+:root{
+  --paper:#E7EAEE;      /* Ivory Silver, cooled */
+  --card:#F4F6F8;
+  --ink:#16202B;        /* Aurora Black Pearl */
+  --slate:#526070;
+  --rule:#C3CAD2;
+  /* HTX trims in blues, GTX trims in reds; the A (ADAS) version is a deeper shade */
+  --a:#6FA3C8;          /* HTX Turbo DCT: Frost Blue */
+  --b:#6D7449;          /* HTX Diesel AT: Pewter Olive */
+  --h:#2F5D8A;          /* HTX A Turbo DCT */
+  --c:#D0614F;          /* GTX Turbo DCT */
+  --g:#A8322A;          /* GTX A Turbo DCT: Magma Red */
+  --o:#5C1A1A;          /* GTX(O) Turbo DCT */
+  --good:#2F6B45;
+  --bad:#A8322A;
+}
+#s1 .lede{color:#B5C0CC}
+.hero-car .lamp{fill:none;stroke:var(--g);stroke-width:6;stroke-linecap:round}
+.hero-car .drl{fill:none;stroke:var(--a);stroke-width:5;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){
+  .hero-car .lamp,.hero-car .drl{stroke-dasharray:200;animation:draw 1.4s .3s both}
+  @keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+}
+.deck-links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.5rem;font-size:var(--step-1)}
+#s1 .deck-links a{color:#B5C0CC}
+.tp > div.h{border-top:0}
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1" aria-label="Title">
+ <div class="inner">
+  <svg class="hero-car" viewBox="0 0 900 300" role="img" aria-label="Side profile of the Kia Seltos with its full-width light bars">
+    <line class="road" x1="0" y1="270" x2="900" y2="270"/>
+    <path class="body" d="M110 226 L110 168 Q112 150 132 146 L250 130 L330 74 Q340 66 356 66 L640 66 Q664 66 690 90 L770 148 Q790 152 792 172 L792 226 Z"/>
+    <path class="glass dim" d="M352 84 L470 84 L470 132 L286 132 Z"/>
+    <path class="glass dim" d="M484 84 L600 84 L600 132 L484 132 Z"/>
+    <path class="glass dim" d="M614 84 L640 84 Q656 84 676 104 L712 132 L614 132 Z"/>
+    <line class="body" x1="110" y1="186" x2="792" y2="186"/>
+    <path class="drl" d="M112 156 L160 150"/>
+    <path class="lamp" d="M760 150 L790 160"/>
+    <circle class="wheel" cx="236" cy="230" r="38"/><circle class="wheel" cx="236" cy="230" r="14"/>
+    <circle class="wheel" cx="664" cy="230" r="38"/><circle class="wheel" cx="664" cy="230" r="14"/>
+  </svg>
+  <h1>Which Seltos automatic should you buy in Bangalore?</h1>
+  <p class="lede">Six second-generation Kia Seltos automatics compared on Bangalore on-road price, road tests, running costs, every feature difference and owner feedback. Your three shortlisted variants sit alongside the three ADAS trims that the price-band comparison brings in. Prices as of 19 December 2026.</p>
+  <div class="hero-variants" id="heroVariants"></div>
+  <p class="deck-links"><a href="tata-sierra-comparison.html">Tata Sierra deck</a><a href="sierra-vs-seltos.html">Sierra vs Seltos by price band</a></p>
+ </div>
+</section>
+
+<section class="slide" id="s2" aria-label="At a glance">
+ <div class="inner">
+  <h2>The six cars at a glance</h2>
+  <p class="lede">All six share the same body, the same cabin and Bose audio. The HTX and GTX are the two equipment levels. Each has an "A" version that adds Level 2 ADAS, a 360° camera and a 12.3-inch driver display. The GTX(O) at the top adds more again.</p>
+  <div class="glance" id="glance"></div>
+ </div>
+</section>
+
+<section class="slide" id="s3" aria-label="The trim grid">
+ <div class="inner">
+  <h2>How the trims fit together</h2>
+  <p class="lede">The Seltos range works as a grid. Read across for the ADAS upgrade (A) and down for the comfort upgrade (HTX to GTX). Bangalore on-road prices are shown.</p>
+  <div class="tp" id="grid"></div>
+  <div class="cols">
+   <div class="callout">
+    <h3>The A premium is much smaller on the GTX</h3>
+    <p>Adding the A pack costs ₹1.10 L ex-showroom on the HTX but only ₹48,000 on the GTX. The GTX A Turbo is priced at <strong>₹19,99,901</strong>, ₹99 below Karnataka's ₹20 L road-tax line.</p>
+   </div>
+   <div class="callout warn">
+    <h3>The GTX(O) crosses the tax line</h3>
+    <p>At ₹21.57 L ex-showroom it pays about 20.1% road tax instead of 19.0%. It costs ₹2.18 L more than the GTX A on the road, and roughly ₹30k of that is extra road tax.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s4" aria-label="Bangalore on-road price">
+ <div class="inner">
+  <h2>What you actually pay in Bangalore</h2>
+  <div class="legend">
+    <span><i style="background:var(--slate)"></i>Insurance (1st year)</span>
+    <span><i style="background:var(--ink)"></i>Karnataka lifetime road tax and registration</span>
+    <span><i style="background:#8A9599"></i>TCS 1% (claimable against income tax)</span>
+  </div>
+  <div id="stacks"></div>
+  <div class="table-wrap" style="max-height:none">
+   <table class="wide"><thead data-heads="num" data-first="Bangalore breakup"></thead><tbody id="priceTable"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:1rem">CarDekho's optional dealer pack, about ₹53–55k (extended warranty about ₹21–23k plus accessories about ₹32k), is not included in these totals. The extended warranty is worth buying if you plan to keep a DCT for more than 3 years. CarDekho does not show a dealer pack for the GTX(O).</p>
+ </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Engines and gearbox">
+ <div class="inner">
+  <h2>Engines, gearbox and chassis</h2>
+  <p class="lede">There are two drivetrains. The turbo-petrol column applies to all five turbo trims.</p>
+  <div class="table-wrap" style="max-height:none">
+  <table>
+   <thead><tr><th></th><th>Turbo-petrol: <span id="turboChips"></span></th><th><span class="v" style="--vc:var(--b)">HTX Diesel AT</span></th></tr></thead>
+   <tbody>
+    <tr><th>Engine</th><td>1.5 T-GDi Smartstream turbo-petrol (shared with the Hyundai Creta)</td><td>1.5 CRDi with a variable-geometry turbo</td></tr>
+    <tr><th>Displacement</th><td>1,482 cc, 4 cylinders, 16 valves</td><td>1,493 cc, 4 cylinders, 16 valves</td></tr>
+    <tr><th>Power</th><td class="win">158 bhp (160 PS) at 5,500 rpm</td><td>114 bhp (116 PS) at 4,000 rpm</td></tr>
+    <tr><th>Torque</th><td class="win">253 Nm at 1,500–3,500 rpm</td><td>250 Nm at 1,500–2,750 rpm</td></tr>
+    <tr><th>Gearbox</th><td>7-speed <strong>dry-clutch</strong> DCT with paddles</td><td>6-speed torque-converter automatic with paddles</td></tr>
+    <tr><th>Emissions hardware</th><td>Direct injection. Petrol particulate filter not confirmed</td><td>Diesel particulate filter (DPF). Use of AdBlue (SCR) not confirmed</td></tr>
+    <tr><th>Idle start-stop</th><td colspan="2">Not offered</td></tr>
+    <tr><th>Drive modes</th><td colspan="2">Eco, Normal and Sport, plus traction modes. Front-wheel drive only</td></tr>
+    <tr><th>Kerb weight</th><td>1,467 kg</td><td>Not published</td></tr>
+    <tr><th>Wheels</th><td>17-inch, 215/60 on HTX and HTX A; 18-inch, 215/55 on GTX, GTX A and GTX(O)</td><td>17-inch, 215/60</td></tr>
+    <tr><th>Suspension and brakes</th><td colspan="2">MacPherson strut front, twist-beam rear. Disc brakes all round, with electronic parking brake and auto hold</td></tr>
+    <tr><th>Dimensions</th><td colspan="2">4,460 × 1,830 × 1,635 mm; 2,690 mm wheelbase; ground clearance 190 or 200 mm (sources conflict)</td></tr>
+    <tr><th>Boot</th><td colspan="2">447 L: deep, but low with a high loading lip. No powered tailgate on any trim</td></tr>
+    <tr><th>Fuel tank</th><td>50 L</td><td>47 L</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s6" aria-label="Tested performance">
+ <div class="inner">
+  <h2>Tested performance</h2>
+  <p class="lede">These are Autocar India's test figures; shorter bars are quicker. Only the HTX turbo and the diesel were tested. The other four turbo trims use the same drivetrain, so their figures are estimates.</p>
+  <div class="chart" id="perfChart"></div>
+  <ul class="clean" style="margin-top:1.2rem">
+   <li>Turbo split times: 0–60 km/h in 4.69 s, 0–80 in 7.04 s, 0–120 in 13.90 s. Stopping distance from 80 km/h is 26.78 m, though Autocar found the car the least sure-footed of four rivals in emergency braking.</li>
+   <li>The diesel is refined and muted, but its gearbox is slow to respond. It was tested on a damp track.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="slide" id="s7" aria-label="Mileage">
+ <div class="inner">
+  <h2>Mileage: claimed and tested</h2>
+  <p class="lede">In Bangalore traffic the gap between petrol and diesel is much smaller than the ARAI figures suggest. In Autocar's city test the diesel was only 1.5 km/l better.</p>
+  <div class="chart" id="mileageChart"></div>
+  <div class="callout info" style="margin-top:1.5rem">
+   <p><strong>Other real-world figures:</strong> on CarDekho's 150 km mixed route in Pune, the turbo returned 13.17 km/l and the diesel 15.27 km/l. Owners report 10–11 km/l in the city from the turbo. The GTX trims' 18-inch wheels will cost slightly more fuel.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s8" aria-label="Running cost calculator">
+ <div class="inner">
+  <h2>Running cost in Bangalore</h2>
+  <div class="calc">
+   <form onsubmit="return false">
+    <label for="km">Kilometres per year <output id="kmOut"></output></label>
+    <input type="range" id="km" min="5000" max="40000" step="1000" value="12000">
+    <label for="city">Share of city driving <output id="cityOut"></output></label>
+    <input type="range" id="city" min="0" max="100" step="5" value="70">
+    <label for="yrs">Years of ownership <output id="yrsOut"></output></label>
+    <input type="range" id="yrs" min="1" max="15" step="1" value="7">
+    <div class="pair">
+     <div><label for="pp">Petrol ₹/L</label><input type="number" id="pp" value="111.68" step="0.01"></div>
+     <div><label for="dp">Diesel ₹/L</label><input type="number" id="dp" value="99.56" step="0.01"></div>
+    </div>
+    <label>Turbo-petrol city mileage source</label>
+    <div class="seg-toggle" role="group" aria-label="Turbo city mileage source">
+     <button type="button" data-src="test" aria-pressed="true">Autocar test, 9.27</button>
+     <button type="button" data-src="owner" aria-pressed="false">Owner average, 10.5</button>
+    </div>
+    <p class="note" style="margin-top:1rem">Fuel prices are Bangalore rates on 19 Dec 2026. Highway mileage: 14.76 km/l for the turbo and 14.3 km/l for the diesel; diesel city mileage is 10.8 km/l. The GTX trims are assumed to use 2% more fuel.</p>
+   </form>
+   <div>
+    <div class="table-wrap" style="max-height:none">
+     <table class="wide"><thead data-heads="num"></thead><tbody id="calcTable"></tbody></table>
+    </div>
+    <div class="cols" style="margin-top:1.4rem;gap:1.5rem">
+     <div><small>The diesel's extra ₹1.01 L over the HTX Turbo is paid back after</small><div class="big" id="breakeven"></div></div>
+     <div><small>Net saving from the diesel over the ownership period</small><div class="big" id="dieselSave"></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s9" aria-label="DCT or diesel in Bangalore">
+ <div class="inner">
+  <h2>DCT or diesel in Bangalore traffic?</h2>
+  <div class="cols">
+   <div>
+    <h3>The DCT in stop-go traffic</h3>
+    <ul class="clean">
+     <li>It uses a <strong>dry clutch</strong>. That makes it more efficient, but it copes less well with constant creeping than a torque converter.</li>
+     <li>Autocar says that at low speeds "shifts aren't always smooth… can occasionally fumble in traffic", and suggests the CVT (iVT) for drivers who mostly stay in town.</li>
+     <li>CarWale disagrees, saying it "manages shifts nicely… including bumper-to-bumper traffic".</li>
+     <li>To protect the clutch, use auto hold on slopes instead of the accelerator, and don't inch forward to close small gaps.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>The case for the diesel is weak</h3>
+    <ul class="clean">
+     <li>It costs ₹1.01 L more than the HTX Turbo DCT and saves only about ₹2 per km at 70% city driving, so it takes about 4 years to pay back at 12,000 km a year.</li>
+     <li>It has a DPF, which Autocar warns "has a tendency to get clogged" on short city trips.</li>
+     <li>On the plus side, its torque-converter gearbox is the smoothest choice when crawling in traffic.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="callout">
+   <p><strong>Rule of thumb:</strong> the diesel only makes sense above about 20,000 km a year with regular highway runs. If you want a smooth automatic for mostly city driving and don't need turbo performance, consider the <strong>HTX iVT</strong> (a CVT) at ₹21.42 L.</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s10" aria-label="Trim-by-trim upgrades">
+ <div class="inner">
+  <h2>What each step adds</h2>
+  <p class="lede">Each step lists only what is new compared with the trim before it, and how much more it costs on the road. Red lines show what you lose.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="slide" id="s11" aria-label="ADAS and A trims">
+ <div class="inner">
+  <h2>What the A trims add, and what the GTX(O) adds on top</h2>
+  <div class="table-wrap" style="max-height:none">
+   <table class="wide"><thead data-heads data-first="Function"></thead><tbody id="adasTable"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:.8rem">Sources: CarDekho variant spec sheets for HTX, HTX A, GTX and GTX A. GTX(O) details come from Kia India and CarDekho's launch report, because CarDekho has no spec sheet for it. Kia counts 21 ADAS features on the A trims and 28 on the GTX(O).</p>
+ </div>
+</section>
+
+<section class="slide" id="s12" aria-label="Safety">
+ <div class="inner">
+  <h2>Crash safety</h2>
+  <div class="cols">
+   <div>
+    <p class="lede">Bharat NCAP gave the Seltos 5 stars for adult and child protection in March 2026. The rating covers every variant; the cars tested were an HTE(O) and a GTX diesel.</p>
+    <div class="chart" id="ncapChart"></div>
+   </div>
+   <div>
+    <h3>Score details</h3>
+    <ul class="clean">
+     <li>Frontal offset: 15.70 of 16. Side barrier: 16 of 16. Side pole: good.</li>
+     <li>Child dynamic test: 24 of 24. Child seat installation: 12 of 12. Vehicle assessment: 9 of 13.</li>
+     <li>The Australian-spec car has a 5-star ANCAP rating, scoring 84% for adult occupant protection.</li>
+    </ul>
+    <h3>Standard on all six</h3>
+    <ul class="clean">
+     <li>6 airbags, ESC, vehicle stability management (VSM), traction control, rollover sensor</li>
+     <li>Hill-start assist, downhill brake control, four-wheel disc brakes, EPB with auto hold, TPMS</li>
+     <li>Front and rear parking sensors, reversing camera, ISOFIX, rear-occupant alert</li>
+    </ul>
+    <p class="note">The 360° camera and blind-view monitor come only with the A and (O) trims.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s13" aria-label="Full feature list">
+ <div class="inner">
+  <h2>Every feature, side by side</h2>
+  <div class="toolbar">
+   <label><input type="checkbox" id="diffOnly"> Show differences only <small>(press D)</small></label>
+   <input type="search" id="featSearch" placeholder="Search features, e.g. seat" aria-label="Search features">
+   <span class="note" id="featCount"></span>
+  </div>
+  <div class="table-wrap">
+   <table class="wide"><thead data-heads data-first="Feature"></thead><tbody id="matrix"></tbody></table>
+  </div>
+  <p class="note" style="margin-top:.8rem">Sources: CarDekho variant spec sheets, Kia India specifications, and Autocar and CarDekho variant guides. Rows that differ between trims are highlighted.</p>
+ </div>
+</section>
+
+<section class="slide" id="s14" aria-label="Ownership">
+ <div class="inner">
+  <h2>Living with it</h2>
+  <div class="cols">
+   <div>
+    <h3>Warranty and resale</h3>
+    <ul class="clean">
+     <li>The standard warranty is 3 years with unlimited kilometres, extendable by up to 4 more years. The dealer extended-warranty pack costs about ₹21–23k.</li>
+     <li>Kia claims 79% value retention, based on an Autocar India and Spinny study, and offers an assured buy-back of up to 75% at 3 years (terms apply).</li>
+     <li>The Seltos won Indian Car of the Year 2027, and more than 1 lakh second-generation cars were sold in 10 months.</li>
+    </ul>
+    <h3>Colours</h3>
+    <p>There are 10 solid colours and 2 dual-tones. Matte Graphite is offered only on the X-Line.</p>
+    <div class="swatches">
+     <div class="swatch"><i style="background:#F2F3F1"></i>Glacier White Pearl</div>
+     <div class="swatch"><i style="background:#B9BEC3"></i>Ivory Silver</div>
+     <div class="swatch"><i style="background:#5F6366"></i>Gravity Grey</div>
+     <div class="swatch"><i style="background:#16181B"></i>Aurora Black Pearl</div>
+     <div class="swatch"><i style="background:#9F2A24"></i>Magma Red</div>
+     <div class="swatch"><i style="background:#1F3358"></i>Imperial Blue</div>
+     <div class="swatch"><i style="background:#8FB2C8"></i>Frost Blue</div>
+     <div class="swatch"><i style="background:#6B6F4C"></i>Pewter Olive</div>
+     <div class="swatch"><i style="background:#C9C2B4"></i>Morning Haze</div>
+    </div>
+   </div>
+   <div>
+    <h3>What owners and reviewers complain about</h3>
+    <ul class="clean">
+     <li>The DCT hesitates at low speeds (Autocar).</li>
+     <li>The infotainment occasionally freezes ("electronic stuff getting hanged sometimes").</li>
+     <li>The dashboard mesh reflects in the windscreen.</li>
+     <li>The headlamp beam is weaker than on the old model. The GTX trims' projector lamps may be better, but this is not confirmed.</li>
+     <li>The lane-centring assist on the A and (O) trims can feel intrusive on poorly marked roads.</li>
+     <li>Rear headroom is only adequate, and the rear centre seat is raised.</li>
+     <li>The boot is low with a high loading lip, and no trim has a powered tailgate.</li>
+     <li>No recalls had been found as of December 2026.</li>
+    </ul>
+    <h3>What reviewers praise</h3>
+    <ul class="clean">
+     <li>Autocar rated its cabin quality and touchscreen interface best in a four-car comparison, and named it the best all-rounder.</li>
+     <li>The turbo engine is quiet at cruising speed and outside noise is well suppressed.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" id="s15" aria-label="Verdict">
+ <div class="inner">
+  <h2>Which one to buy</h2>
+  <div class="verdict multi" id="verdicts"></div>
+ </div>
+</section>
+
+<section class="slide" id="s16" aria-label="Sources">
+ <div class="inner">
+  <h2>Sources and caveats</h2>
+  <p>Researched on 19 December 2026. A dealer quote overrides anything here.</p>
+  <ol class="sources">
+   <li>CarDekho variant spec sheets: <a href="https://www.cardekho.com/overview/Kia_Seltos/Kia_Seltos_HTX_Turbo_DCT.htm">HTX Turbo DCT</a>, <a href="https://www.cardekho.com/overview/Kia_Seltos/Kia_Seltos_HTX_Diesel_AT.htm">HTX Diesel AT</a>, <a href="https://www.cardekho.com/overview/Kia_Seltos/Kia_Seltos_HTX_A_Turbo_DCT.htm">HTX A Turbo DCT</a>, <a href="https://www.cardekho.com/overview/Kia_Seltos/Kia_Seltos_GTX_Turbo_DCT.htm">GTX Turbo DCT</a>, <a href="https://www.cardekho.com/overview/Kia_Seltos/Kia_Seltos_GTX_A_Turbo_DCT.htm">GTX A Turbo DCT</a></li>
+   <li><a href="https://www.cardekho.com/kia/seltos/price-in-bangalore">CarDekho Bangalore on-road prices</a></li>
+   <li><a href="https://www.cardekho.com/news/general/kia-seltos-gets-new-top-variants-gtx-o-and-xline-o-variants-check-out-details-below-36240.htm">CarDekho: GTX(O) and X-Line(O) launch</a></li>
+   <li><a href="https://www.kia.com/in/our-vehicles/seltos/specs.html">Kia India specifications</a> and <a href="https://www.kia.com/in/our-vehicles/seltos/showroom.html">showroom page</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/renault-duster-vs-kia-seltos-turbo-petrol-dct-performance-comparison-440638">Autocar: Seltos turbo DCT performance</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/tata-sierra-vs-kia-seltos-diesel-at-performance-comparison-440905">Autocar: Seltos vs Sierra diesel AT performance</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/kia-seltos-turbo-petrol-automatic-real-world-fuel-economy-tested-explained-440524">Autocar: Seltos turbo real-world mileage</a></li>
+   <li><a href="https://www.autocarindia.com/cars/kia/seltos/mileage">Autocar mileage page</a> and <a href="https://www.autocarindia.com/cars/kia/seltos/specifications">specifications page</a></li>
+   <li><a href="https://www.autocarindia.com/car-comparison-reviews/sierra-vs-seltos-vs-duster-vs-kushaq-mid-size-suv-comparison-440469">Autocar four-car comparison</a></li>
+   <li><a href="https://www.autocarindia.com/cars/kia/seltos/expert-reviews">Autocar expert review</a></li>
+   <li><a href="https://www.autocarindia.com/auto-features/new-kia-seltos-variants-and-features-explained-439635">Autocar: Seltos variants explained</a></li>
+   <li><a href="https://www.cardekho.com/news/general/2026-kia-seltos-htx-a-vs-gtx-how-worthy-is-the-onebelow-top-variant-against-the-most-valueformoney-variant-36192.htm">CarDekho: HTX A vs GTX</a></li>
+   <li><a href="https://www.cardekho.com/news/general/new-kia-seltos-achieves-a-5star-safety-rating-in-bharat-ncap-crash-test-35824.htm">CarDekho: Bharat NCAP result</a></li>
+   <li><a href="https://www.cardekho.com/news/comparisons/kia-seltos-petrol-vs-diesel-we-tested-3-powertrains-and-compared-realworld-mileage-as-well-as-running-cost-36844.htm">CarDekho: real-world mileage test</a></li>
+   <li><a href="https://www.cardekho.com/kia/seltos/user-reviews">CarDekho owner reviews</a></li>
+   <li><a href="https://www.carwale.com/kia-cars/seltos/">CarWale Seltos review</a></li>
+  </ol>
+  <div class="callout warn">
+   <h3>Not verified</h3>
+   <ul class="clean">
+    <li>GTX(O) features come from Kia India and CarDekho's launch report, not a full spec sheet.</li>
+    <li>The diesel automatic's kerb weight, braking distance and gearbox supplier.</li>
+    <li>Whether the petrol engine has a particulate filter (GPF), and whether the diesel uses SCR/AdBlue.</li>
+    <li>Service intervals and costs, December offers, waiting periods and Bangalore dealers.</li>
+    <li>Ground clearance (190 or 200 mm) and spare-wheel type.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<nav class="chrome" aria-label="Slide navigation">
+  <button type="button" id="prev" aria-label="Previous slide">Prev</button>
+  <select id="jump" aria-label="Jump to slide"></select>
+  <div class="bar" aria-hidden="true"><span id="progress"></span></div>
+  <span id="count"></span>
+  <button type="button" id="next" aria-label="Next slide">Next</button>
+</nav>
+
+<script src="car-deck.js"></script>
+<script>
+const CARS = priceBlock($('stacks'), $('priceTable'), [
+  {key:'a', name:'HTX Turbo DCT',    ex:1801901, rto:342018, ins:79069, tcs:18019, acc:53400},
+  {key:'b', name:'HTX Diesel AT',    ex:1883901, rto:357492, ins:82087, tcs:18839, acc:54600},
+  {key:'h', name:'HTX A Turbo DCT',  ex:1911901, rto:362775, ins:83117, tcs:19119, acc:54900, added:true},
+  {key:'c', name:'GTX Turbo DCT',    ex:1951901, rto:370323, ins:84589, tcs:19519, acc:55000},
+  {key:'g', name:'GTX A Turbo DCT',  ex:1999901, rto:379381, ins:86356, tcs:19999, acc:54400, added:true},
+  {key:'o', name:'GTX(O) Turbo DCT', ex:2156900, rto:432948, ins:92134, tcs:21569, acc:0, added:true},
+], true);
+const [A,B,H,C,G,O] = CARS;
+heads(CARS);
+$('heroVariants').innerHTML = CARS.map(c=>chip(c)+(c.added?'<span class="added" style="color:#8C99A8;border-color:#34404E">added</span>':'')).join('');
+$('turboChips').innerHTML = [A,H,C,G,O].map(chip).join(' ');
+
+glance($('glance'), [
+  {...A, spec:[['Engine','Turbo-petrol, 7-speed DCT'],['Wheels','17-inch'],['Driver seat','8-way powered'],['Driver display','LCD with 4.2-inch colour screen'],['360° camera','No'],['ADAS','None']]},
+  {...B, spec:[['Engine','Diesel, 6-speed torque converter'],['Wheels','17-inch'],['Driver seat','8-way powered'],['Driver display','LCD with 4.2-inch colour screen'],['360° camera','No'],['ADAS','None']]},
+  {...H, spec:[['Engine','Turbo-petrol, 7-speed DCT'],['Wheels','17-inch'],['Driver seat','8-way powered'],['Driver display','12.3-inch'],['360° camera','Yes, with blind-view monitor'],['ADAS','Level 2, 21 features']]},
+  {...C, spec:[['Engine','Turbo-petrol, 7-speed DCT'],['Wheels','18-inch'],['Driver seat','10-way with memory'],['Driver display','LCD with 4.2-inch colour screen'],['360° camera','No'],['ADAS','None']]},
+  {...G, spec:[['Engine','Turbo-petrol, 7-speed DCT'],['Wheels','18-inch'],['Driver seat','10-way with memory'],['Driver display','12.3-inch'],['360° camera','Yes, with blind-view monitor'],['ADAS','Level 2, 21 features']]},
+  {...O, spec:[['Engine','Turbo-petrol, 7-speed DCT'],['Wheels','18-inch'],['Driver seat','10-way with memory'],['Driver display','12.3-inch plus HUD'],['360° camera','Yes, plus front and rear dashcams'],['ADAS','Level 2+, 28 features']]},
+]);
+
+/* trim grid */
+(function(){
+  const cell = c => `<div style="--vc:var(--${c.key})">${chip(c)}<div class="p">${lakh(c.onroad)}</div></div>`;
+  $('grid').innerHTML =
+    `<div class="h"></div><div class="h">Without ADAS</div><div class="h">"A": Level 2 ADAS, 360° camera, 12.3-inch driver display</div><div class="h">"(O)": Level 2+ ADAS, HUD, digital key, dashcams</div>`+
+    `<div class="h">HTX<br><small>17-inch wheels, 8-way seat</small></div>${cell(A)}${cell(H)}<div class="empty">Not offered</div>`+
+    `<div class="h"></div>${cell(B)}<div class="empty">HTX A Diesel AT: ₹24.78 L</div><div class="empty">Not offered</div>`+
+    `<div class="h">GTX<br><small>18-inch wheels, 10-way memory seat, projector lamps</small></div>${cell(C)}${cell(G)}${cell(O)}`;
+})();
+
+barChart($('perfChart'),[
+  {title:'0–100 km/h',unit:' s',rows:[['a','HTX Turbo',9.87],['b','HTX Diesel',13.17],['h','HTX A Turbo*',9.87],['c','GTX Turbo*',9.9],['g','GTX A Turbo*',9.9],['o','GTX(O) Turbo*',9.9]]},
+  {title:'40–100 km/h kickdown',unit:' s',rows:[['a','HTX Turbo',7.07],['b','HTX Diesel',10.04],['h','HTX A Turbo*',7.07],['c','GTX Turbo*',7.1],['g','GTX A Turbo*',7.1],['o','GTX(O) Turbo*',7.1]],sub:'*Not tested separately. These trims share the same turbo DCT drivetrain, so the figures are estimates.'},
+]);
+barChart($('mileageChart'),[
+  {title:'ARAI claimed',unit:' km/l',max:20,rows:[['a','Turbo DCT trims',17.5],['b','Diesel AT',17.8]]},
+  {title:'Tested, city (Autocar)',unit:' km/l',max:20,rows:[['a','Turbo DCT trims',9.27],['b','Diesel AT',10.8]]},
+  {title:'Tested, highway (Autocar)',unit:' km/l',max:20,rows:[['a','Turbo DCT trims',14.76],['b','Diesel AT',14.3]]},
+  {title:'Tested, mixed route (CarDekho, tank-to-tank)',unit:' km/l',max:20,rows:[['a','Turbo DCT trims',13.17],['b','Diesel AT',15.27]]},
+]);
+barChart($('ncapChart'),[
+  {title:'Adult occupant protection',unit:' / 32',max:32,rows:[['g','All variants',31.70]]},
+  {title:'Child occupant protection',unit:' / 49',max:49,rows:[['h','All variants',45]]},
+]);
+animateCharts();
+
+const rc = CARS.map(c=>{const d=c.key==='b', gtx='cgo'.includes(c.key), f=gtx?.98:1; return {...c, fuel:d?'d':'p', f, city:(d?10.8:9.27)*f, hwy:(d?14.3:14.76)*f};});
+runningCost(rc, {
+  onToggle: src => rc.forEach(c=>{ if(c.fuel==='p') c.cityNow=(src==='test'?9.27:10.5)*c.f; }),
+  onCalc: ({perKm,total,km}) => {
+    const save=perKm[0]-perKm[1], extra=rc[1].onroad-rc[0].onroad;
+    if(save<=0){ $('breakeven').textContent='never'; $('dieselSave').textContent='none; the turbo is cheaper to run'; return; }
+    const bkm=extra/save; $('breakeven').textContent=Math.round(bkm).toLocaleString('en-IN')+' km ('+(bkm/km).toFixed(1)+' years)';
+    const net=total[0]-total[1]-extra; $('dieselSave').textContent=net>0?inr(net):'none (it loses '+inr(-net)+')';
+  }
+});
+
+const d=(x,y)=>'+'+lakh(y.onroad-x.onroad);
+steps($('steps'), [
+  {to:A, cost:lakh(A.onroad), adds:['Starting point: ventilated seats, 8-way powered driver seat, leatherette, Bose 8-speaker audio, 12.3-inch touchscreen, 5-inch climate screen, dual-zone climate control, dual-pane panoramic sunroof, wireless charger, Kia Connect with OTA updates, 17-inch wheels, 6 airbags']},
+  {from:A, to:B, cost:d(A,B), adds:['Same equipment with a 1.5 CRDi diesel and 6-speed torque-converter automatic'], loses:['3.3 s slower to 100 km/h; DPF fitted; only about ₹2/km cheaper to run in the city']},
+  {from:A, to:H, cost:d(A,H), adds:['Level 2 ADAS (21 features): adaptive cruise, forward collision warning and AEB, lane keep, blind-spot monitor and collision avoidance, rear cross-traffic alert and braking, driver attention warning, adaptive high beam, leading-vehicle departure alert','360° camera and blind-view monitor','Side parking sensors (two per side)','12.3-inch digital driver display']},
+  {from:A, to:C, cost:d(A,C), adds:['10-way powered driver seat with power lumbar support','Driver seat and mirror memory, welcome seat, one-touch relaxation seat','"Ice Cube" LED projector headlamps with welcome animation; DRLs with integrated indicators','18-inch alloys (215/55), neon brake calipers, gloss-black trim','Black-and-white interior'], loses:['No ADAS or 360° camera (the HTX A has both, for ₹49k less)']},
+  {from:C, to:G, cost:d(C,G), adds:['Everything the A pack adds: Level 2 ADAS, 360° camera, blind-view monitor, side sensors and 12.3-inch driver display','Still ₹99 under the ₹20 L road-tax line']},
+  {from:G, to:O, cost:d(G,O), adds:['Level 2+ ADAS with 28 features, including highway driving assist, navigation-based smart cruise and evasive steering assist','Head-up display','Digital key','Front and rear dashcams','Rain-sensing wipers, air purifier, one-touch power windows all round, built-in navigation'], loses:['Crosses the ₹20 L line: about ₹30k of this step is extra road tax']},
+]);
+
+/* ADAS + A/(O) table: A, B, H, C, G, O */
+const AD = [
+ ['Forward collision warning and AEB',[0,0,1,0,1,1]],['Adaptive cruise control',[0,0,1,0,1,1]],['Lane keep assist, lane departure warning',[0,0,1,0,1,1]],
+ ['Blind-spot monitor and collision avoidance',[0,0,1,0,1,1]],['Rear cross-traffic alert and collision avoidance',[0,0,1,0,1,1]],['Driver attention warning, adaptive high beam',[0,0,1,0,1,1]],
+ ['Leading-vehicle departure alert',[0,0,1,0,1,1]],['360° camera with blind-view monitor',[0,0,1,0,1,1]],['Side parking sensors',[0,0,1,0,1,1]],['12.3-inch digital driver display',[0,0,1,0,1,1]],
+ ['Highway driving assist (lane centring)',[0,0,0,0,0,1]],['Navigation-based smart cruise',[0,0,0,0,0,1]],['Evasive steering assist',[0,0,0,0,0,1]],
+ ['Head-up display',[0,0,0,0,0,1]],['Digital key',[0,0,0,0,0,1]],['Front and rear dashcams',[0,0,0,0,0,1]],['Rain-sensing wipers, air purifier',[0,0,0,0,0,1]],
+];
+$('adasTable').innerHTML = AD.map(([n,v])=>`<tr class="diff"><th>${n}</th>${v.map(x=>`<td>${x?'<span class="yes">✓ Yes</span>':'<span class="no">✗ No</span>'}</td>`).join('')}</tr>`).join('');
+
+featureMatrix([
+ ['Price and powertrain',[
+  ['Ex-showroom','₹18.02 L','₹18.84 L','₹19.12 L','₹19.52 L','₹20.00 L','₹21.57 L'],
+  ['On-road Bangalore','₹22.41 L','₹23.42 L','₹23.77 L','₹24.26 L','₹24.86 L','₹27.04 L'],
+  ['Road-tax slab','Lower','Lower','Lower','Lower','Lower (₹99 under)','Higher'],
+  ['Engine','1.5 T-GDi turbo-petrol','1.5 CRDi diesel','1.5 T-GDi turbo-petrol','1.5 T-GDi turbo-petrol','1.5 T-GDi turbo-petrol','1.5 T-GDi turbo-petrol'],
+  ['Power / torque','158 bhp / 253 Nm','114 bhp / 250 Nm','158 bhp / 253 Nm','158 bhp / 253 Nm','158 bhp / 253 Nm','158 bhp / 253 Nm'],
+  ['Transmission','7-speed DCT','6-speed torque converter','7-speed DCT','7-speed DCT','7-speed DCT','7-speed DCT'],
+  ['Paddle shifters',Y],
+  ['Drive modes','Eco, Normal, Sport'],
+  ['ARAI mileage','17.5 km/l','17.8 km/l','17.5 km/l','17.5 km/l','17.5 km/l','17.5 km/l'],
+  ['DPF',N,Y,N,N,N,N],
+  ['Fuel tank','50 L','47 L','50 L','50 L','50 L','50 L'],
+ ]],
+ ['Wheels and brakes',[
+  ['Wheels','17-inch alloy','17-inch alloy','17-inch alloy','18-inch alloy','18-inch alloy','18-inch alloy'],
+  ['Tyres','215/60 R17','215/60 R17','215/60 R17','215/55 R18','215/55 R18','215/55 R18'],
+  ['Disc brakes all round, EPB with auto hold',Y],
+  ['Neon brake calipers',N,N,N,Y,Y,Y],
+ ]],
+ ['Seats and comfort',[
+  ['Ventilated front seats',Y],
+  ['Powered driver seat','8-way','8-way','8-way','10-way with lumbar','10-way with lumbar','10-way with lumbar'],
+  ['Driver seat and mirror memory, welcome seat',N,N,N,Y,Y,Y],
+  ['One-touch relaxation seat',N,N,N,Y,Y,Y],
+  ['Interior colours','Brown and grey','Brown and grey','Brown and grey','Black and white','Black and white','Black and white'],
+  ['Rear seat recline, 60:40 split, rear sunshades',Y],
+  ['Dual-zone climate control, rear AC vents',Y],
+  ['Air purifier',N,N,N,N,N,Y],
+  ['Dual-pane panoramic sunroof',Y],
+  ['Wireless phone charger',Y],
+  ['Cruise control','Standard','Standard','Adaptive','Standard','Adaptive','Adaptive, navigation-based'],
+  ['Digital key',N,N,N,N,N,Y],
+  ['One-touch power windows all round',N,N,N,N,N,Y],
+  ['Powered tailgate',N],
+  ['Rain-sensing wipers',N,N,N,N,N,Y],
+  ['Mirrors dip in reverse',N,N,N,Y,Y,Y],
+  ['Boot','447 L'],
+ ]],
+ ['Screens and audio',[
+  ['Driver display','LCD with 4.2-inch colour screen','LCD with 4.2-inch colour screen','12.3-inch','LCD with 4.2-inch colour screen','12.3-inch','12.3-inch'],
+  ['12.3-inch touchscreen and 5-inch climate screen',Y],
+  ['Head-up display',N,N,N,N,N,Y],
+  ['Built-in navigation',N,N,N,N,N,Y],
+  ['Bose 8-speaker audio',Y],
+  ['Wireless Android Auto and Apple CarPlay',Y],
+  ['Ambient lighting','64 colours'],
+  ['Kia Connect 2.0 with OTA updates',Y],
+ ]],
+ ['Safety and ADAS',[
+  ['Airbags','6'],
+  ['Bharat NCAP','5 stars (31.70 / 45)'],
+  ['ESC, VSM, traction control, hill assist, downhill brake control',Y],
+  ['TPMS, ISOFIX, rear-occupant alert',Y],
+  ['360° camera and blind-view monitor',N,N,Y,N,Y,Y],
+  ['Side parking sensors',N,N,Y,N,Y,Y],
+  ['ADAS','None','None','Level 2 (21 features)','None','Level 2 (21 features)','Level 2+ (28 features)'],
+  ['Highway driving assist',N,N,N,N,N,Y],
+  ['Front and rear dashcams',N,N,N,N,N,Y],
+ ]],
+ ['Exterior and lighting',[
+  ['Headlamps','LED','LED','LED','"Ice Cube" LED projector','"Ice Cube" LED projector','"Ice Cube" LED projector'],
+  ['DRLs with integrated indicators',N,N,N,Y,Y,Y],
+  ['LED fog lamps and tail-lamps',Y],
+  ['Gloss-black bumpers and cladding',N,N,N,Y,Y,Y],
+  ['Powered folding mirrors, roof rails',Y],
+ ]],
+], 6, 's13');
+
+verdicts($('verdicts'), [
+  {car:A, title:'The cheapest good Seltos.', body:'It already has ventilated seats, Bose audio, dual-zone climate and a panoramic sunroof, and it is the most fuel-efficient turbo in this comparison.', note:'There is no 360° camera, so tight parking relies on the sensors and the reversing camera.'},
+  {car:B, title:'Only for high-mileage drivers.', body:'It costs ₹1.01 L more but saves only about ₹2/km in the city, so you need about 20,000 km a year to make it pay.', note:'In return you get the smoothest gearbox in traffic.'},
+  {car:H, title:'The best HTX.', body:'For ₹1.36 L more than the HTX Turbo you get the full ADAS suite, a 360° camera, side sensors and the 12.3-inch driver display. It is priced the same as a Sierra Adventure+ L.'},
+  {car:C, title:'Skip it.', body:'It costs ₹49k more than the HTX A but has no ADAS and no 360° camera.', note:'For ₹59k more, the GTX A adds both.'},
+  {car:G, title:'Best value. Our pick.', body:'It has every comfort feature of the GTX plus the A pack, and its ₹19,99,901 ex-showroom price keeps it under the road-tax line. It is the best value across both brands.'},
+  {car:O, title:'Only if you want the last few gadgets.', body:'It adds highway driving assist, a HUD, a digital key and dashcams for ₹2.18 L more than the GTX A, of which about ₹30k is extra road tax.'},
+]);
+
+deckNav();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monthly Take-Home Salary Calculator — India New Tax Regime (FY 2025-26)</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#e2e8f0; --red:#f87171; --border:#334155; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; font-size:.9rem; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .card h2 { font-size:1.05rem; margin:0 0 14px; }
+  label { display:block; font-size:.85rem; color:var(--muted); margin:12px 0 4px; }
+  input, select { width:100%; padding:10px; border-radius:8px; border:1px solid var(--border); background:#0b1220; color:var(--text); font-size:1rem; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .chk { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:.9rem; }
+  .chk input { width:auto; }
+  .chk label { margin:0; }
+  .hero { text-align:center; padding:18px; border-radius:10px; background:linear-gradient(135deg,#14532d,#166534); margin-bottom:16px; }
+  .hero .lbl { font-size:.85rem; opacity:.85; }
+  .hero .val { font-size:2.2rem; font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  td, th { padding:7px 4px; border-bottom:1px solid var(--border); text-align:right; }
+  td:first-child, th:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:500; }
+  .ded { color:var(--red); }
+  .tot td { font-weight:700; border-top:2px solid var(--border); }
+  .note { font-size:.78rem; color:var(--muted); margin-top:14px; line-height:1.5; }
+  .bar { display:flex; height:14px; border-radius:7px; overflow:hidden; margin:10px 0 6px; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px; font-size:.78rem; color:var(--muted); }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; background:var(--c); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💰 Monthly Take-Home Salary Calculator</h1>
+  <p class="sub">India · New Tax Regime (Sec 115BAC) · FY 2025-26 (AY 2026-27) · Private salaried employee</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Your salary</h2>
+      <label for="ctc">Annual CTC (₹)</label>
+      <input id="ctc" type="number" min="0" step="10000" value="1500000" />
+
+      <div class="row">
+        <div>
+          <label for="basicPct">Basic (% of fixed CTC)</label>
+          <input id="basicPct" type="number" min="10" max="100" value="40" />
+        </div>
+        <div>
+          <label for="variable">Variable / bonus in CTC (₹/yr)</label>
+          <input id="variable" type="number" min="0" step="10000" value="0" />
+        </div>
+      </div>
+      <div class="chk"><input id="includeVar" type="checkbox" /><label for="includeVar">Spread variable pay into monthly take-home</label></div>
+
+      <h2 style="margin-top:22px">Provident Fund (EPF) &amp; benefits</h2>
+      <label for="pfMode">Employee PF contribution</label>
+      <select id="pfMode">
+        <option value="capped">12% of Basic, capped at ₹15,000 wage (₹1,800/month)</option>
+        <option value="full">12% of full Basic</option>
+        <option value="none">Not applicable / opted out</option>
+      </select>
+      <div class="chk"><input id="employerPfInCtc" type="checkbox" checked /><label for="employerPfInCtc">Employer PF is part of CTC</label></div>
+      <div class="chk"><input id="gratuityInCtc" type="checkbox" checked /><label for="gratuityInCtc">Gratuity (4.81% of Basic) is part of CTC</label></div>
+
+      <h2 style="margin-top:22px">Other deductions</h2>
+      <div class="row">
+        <div>
+          <label for="ptState">Professional Tax (state)</label>
+          <select id="ptState">
+            <option value="2500">Maharashtra (₹2,500/yr)</option>
+            <option value="2400" selected>Karnataka (₹2,400/yr)</option>
+            <option value="2500">Tamil Nadu (~₹2,500/yr)</option>
+            <option value="2500">Telangana (₹2,500/yr)</option>
+            <option value="2500">West Bengal (₹2,500/yr)</option>
+            <option value="2400">Gujarat (₹2,400/yr)</option>
+            <option value="2500">Andhra Pradesh (₹2,500/yr)</option>
+            <option value="0">Delhi / UP / Haryana / none (₹0)</option>
+          </select>
+        </div>
+        <div>
+          <label for="npsPct">Employer NPS 80CCD(2) (% of Basic, max 14)</label>
+          <input id="npsPct" type="number" min="0" max="14" value="0" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="healthIns">Insurance / other deduction (₹/month)</label>
+          <input id="healthIns" type="number" min="0" value="0" />
+        </div>
+        <div>
+          <label for="otherIncome">Other taxable income (₹/yr)</label>
+          <input id="otherIncome" type="number" min="0" value="0" />
+        </div>
+      </div>
+
+      <p class="note">
+        New regime rules used: standard deduction ₹75,000; slabs 0–4L nil, 4–8L 5%, 8–12L 10%, 12–16L 15%, 16–20L 20%, 20–24L 25%, &gt;24L 30%.
+        Sec 87A rebate up to ₹60,000 (taxable income ≤ ₹12L) with marginal relief above ₹12L; surcharge 10% (&gt;50L), 15% (&gt;1Cr), 25% (&gt;2Cr, capped) with marginal relief;
+        4% Health &amp; Education Cess. HRA, LTA, 80C, 80D are <b>not</b> allowed in the new regime. Employer NPS up to 14% of Basic is deductible.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="hero">
+        <div class="lbl">Monthly take-home (in-hand)</div>
+        <div class="val" id="monthly">₹0</div>
+        <div class="lbl" id="annualTh"></div>
+      </div>
+
+      <div class="bar" id="bar"></div>
+      <div class="legend" id="legend"></div>
+
+      <h2 style="margin-top:18px">Monthly breakdown</h2>
+      <table id="monthlyTbl"></table>
+
+      <h2 style="margin-top:20px">Income tax computation (annual)</h2>
+      <table id="taxTbl"></table>
+
+      <h2 style="margin-top:20px">Slab-wise tax</h2>
+      <table id="slabTbl"></table>
+    </div>
+  </div>
+  <p class="note">Estimates only. Actual payroll may differ based on your company's salary structure, TDS timing and state PT rules. Not tax advice.</p>
+</div>
+
+<script>
+const SLABS = [
+  [0, 400000, 0], [400000, 800000, 0.05], [800000, 1200000, 0.10],
+  [1200000, 1600000, 0.15], [1600000, 2000000, 0.20], [2000000, 2400000, 0.25],
+  [2400000, Infinity, 0.30],
+];
+const STD_DEDUCTION = 75000;
+const REBATE_LIMIT = 1200000, REBATE_MAX = 60000;
+
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+
+function slabTax(income) {
+  let tax = 0; const rows = [];
+  for (const [lo, hi, r] of SLABS) {
+    if (income <= lo) break;
+    const amt = Math.min(income, hi) - lo;
+    tax += amt * r;
+    rows.push({ lo, hi, r, tax: amt * r });
+  }
+  return { tax, rows };
+}
+
+function taxAfterRebate(income) {
+  const { tax } = slabTax(income);
+  if (income <= REBATE_LIMIT) return Math.max(0, tax - REBATE_MAX);
+  return Math.min(tax, income - REBATE_LIMIT); // marginal relief over ₹12L
+}
+
+function surchargeRate(income) {
+  if (income > 2e7) return 0.25;
+  if (income > 1e7) return 0.15;
+  if (income > 5e6) return 0.10;
+  return 0;
+}
+
+function taxBeforeCess(income) {
+  const base = taxAfterRebate(income);
+  const rate = surchargeRate(income);
+  let sur = base * rate;
+  if (rate > 0) {
+    const th = rate === 0.25 ? 2e7 : rate === 0.15 ? 1e7 : 5e6;
+    const maxTotal = taxAfterRebate(th) * (1 + surchargeRate(th)) + (income - th); // marginal relief
+    if (base + sur > maxTotal) sur = Math.max(0, maxTotal - base);
+  }
+  return { base, sur };
+}
+
+function compute() {
+  const ctc = Math.max(0, +$("ctc").value || 0);
+  const variable = Math.min(Math.max(0, +$("variable").value || 0), ctc);
+  const includeVar = $("includeVar").checked;
+  const basicPct = (+$("basicPct").value || 0) / 100;
+  const pfMode = $("pfMode").value;
+  const pt = +$("ptState").value || 0;
+  const npsPct = Math.min(Math.max(0, +$("npsPct").value || 0), 14) / 100;
+  const healthMonthly = +$("healthIns").value || 0;
+  const otherIncome = +$("otherIncome").value || 0;
+
+  const fixed = ctc - variable;
+  const basic = fixed * basicPct;
+  let empPf = 0;
+  if (pfMode === "capped") empPf = Math.min(basic, 15000 * 12) * 0.12;
+  else if (pfMode === "full") empPf = basic * 0.12;
+  const employerPf = $("employerPfInCtc").checked ? empPf : 0;
+  const gratuity = $("gratuityInCtc").checked ? basic * 0.0481 : 0;
+  const employerNps = basic * npsPct;
+
+  // Gross paid out = fixed CTC minus employer-side components
+  const grossFixed = fixed - employerPf - gratuity - employerNps;
+  const grossPaid = grossFixed + (includeVar ? variable : 0);
+
+  // Bonus is taxable in the year; employer NPS is added to salary then deducted u/s 80CCD(2)
+  const grossForTax = grossFixed + variable + employerNps;
+  const taxable = Math.max(0, grossForTax - STD_DEDUCTION - employerNps + otherIncome);
+  const { base, sur } = taxBeforeCess(taxable);
+  const cess = (base + sur) * 0.04;
+  const totalTax = base + sur + cess;
+  const slab = slabTax(taxable);
+
+  // TDS on the full annual tax is spread evenly over 12 months
+  const monthlyGross = grossPaid / 12;
+  const monthlyTax = totalTax / 12, monthlyPf = empPf / 12, monthlyPt = pt / 12;
+  const monthly = monthlyGross - monthlyTax - monthlyPf - monthlyPt - healthMonthly;
+  const annualInHand = grossFixed + variable - totalTax - empPf - pt - healthMonthly * 12;
+
+  $("monthly").textContent = inr(monthly);
+  $("annualTh").textContent = `Annual in-hand (incl. variable): ${inr(annualInHand)} · Tax = ${ctc ? (totalTax / ctc * 100).toFixed(2) : 0}% of CTC`;
+
+  $("monthlyTbl").innerHTML = `
+    <tr><th>Component</th><th>Monthly</th><th>Annual</th></tr>
+    <tr><td>Basic</td><td>${inr(basic/12)}</td><td>${inr(basic)}</td></tr>
+    <tr><td>Allowances (HRA, special etc.)</td><td>${inr((grossFixed-basic)/12)}</td><td>${inr(grossFixed-basic)}</td></tr>
+    ${includeVar && variable ? `<tr><td>Variable / bonus</td><td>${inr(variable/12)}</td><td>${inr(variable)}</td></tr>` : ""}
+    <tr><td><b>Gross salary</b></td><td><b>${inr(monthlyGross)}</b></td><td><b>${inr(grossPaid)}</b></td></tr>
+    <tr class="ded"><td>Income tax (TDS incl. cess)</td><td>-${inr(monthlyTax)}</td><td>-${inr(totalTax)}</td></tr>
+    <tr class="ded"><td>Employee PF</td><td>-${inr(monthlyPf)}</td><td>-${inr(empPf)}</td></tr>
+    <tr class="ded"><td>Professional tax</td><td>-${inr(monthlyPt)}</td><td>-${inr(pt)}</td></tr>
+    ${healthMonthly ? `<tr class="ded"><td>Insurance / other</td><td>-${inr(healthMonthly)}</td><td>-${inr(healthMonthly*12)}</td></tr>` : ""}
+    <tr class="tot"><td>Take-home</td><td>${inr(monthly)}</td><td>${inr(monthly*12)}</td></tr>
+    <tr><th colspan="3" style="text-align:left;padding-top:12px">Employer-side (in CTC, not paid monthly)</th></tr>
+    <tr><td>Employer PF</td><td>${inr(employerPf/12)}</td><td>${inr(employerPf)}</td></tr>
+    <tr><td>Gratuity</td><td>${inr(gratuity/12)}</td><td>${inr(gratuity)}</td></tr>
+    ${employerNps ? `<tr><td>Employer NPS</td><td>${inr(employerNps/12)}</td><td>${inr(employerNps)}</td></tr>` : ""}
+    ${!includeVar && variable ? `<tr><td>Variable (paid separately)</td><td>—</td><td>${inr(variable)}</td></tr>` : ""}`;
+
+  $("taxTbl").innerHTML = `
+    <tr><td>Gross salary (incl. variable${employerNps ? " &amp; employer NPS" : ""})</td><td>${inr(grossForTax)}</td></tr>
+    ${otherIncome ? `<tr><td>Other income</td><td>${inr(otherIncome)}</td></tr>` : ""}
+    <tr class="ded"><td>Standard deduction</td><td>-${inr(STD_DEDUCTION)}</td></tr>
+    ${employerNps ? `<tr class="ded"><td>80CCD(2) employer NPS</td><td>-${inr(employerNps)}</td></tr>` : ""}
+    <tr><td><b>Taxable income</b></td><td><b>${inr(taxable)}</b></td></tr>
+    <tr><td>Tax on slabs</td><td>${inr(slab.tax)}</td></tr>
+    <tr class="ded"><td>Rebate u/s 87A / marginal relief</td><td>-${inr(slab.tax - base)}</td></tr>
+    ${sur ? `<tr><td>Surcharge</td><td>${inr(sur)}</td></tr>` : ""}
+    <tr><td>Health &amp; Education cess (4%)</td><td>${inr(cess)}</td></tr>
+    <tr class="tot"><td>Total income tax</td><td>${inr(totalTax)}</td></tr>`;
+
+  $("slabTbl").innerHTML = `<tr><th>Slab</th><th>Rate</th><th>Tax</th></tr>` + slab.rows.map(r =>
+    `<tr><td>${inr(r.lo)} – ${r.hi === Infinity ? "above" : inr(r.hi)}</td><td>${r.r*100}%</td><td>${inr(r.tax)}</td></tr>`).join("");
+
+  const parts = [
+    ["Take-home", Math.max(0, monthly*12), "#22c55e"], ["Income tax", totalTax, "#f87171"],
+    ["Employee PF", empPf, "#60a5fa"], ["Employer PF + Gratuity + NPS", employerPf + gratuity + employerNps, "#a78bfa"],
+    ["PT / other", pt + healthMonthly*12, "#fbbf24"],
+    ...(!includeVar && variable ? [["Variable (separate)", variable, "#94a3b8"]] : []),
+  ].filter(p => p[1] > 0);
+  const total = parts.reduce((a, p) => a + p[1], 0) || 1;
+  $("bar").innerHTML = parts.map(p => `<div title="${p[0]}" style="width:${p[1]/total*100}%;background:${p[2]}"></div>`).join("");
+  $("legend").innerHTML = parts.map(p => `<span style="--c:${p[2]}">${p[0]} ${(p[1]/total*100).toFixed(1)}%</span>`).join("");
+}
+
+document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", compute));
+compute();
+</script>
+</body>
+</html>
