@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI Calculator (offline)</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f4f6f5;--surface:#ffffff;--surface-alt:#e9efec;--text:#12211e;
+  --dim:#5b6b68;--border:#d5dedb;--accent:#0b3b39;--on-accent:#ffffff;
+  --amber:#c77400;--good:#177245;--warn:#b25e09;--bad:#b42318;--radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1413;--surface:#16201e;--surface-alt:#1e2b28;--text:#e8f0ee;
+    --dim:#9db3ae;--border:#2a3a37;--accent:#7fd1c4;--on-accent:#06231f;
+    --amber:#e8a33d;--good:#4cc38a;--warn:#e8a33d;--bad:#ff8a7a;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+main{max-width:1024px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 16px}
+.grid2{display:grid;gap:16px}
+@media(min-width:900px){.grid2{grid-template-columns:1fr 1fr;align-items:start}}
+.hero-grid{display:grid;gap:24px}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.2fr 1fr}
+  .levers{border-left:1px solid var(--border);padding-left:24px}}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--dim);margin:0}
+.big-emi{font-size:52px;font-weight:600;letter-spacing:-.02em;margin:4px 0 0}
+@media(max-width:480px){.big-emi{font-size:42px}}
+.dim{color:var(--dim)} .small{font-size:14px} .xs{font-size:12px}
+.amber{color:var(--amber)} .good{color:var(--good)} .bad{color:var(--bad)}
+.warn{color:var(--warn)} .medium{font-weight:500} .semibold{font-weight:600}
+.alloc{display:flex;height:28px;border:1px solid var(--border);
+  border-radius:999px;overflow:hidden;margin-top:20px}
+.alloc>div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;
+  color:var(--dim);margin-top:8px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  border-top:1px solid var(--border);padding-top:16px;margin-top:20px}
+.stat-label{font-size:11px;font-weight:500;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--dim);margin:0}
+.stat-value{font-size:22px;font-weight:600;margin:2px 0 0;word-break:break-word}
+.stat-sub{font-size:12px;color:var(--dim);margin:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:999px;margin-right:8px}
+label.field{display:block}
+label.field>span.lab,.lab{font-size:14px;font-weight:500;display:block}
+.inwrap{display:flex;align-items:center;gap:4px;border:1px solid var(--border);
+  border-radius:var(--radius);background:var(--surface);padding:0 12px;margin-top:4px}
+.inwrap:focus-within{border-color:var(--accent)}
+.inwrap .rs{font-size:14px;color:var(--dim)}
+input[type=text],input[type=number]{width:100%;min-width:0;background:transparent;
+  border:0;outline:0;color:var(--text);font-size:16px;padding:9px 0;min-height:36px}
+input.boxed{border:1px solid var(--border);border-radius:var(--radius);
+  background:var(--surface);padding:9px 12px;font-size:14px}
+input.boxed:focus{border-color:var(--accent)}
+.hint{font-size:12px;color:var(--dim);display:block;margin-top:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;
+  background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;
+  background:var(--surface-alt);border:1px solid var(--border)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+  margin-top:-9px;width:24px;height:24px;border-radius:999px;background:var(--accent);
+  border:3px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-track{height:6px;border-radius:999px;
+  background:var(--surface-alt);border:1px solid var(--border)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:999px;
+  background:var(--accent);border:3px solid var(--surface)}
+.row-between{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.btnrow{display:grid;gap:6px;margin-top:8px}
+.btnrow.c5{grid-template-columns:repeat(5,1fr)}
+.btnrow.c3{grid-template-columns:repeat(3,1fr)}
+.btnrow.c2{grid-template-columns:repeat(2,1fr)}
+button{font:inherit;color:var(--text);background:var(--surface);
+  border:1px solid var(--border);border-radius:999px;padding:8px 12px;
+  min-height:36px;cursor:pointer;font-size:14px}
+button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--on-accent);
+  border-color:var(--accent);font-weight:600}
+button.strat{border-radius:var(--radius);text-align:left;padding:10px 12px}
+button.strat.active{background:var(--surface-alt);color:var(--text);
+  border-color:var(--accent)}
+button.strat .t{display:block;font-size:14px;font-weight:600}
+button.strat .s{display:block;font-size:12px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font-size:12px;padding:6px 12px;min-height:32px}
+.fields2{display:grid;gap:16px}
+@media(min-width:560px){.fields2{grid-template-columns:1fr 1fr}}
+dl.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:center;
+  border-top:1px solid var(--border);padding-top:16px;margin:8px 0 0}
+@media(min-width:560px){dl.sum{grid-template-columns:repeat(4,1fr)}}
+dl.sum dt{font-size:12px;color:var(--dim)}
+dl.sum dd{margin:0;font-size:16px;font-weight:600}
+.final{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+  gap:12px 24px;border-top:1px solid var(--border);padding-top:20px;margin-top:24px}
+.final-cost{font-size:36px;font-weight:600;letter-spacing:-.02em;text-align:right;margin:0}
+.listrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.listrow .grow{flex:1;min-width:0}
+.listrow .amt{width:128px;flex-shrink:0}
+.listrow .inwrap{margin-top:0}
+button.x{flex-shrink:0;padding:6px 12px;color:var(--dim)}
+.month-in{width:80px;flex-shrink:0;text-align:center}
+dl.totals{border-top:1px solid var(--border);padding-top:16px;margin:16px 0 0;
+  display:grid;gap:6px;font-size:14px}
+dl.totals>div{display:flex;justify-content:space-between;gap:12px}
+dl.totals dt{color:var(--dim)} dl.totals dd{margin:0;font-weight:600;text-align:right}
+dl.totals .rule{border-top:1px solid var(--border);padding-top:6px}
+dl.totals .rule dt{color:var(--text);font-weight:500}
+.resultbox{background:var(--surface-alt);border-radius:var(--radius);
+  padding:16px;margin-top:20px}
+.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tenure-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;border-radius:var(--radius);padding:10px 14px;margin-top:6px;text-align:left}
+.tenure-row.active{background:var(--surface-alt);color:var(--text);
+  border-color:var(--accent)}
+.mover{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-bottom:1px solid var(--border);padding:10px 0}
+.mover:last-child{border-bottom:0}
+.chart{display:flex;align-items:flex-end;gap:8px}
+.chart .col{flex:1;min-width:0;display:flex;flex-direction:column;
+  align-items:center;gap:4px}
+.chart .barwrap{position:relative;height:96px;width:100%}
+.chart .bar{position:absolute;left:0;right:0;bottom:0;border-radius:6px 6px 0 0;
+  background:var(--accent)}
+.chart .dash{position:absolute;left:-2px;right:-2px;
+  border-top:2px dashed var(--amber)}
+.chart .vlab{font-size:10px;color:var(--dim);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+th,td{padding:6px 8px 6px 0;text-align:right;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;color:var(--dim);font-weight:500}
+.scenario{border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;margin-top:8px}
+footer{text-align:center;font-size:12px;color:var(--dim);margin-top:8px}
+footer button{margin-top:10px}
+.hidden{display:none!important}
+.mt{margin-top:16px} .mt8{margin-top:8px} .mb0{margin-bottom:0}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Hero -->
+  <section class="card">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Monthly EMI</p>
+        <p class="big-emi mono" id="heroEmi">—</p>
+        <p class="small dim" id="heroLoanLine"></p>
+        <p class="small medium amber hidden" id="heroExtra"></p>
+        <p class="small medium good hidden" id="heroEmiDrop"></p>
+        <p class="small medium good hidden" id="heroEarly"></p>
+
+        <div id="allocWrap" class="hidden">
+          <div class="alloc" role="img" id="allocBar" aria-label="">
+            <div id="allocExp" style="background:var(--surface-alt)"></div>
+            <div id="allocEmi" style="background:var(--amber)"></div>
+            <div id="allocRest" style="background:var(--accent)"></div>
+          </div>
+          <div class="legend" id="allocLegend"></div>
+          <p class="xs medium bad hidden" id="allocOverflow"></p>
+        </div>
+
+        <div class="stats">
+          <div>
+            <p class="stat-label">% of salary</p>
+            <p class="stat-value mono" id="statPctSalary">—</p>
+          </div>
+          <div>
+            <p class="stat-label">% of leftover</p>
+            <p class="stat-value mono" id="statPctLeftover">—</p>
+            <p class="stat-sub" id="statLeftoverSub"></p>
+          </div>
+          <div>
+            <p class="stat-label" id="statLeftLabel">Left after EMI</p>
+            <p class="stat-value mono" id="statLeft">—</p>
+            <p class="stat-sub" id="statLeftSub"></p>
+          </div>
+        </div>
+
+        <p class="small" style="margin-top:16px">
+          <span class="dot" id="verdictDot"></span><span id="verdictText"></span>
+        </p>
+      </div>
+
+      <div class="levers">
+        <div class="row-between">
+          <label class="lab" for="downSlider">Down payment</label>
+          <span class="mono semibold" id="downLabel"></span>
+        </div>
+        <input type="range" id="downSlider" aria-label="Down payment slider"
+               min="0" step="10000">
+        <div class="row-between xs dim">
+          <span>₹0</span><span id="downLoanLabel"></span><span id="downPriceLabel"></span>
+        </div>
+
+        <p class="lab" style="margin:20px 0 0">Tenure</p>
+        <div class="btnrow c5" id="tenureBtns" role="group" aria-label="Tenure in years">
+          <button type="button" data-tenure="36">3 yr</button>
+          <button type="button" data-tenure="48">4 yr</button>
+          <button type="button" data-tenure="60">5 yr</button>
+          <button type="button" data-tenure="72">6 yr</button>
+          <button type="button" data-tenure="84">7 yr</button>
+        </div>
+        <p class="xs dim" id="heroInterest"></p>
+      </div>
+    </div>
+
+    <div class="final">
+      <div style="min-width:0">
+        <p class="kicker">Final cost of buying the car</p>
+        <p class="small mono dim" id="finalBreakdown" style="margin:8px 0 0"></p>
+        <p class="small dim" id="finalOver" style="margin:4px 0 0"></p>
+      </div>
+      <div>
+        <p class="final-cost mono" id="finalCost">—</p>
+        <p class="small dim" id="finalLakh" style="text-align:right;margin:0"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <div>
+      <!-- Car & loan -->
+      <section class="card">
+        <h2>Car &amp; loan</h2>
+        <div class="fields2">
+          <label class="field">
+            <span class="lab">On-road price</span>
+            <span class="inwrap"><span class="rs mono">₹</span>
+              <input type="text" inputmode="numeric" id="carPrice" class="mono"
+                     aria-label="On-road price"></span>
+            <span class="hint" id="carPriceHint"></span>
+          </label>
+          <label class="field">
+            <span class="lab">Down payment</span>
+            <span class="inwrap"><span class="rs mono">₹</span>
+              <input type="text" inputmode="numeric" id="downPayment" class="mono"
+                     aria-label="Down payment"></span>
+            <span class="hint" id="downHint"></span>
+          </label>
+          <label class="field">
+            <span class="lab">Loan amount</span>
+            <span class="inwrap"><span class="rs mono">₹</span>
+              <input type="text" inputmode="numeric" id="loanAmount" class="mono"
+                     aria-label="Loan amount"></span>
+            <span class="hint">Editing this adjusts the down payment</span>
+          </label>
+          <label class="field">
+            <span class="lab">Interest rate (% per year)</span>
+            <span class="inwrap">
+              <input type="text" inputmode="decimal" id="ratePct" class="mono"
+                     aria-label="Interest rate percent per year">
+              <span class="rs mono">%</span></span>
+            <span class="hint">Use the rate your bank quotes you</span>
+          </label>
+        </div>
+        <div class="mt">
+          <div class="row-between">
+            <label class="lab" for="rateSlider">Rate</label>
+            <span class="mono small semibold" id="rateLabel"></span>
+          </div>
+          <input type="range" id="rateSlider" aria-label="Interest rate slider"
+                 min="6.5" max="15" step="0.05">
+        </div>
+        <div>
+          <div class="row-between">
+            <label class="lab" for="tenureSlider">Tenure</label>
+            <span class="mono small semibold" id="tenureLabel"></span>
+          </div>
+          <input type="range" id="tenureSlider" aria-label="Tenure in months slider"
+                 min="12" max="84" step="6">
+        </div>
+        <dl class="sum">
+          <div><dt>You borrow</dt><dd class="mono" id="sumBorrow"></dd></div>
+          <div><dt>Total interest</dt><dd class="mono" id="sumInterest"></dd></div>
+          <div><dt>Total repaid to bank</dt><dd class="mono" id="sumRepaid"></dd></div>
+          <div><dt>Final cost of car</dt><dd class="mono" id="sumFinal"></dd></div>
+        </dl>
+        <p class="xs dim" id="sumFinalFormula" style="text-align:center"></p>
+      </section>
+
+      <!-- Prepayments -->
+      <section class="card">
+        <h2>Prepayments</h2>
+        <p class="small dim" style="margin-top:0">Pay extra towards the principal and
+          the interest shrinks with the balance. Add a recurring extra amount — every
+          month, every 3 or 6 months, yearly — lump sums (a bonus, say), or both.</p>
+
+        <p class="lab" style="margin:16px 0 0">Recurring extra prepayment</p>
+        <div class="btnrow c3" id="freqBtns" role="group"
+             aria-label="How often the extra prepayment is made">
+          <button type="button" data-freq="1">Every month</button>
+          <button type="button" data-freq="2">Every 2 months</button>
+          <button type="button" data-freq="3">Every 3 months</button>
+          <button type="button" data-freq="4">Every 4 months</button>
+          <button type="button" data-freq="6">Every 6 months</button>
+          <button type="button" data-freq="12">Every year</button>
+        </div>
+        <label class="field" style="margin-top:12px">
+          <span class="lab" id="extraLabel">Extra payment every month</span>
+          <span class="inwrap"><span class="rs mono">₹</span>
+            <input type="text" inputmode="numeric" id="extraAmount" class="mono"
+                   aria-label="Extra prepayment amount"></span>
+          <span class="hint" id="extraHint"></span>
+        </label>
+        <div class="chips" id="extraQuick"></div>
+
+        <p class="lab" style="margin:20px 0 0">Lump-sum prepayments</p>
+        <p class="small dim" id="lumpEmpty">None yet — add one if you expect a bonus
+          or savings you’d put into the loan.</p>
+        <div id="lumpList"></div>
+        <button type="button" id="addLump" style="margin-top:12px">
+          + Add lump-sum prepayment</button>
+
+        <p class="lab" style="margin:20px 0 0">When you make a lump-sum prepayment</p>
+        <div class="btnrow c2" id="strategyBtns" role="group"
+             aria-label="Lump-sum prepayment strategy">
+          <button type="button" class="strat" data-strategy="tenure">
+            <span class="t">Finish early</span>
+            <span class="s" id="stratTenureSub"></span>
+          </button>
+          <button type="button" class="strat" data-strategy="emi">
+            <span class="t">Lower the EMI</span>
+            <span class="s" id="stratEmiSub"></span>
+          </button>
+        </div>
+        <p class="xs dim">Recurring extra payments always shorten the loan.
+          Prepayments are capped at the outstanding balance.</p>
+
+        <div class="mt">
+          <div class="row-between">
+            <label class="lab" for="chargeSlider">Prepayment charge</label>
+            <span class="mono small semibold" id="chargeLabel"></span>
+          </div>
+          <input type="range" id="chargeSlider"
+                 aria-label="Prepayment charge percent slider"
+                 min="0" max="5" step="0.5">
+          <p class="xs dim" style="margin-top:0">If your bank levies a charge on the
+            prepaid amount, set it here — leave at 0 if there is none. Check your
+            loan agreement.</p>
+        </div>
+
+        <div id="prepayResult"></div>
+      </section>
+
+      <!-- Your month -->
+      <section class="card" id="your-month">
+        <h2>Your month</h2>
+        <label class="field">
+          <span class="lab">Monthly take-home salary</span>
+          <span class="inwrap"><span class="rs mono">₹</span>
+            <input type="text" inputmode="numeric" id="salary" class="mono"
+                   placeholder="e.g. 150000" aria-label="Monthly take-home salary"></span>
+          <span class="hint" id="salaryHint"></span>
+        </label>
+        <p class="lab" style="margin:20px 0 0">Monthly expenses</p>
+        <div id="expenseList"></div>
+        <button type="button" id="addExpense" style="margin-top:12px">
+          + Add expense</button>
+        <dl class="totals mono">
+          <div><dt>Total expenses</dt><dd id="expTotal"></dd></div>
+          <div><dt>Leftover before EMI</dt><dd id="expLeftover"></dd></div>
+          <div><dt>EMI</dt><dd class="amber" id="expEmi"></dd></div>
+          <div id="expExtraRow" class="hidden">
+            <dt id="expExtraLabel"></dt><dd class="amber" id="expExtraVal"></dd></div>
+          <div class="rule"><dt id="expLeftLabel">Left after EMI</dt>
+            <dd id="expLeft"></dd></div>
+          <div id="expPayRow" class="hidden">
+            <dt id="expPayLabel"></dt><dd id="expPayVal"></dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <h2>Same loan, different tenure</h2>
+        <div id="tenureCompare"></div>
+        <p class="xs dim" id="tenureCompareNote"></p>
+      </section>
+
+      <section class="card">
+        <h2>What moves the EMI</h2>
+        <div id="moversList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Loan balance by year</h2>
+        <div class="chart" id="chart" role="img" aria-label=""></div>
+        <div class="legend hidden" id="chartLegend">
+          <span><span class="sw" style="background:var(--accent)"></span>
+            Balance with prepayments</span>
+          <span><span class="sw" style="height:0;border-top:2px dashed var(--amber);
+            border-radius:0;vertical-align:middle"></span>Without prepayments</span>
+        </div>
+        <p class="xs dim" id="chartNote"></p>
+        <table>
+          <caption class="hidden">Year by year interest, prepayments and loan
+            balance</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Interest</th>
+            <th scope="col">Prepaid</th><th scope="col">Balance</th></tr></thead>
+          <tbody class="mono" id="yearTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Saved scenarios</h2>
+        <p class="small dim" style="margin-top:0">Save the current numbers to compare
+          trims, quotes or down payments side by side.</p>
+        <div class="listrow">
+          <input type="text" class="boxed grow" id="scenarioName" maxlength="60"
+                 placeholder="e.g. Adventure+ L, ₹5L down" aria-label="Scenario name">
+          <button type="button" class="primary" id="saveScenario">Save</button>
+        </div>
+        <div id="scenarioList"></div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p id="statusLine" role="status">Offline copy — everything runs on this device,
+      no internet needed. Your inputs save in this browser where it allows.</p>
+    <button type="button" id="resetBtn">Reset to the values this file was
+      downloaded with</button>
+  </footer>
+</main>
+<script>
+"use strict";
+var INJECTED = {"data":{"carPrice":2100000,"downPayment":800000,"ratePct":8.8,"tenureMonths":60,"salary":240000,"expenses":[{"amount":40000,"id":"rent","label":"Rent / home loan"},{"amount":10000,"id":"food","label":"Groceries & food"},{"amount":null,"id":"travel","label":"Travel & fuel"},{"amount":10000,"id":"bills","label":"Bills & subscriptions"},{"amount":10000,"id":"emis","label":"Existing EMIs"},{"amount":null,"id":"car-running","label":"Car fuel & running (est.)"},{"amount":null,"id":"other","label":"Everything else"},{"amount":120000,"id":"exp-1798101947833","label":"SIP"}],"extraMonthly":30000,"extraEveryMonths":6,"prepayments":[],"prepayStrategy":"tenure","prepayChargePct":0},"scenarios":[]};
+var STORAGE_KEY = "emi-calculator-offline-v1";
+var TENURE_CHOICES = [36, 48, 60, 72, 84];
+
+var DEFAULTS = {
+  carPrice: 2373000, downPayment: 500000, ratePct: 9.5, tenureMonths: 60,
+  salary: null,
+  expenses: [
+    { id: "rent", label: "Rent / home loan", amount: null },
+    { id: "food", label: "Groceries & food", amount: null },
+    { id: "travel", label: "Travel & fuel", amount: null },
+    { id: "bills", label: "Bills & subscriptions", amount: null },
+    { id: "emis", label: "Existing EMIs", amount: null },
+    { id: "car-running", label: "Car fuel & running (est.)", amount: null },
+    { id: "other", label: "Everything else", amount: null }
+  ],
+  extraMonthly: null, extraEveryMonths: 1, prepayments: [],
+  prepayStrategy: "tenure", prepayChargePct: 0
+};
+
+function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function normalize(d) {
+  var out = clone(DEFAULTS);
+  if (!d || typeof d !== "object") return out;
+  for (var k in out) { if (d[k] !== undefined && d[k] !== null) out[k] = d[k]; }
+  if (d.salary !== undefined) out.salary = d.salary;
+  if (d.extraMonthly !== undefined) out.extraMonthly = d.extraMonthly;
+  out.extraEveryMonths = clamp(Math.round(out.extraEveryMonths || 1), 1, 12);
+  if (!Array.isArray(out.expenses)) out.expenses = clone(DEFAULTS.expenses);
+  if (!Array.isArray(out.prepayments)) out.prepayments = [];
+  if (out.prepayStrategy !== "emi") out.prepayStrategy = "tenure";
+  out.downPayment = clamp(out.downPayment || 0, 0, out.carPrice || 0);
+  return out;
+}
+
+var state = normalize(INJECTED.data);
+var scenarios = Array.isArray(INJECTED.scenarios) ? INJECTED.scenarios : [];
+try {
+  var savedRaw = window.localStorage.getItem(STORAGE_KEY);
+  if (savedRaw) {
+    var saved = JSON.parse(savedRaw);
+    if (saved && saved.data) {
+      state = normalize(saved.data);
+      if (Array.isArray(saved.scenarios)) scenarios = saved.scenarios;
+    }
+  }
+} catch (e) { /* localStorage unavailable (some file:// setups) — session only */ }
+
+function persist() {
+  try {
+    window.localStorage.setItem(STORAGE_KEY,
+      JSON.stringify({ data: state, scenarios: scenarios }));
+  } catch (e) { /* ignore */ }
+}
+
+function frequencyLabel(every) {
+  if (every <= 1) return "every month";
+  if (every === 12) return "every year";
+  return "every " + every + " months";
+}
+function frequencySuffix(every) {
+  if (every <= 1) return "/mo";
+  if (every === 12) return "/yr";
+  return "/" + every + " mo";
+}
+function scheduleLabel(every) {
+  if (every <= 1) return "every month";
+  return "months " + every + ", " + every * 2 + ", " + every * 3 + ", …";
+}
+function emiFor(loan, ratePct, months) {
+  if (loan <= 0 || months <= 0) return 0;
+  var r = ratePct / 1200;
+  if (r === 0) return loan / months;
+  var f = Math.pow(1 + r, months);
+  return loan * r * f / (f - 1);
+}
+
+/* Month-by-month amortisation with prepayments — identical model to the
+   online calculator: EMI first each month, then any recurring extra due
+   that month (every N months, first due N months in) and lump sums due
+   that month go to principal, capped at the balance. Lump-sum strategy:
+   "tenure" keeps the EMI, "emi" recalculates it over the remaining term. */
+function simulate(loan, ratePct, tenureMonths, extraAmount, extraEveryMonths,
+                  prepayments, strategy, chargePct) {
+  var yearCount = Math.max(Math.ceil(tenureMonths / 12), 1);
+  var yearly = [];
+  for (var i = 0; i < yearCount; i++) {
+    yearly.push({ year: i + 1, interest: 0, emiPaid: 0, prepaid: 0, balanceEnd: 0 });
+  }
+  var sim = {
+    totalInterest: 0, totalEmiPaid: 0, totalPrepaid: 0, lumpPrepaid: 0,
+    extraPrepaid: 0, extraPayments: 0, totalCharges: 0, monthsTaken: 0,
+    emiAfterLump: null, emiAfterLumpMonth: null, appliedPrepaymentIds: [],
+    yearly: yearly
+  };
+  if (loan <= 0 || tenureMonths <= 0) return sim;
+  var r = ratePct / 1200;
+  var balance = loan;
+  var emiCurrent = emiFor(loan, ratePct, tenureMonths);
+  for (var m = 1; m <= tenureMonths && balance > 0.005; m++) {
+    var row = yearly[Math.floor((m - 1) / 12)];
+    var interest = balance * r;
+    var emiPay = Math.min(emiCurrent, balance + interest);
+    balance -= emiPay - interest;
+    sim.totalInterest += interest;
+    sim.totalEmiPaid += emiPay;
+    if (row) { row.interest += interest; row.emiPaid += emiPay; }
+    sim.monthsTaken = m;
+    if (balance > 0.005) {
+      var lumpWanted = 0, dueIds = [];
+      prepayments.forEach(function (p) {
+        if (p.month === m && (p.amount || 0) > 0) {
+          lumpWanted += p.amount; dueIds.push(p.id);
+        }
+      });
+      var every = Math.max(Math.round(extraEveryMonths) || 1, 1);
+      var extraWanted = m % every === 0 ? Math.max(extraAmount, 0) : 0;
+      var prepaid = Math.min(extraWanted + lumpWanted, balance);
+      if (prepaid > 0) {
+        var lumpApplied = Math.min(lumpWanted, prepaid);
+        var extraApplied = prepaid - lumpApplied;
+        balance -= prepaid;
+        sim.totalPrepaid += prepaid;
+        sim.lumpPrepaid += lumpApplied;
+        sim.extraPrepaid += extraApplied;
+        if (extraApplied > 0) sim.extraPayments += 1;
+        sim.totalCharges += prepaid * chargePct / 100;
+        if (row) row.prepaid += prepaid;
+        if (lumpApplied > 0) {
+          dueIds.forEach(function (id) { sim.appliedPrepaymentIds.push(id); });
+          if (strategy === "emi" && balance > 0.005 && m < tenureMonths) {
+            emiCurrent = emiFor(balance, ratePct, tenureMonths - m);
+            sim.emiAfterLump = emiCurrent;
+            sim.emiAfterLumpMonth = m;
+          }
+        }
+      }
+    }
+    if (row) row.balanceEnd = Math.max(balance, 0);
+    if (balance <= 0.005) break;
+  }
+  return sim;
+}
+
+function compute(d) {
+  var loan = Math.max(d.carPrice - d.downPayment, 0);
+  var emi = emiFor(loan, d.ratePct, d.tenureMonths);
+  var extraAmount = loan > 0 ? Math.max(d.extraMonthly || 0, 0) : 0;
+  var extraEveryMonths = clamp(Math.round(d.extraEveryMonths || 1), 1, 12);
+  var extraMonthlyEquivalent = extraAmount / extraEveryMonths;
+  var activePrepayments = (d.prepayments || []).filter(function (p) {
+    return (p.amount || 0) > 0 && p.month >= 1;
+  });
+  var hasPrepayment = extraAmount > 0 || activePrepayments.length > 0;
+  var sim = simulate(loan, d.ratePct, d.tenureMonths, extraAmount,
+    extraEveryMonths, activePrepayments, d.prepayStrategy || "tenure",
+    d.prepayChargePct || 0);
+  var baseline = simulate(loan, d.ratePct, d.tenureMonths, 0, 1, [], "tenure", 0);
+  var totalInterest = sim.totalInterest;
+  var interestSaved = baseline.totalInterest - sim.totalInterest;
+  var netSaving = interestSaved - sim.totalCharges;
+  var finalCost = d.downPayment + loan + totalInterest + sim.totalCharges;
+  var baselineFinalCost = d.downPayment + loan + baseline.totalInterest;
+  var monthlyPayment = loan > 0 ? emi + extraMonthlyEquivalent : 0;
+  var paymentMonthTotal = loan > 0 ? emi + extraAmount : 0;
+  var expensesTotal = d.expenses.reduce(function (s, e) {
+    return s + (e.amount || 0);
+  }, 0);
+  var salary = d.salary || 0;
+  var leftoverBefore = salary - expensesTotal;
+  return {
+    loan: loan, emi: emi, extraAmount: extraAmount,
+    extraEveryMonths: extraEveryMonths,
+    extraMonthlyEquivalent: extraMonthlyEquivalent,
+    monthlyPayment: monthlyPayment, paymentMonthTotal: paymentMonthTotal,
+    remainingInPaymentMonth: leftoverBefore - paymentMonthTotal,
+    activePrepayments: activePrepayments, hasPrepayment: hasPrepayment,
+    sim: sim, baseline: baseline,
+    totalPayable: loan + totalInterest, totalInterest: totalInterest,
+    baselineInterest: baseline.totalInterest,
+    interestSaved: interestSaved, netSaving: netSaving,
+    finalCost: finalCost, baselineFinalCost: baselineFinalCost,
+    monthsSaved: Math.max(d.tenureMonths - sim.monthsTaken, 0),
+    expensesTotal: expensesTotal, salary: salary, hasSalary: salary > 0,
+    leftoverBefore: leftoverBefore,
+    remaining: leftoverBefore - monthlyPayment,
+    pctOfSalary: salary > 0 ? monthlyPayment / salary * 100 : null,
+    pctOfLeftover: leftoverBefore > 0 ? monthlyPayment / leftoverBefore * 100 : null
+  };
+}
+
+function monthsLabel(months) {
+  var y = Math.floor(months / 12), m = months % 12;
+  if (y === 0) return m + " mo";
+  if (m === 0) return y + " yr";
+  return y + " yr " + m + " mo";
+}
+var inrFmt = null;
+try { inrFmt = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }); }
+catch (e) { inrFmt = null; }
+function inr(n) {
+  var v = Math.abs(Math.round(n));
+  var s = inrFmt ? inrFmt.format(v) : String(v);
+  return (n < 0 ? "−" : "") + "₹" + s;
+}
+function lakh(n) {
+  if (Math.abs(n) >= 100000) {
+    var v = (n / 100000).toFixed(2).replace(/\.?0+$/, "");
+    return "₹" + v + " lakh";
+  }
+  return inr(n);
+}
+function pct(n) {
+  return n === null || !isFinite(n) ? "—" : n.toFixed(1) + "%";
+}
+
+function verdict(c) {
+  var pay = c.extraAmount > 0
+    ? (c.extraEveryMonths > 1 ? "EMI + averaged extra prepayment"
+                              : "EMI + extra payment")
+    : "EMI";
+  var avg = c.extraAmount > 0 && c.extraEveryMonths > 1 ? " on average" : "";
+  if (!c.hasSalary) return { label: "Add your salary to see the fit",
+    detail: "Enter your monthly take-home and expenses below and this will " +
+      "show what share of your leftover money the " + pay + " takes.",
+    tone: "var(--dim)" };
+  if (c.leftoverBefore <= 0) return {
+    label: "Expenses already use up the salary",
+    detail: "Your listed expenses are " + inr(c.expensesTotal) + " against " +
+      inr(c.salary) + " take-home, before any EMI.", tone: "var(--bad)" };
+  if (c.remaining < 0) return { label: "Doesn’t fit yet",
+    detail: "The " + pay + " overshoots your leftover money by " +
+      inr(Math.abs(c.remaining)) + " a month" + avg +
+      ". A bigger down payment or longer tenure would close the gap.",
+    tone: "var(--bad)" };
+  var share = c.pctOfLeftover === null ? 100 : c.pctOfLeftover;
+  if (share <= 40) return { label: "Comfortable fit",
+    detail: "The " + pay + " takes " + pct(c.pctOfLeftover) +
+      " of your leftover money and still leaves " + inr(c.remaining) +
+      " uncommitted each month" + avg + ".", tone: "var(--good)" };
+  if (share <= 60) return { label: "Manageable, but noticeable",
+    detail: "The " + pay + " takes " + pct(c.pctOfLeftover) +
+      " of your leftover money, leaving " + inr(c.remaining) +
+      " for savings and surprises.", tone: "var(--good)" };
+  if (share <= 80) return { label: "Tight",
+    detail: "The " + pay + " takes " + pct(c.pctOfLeftover) +
+      " of your leftover money. Only " + inr(c.remaining) + " a month" + avg +
+      " stays free — one bad month would pinch.", tone: "var(--warn)" };
+  return { label: "Very tight",
+    detail: "The " + pay + " takes " + pct(c.pctOfLeftover) +
+      " of your leftover money, leaving just " + inr(c.remaining) +
+      ". Consider more down payment or a longer tenure.", tone: "var(--bad)" };
+}
+
+function el(id) { return document.getElementById(id); }
+function setText(id, text) { el(id).textContent = text; }
+function show(id, visible) { el(id).classList.toggle("hidden", !visible); }
+function setInput(id, value) {
+  var input = el(id);
+  if (document.activeElement !== input) input.value = value;
+}
+function setStatus(msg) { setText("statusLine", msg); }
+
+function simFor(c, loanAmt, rate, months) {
+  return simulate(loanAmt, rate, months, c.extraAmount, c.extraEveryMonths,
+    c.activePrepayments, state.prepayStrategy, state.prepayChargePct);
+}
+
+function render() {
+  var d = state;
+  var c = compute(d);
+  var hasExtra = c.extraAmount > 0;
+  var extraIsPeriodic = hasExtra && c.extraEveryMonths > 1;
+  var emiPlusLabel = hasExtra
+    ? (extraIsPeriodic ? "EMI + extra (avg)" : "EMI + extra") : "EMI";
+  var downPct = d.carPrice > 0 ? d.downPayment / d.carPrice * 100 : 0;
+  var years = d.tenureMonths / 12;
+
+  /* Hero */
+  setText("heroEmi", inr(c.emi));
+  setText("heroLoanLine", lakh(c.loan) + " loan · " + d.ratePct.toFixed(2) +
+    "% · " + d.tenureMonths + " months (" +
+    years.toFixed(d.tenureMonths % 12 === 0 ? 0 : 1) + " years)");
+  show("heroExtra", hasExtra);
+  if (hasExtra) {
+    setText("heroExtra", "+ " + inr(c.extraAmount) + " extra prepayment " +
+      frequencyLabel(c.extraEveryMonths) + (extraIsPeriodic
+        ? " (" + scheduleLabel(c.extraEveryMonths) + ") — averages " +
+          inr(c.extraMonthlyEquivalent) + "/month; " +
+          inr(c.paymentMonthTotal) + " total in payment months"
+        : " = " + inr(c.monthlyPayment) + "/month total"));
+  }
+  var emiDrop = c.sim.emiAfterLump !== null && c.sim.emiAfterLumpMonth !== null;
+  show("heroEmiDrop", emiDrop);
+  if (emiDrop) {
+    setText("heroEmiDrop", "EMI drops to " + inr(c.sim.emiAfterLump) +
+      " after the month " + c.sim.emiAfterLumpMonth + " lump-sum prepayment");
+  }
+  var early = c.hasPrepayment && c.monthsSaved > 0;
+  show("heroEarly", early);
+  if (early) {
+    setText("heroEarly", "Loan paid off in " + monthsLabel(c.sim.monthsTaken) +
+      " — " + c.monthsSaved + (c.monthsSaved === 1 ? " month" : " months") +
+      " early" + (c.netSaving >= 0
+        ? ", saving " + inr(c.netSaving) + " net"
+        : ", but charges cost " + inr(Math.abs(c.netSaving)) +
+          " more than the interest saved"));
+  }
+
+  show("allocWrap", c.hasSalary);
+  if (c.hasSalary) {
+    var expShare = clamp(c.expensesTotal / c.salary * 100, 0, 100);
+    var emiShare = clamp(c.pctOfSalary || 0, 0, 100 - expShare);
+    var restShare = Math.max(100 - expShare - emiShare, 0);
+    el("allocExp").style.width = expShare + "%";
+    el("allocEmi").style.width = emiShare + "%";
+    el("allocRest").style.width = restShare + "%";
+    el("allocBar").setAttribute("aria-label", "Of your " + inr(c.salary) +
+      " salary: expenses " + inr(c.expensesTotal) + ", " + emiPlusLabel +
+      " " + inr(c.monthlyPayment) + ", left over " +
+      inr(Math.max(c.remaining, 0)));
+    el("allocLegend").innerHTML =
+      "<span><span class='sw' style='background:var(--surface-alt);" +
+        "border:1px solid var(--border)'></span>Expenses " +
+        inr(c.expensesTotal) + "</span>" +
+      "<span><span class='sw' style='background:var(--amber)'></span>" +
+        emiPlusLabel + " " + inr(c.monthlyPayment) +
+        (extraIsPeriodic ? "/mo avg" : "") + "</span>" +
+      "<span><span class='sw' style='background:var(--accent)'></span>Left " +
+        inr(Math.max(c.remaining, 0)) + "</span>";
+    var overflows = c.expensesTotal + c.monthlyPayment > c.salary;
+    show("allocOverflow", overflows);
+    if (overflows) {
+      setText("allocOverflow", "Expenses + " + emiPlusLabel +
+        " exceed your salary by " +
+        inr(c.expensesTotal + c.monthlyPayment - c.salary) + ".");
+    }
+  }
+
+  setText("statPctSalary", pct(c.pctOfSalary));
+  setText("statPctLeftover", pct(c.pctOfLeftover));
+  setText("statLeftoverSub",
+    c.hasSalary ? "leftover " + inr(c.leftoverBefore) : "");
+  setText("statLeftLabel", hasExtra ? "Left after EMI + extra" : "Left after EMI");
+  setText("statLeft", c.hasSalary ? inr(c.remaining) : "—");
+  setText("statLeftSub", c.hasSalary
+    ? (extraIsPeriodic
+        ? "per month on average · " + inr(c.remainingInPaymentMonth) +
+          " in payment months"
+        : "per month")
+    : "");
+
+  var v = verdict(c);
+  el("verdictDot").style.background = v.tone;
+  el("verdictText").innerHTML = "<span class='semibold'>" + esc(v.label) +
+    ".</span> <span class='dim'>" + esc(v.detail) + "</span>";
+
+  /* Levers */
+  el("downSlider").max = Math.max(d.carPrice, 1);
+  setInput("downSlider", d.downPayment);
+  el("downLabel").innerHTML = esc(lakh(d.downPayment)) +
+    " <span class='xs dim' style='font-weight:400'>(" +
+    downPct.toFixed(0) + "% of price)</span>";
+  setText("downLoanLabel", "Loan " + lakh(c.loan));
+  setText("downPriceLabel", lakh(d.carPrice));
+  Array.prototype.forEach.call(el("tenureBtns").children, function (b) {
+    var active = Number(b.getAttribute("data-tenure")) === d.tenureMonths;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  el("heroInterest").innerHTML = "Total interest over the loan: " +
+    "<span class='mono medium' style='color:var(--text)'>" +
+    inr(c.totalInterest) + "</span>" +
+    (c.hasPrepayment && c.interestSaved > 0
+      ? " (<span class='medium good'>" + inr(c.interestSaved) +
+        " saved</span> by prepaying, vs " + inr(c.baselineInterest) +
+        " without)"
+      : "");
+
+  /* Final cost */
+  setText("finalBreakdown", "Down payment " + inr(d.downPayment) +
+    " + Loan " + inr(c.loan) + " + Interest " + inr(c.totalInterest) +
+    (c.sim.totalCharges > 0
+      ? " + Prepayment charges " + inr(c.sim.totalCharges) : ""));
+  var finalOver = "That’s " + inr(c.totalInterest + c.sim.totalCharges) +
+    " over the " + lakh(d.carPrice) + " on-road price.";
+  if (c.hasPrepayment) {
+    finalOver += c.netSaving >= 0
+      ? " Without prepayments it would be " + inr(c.baselineFinalCost) +
+        " — prepaying saves you " + inr(c.netSaving) + "."
+      : " Without prepayments it would be " + inr(c.baselineFinalCost) +
+        " — after charges, prepaying costs " +
+        inr(Math.abs(c.netSaving)) + " more.";
+  }
+  setText("finalOver", finalOver);
+  setText("finalCost", inr(c.finalCost));
+  setText("finalLakh", lakh(c.finalCost) + " all-in");
+
+  /* Car & loan inputs */
+  setInput("carPrice", d.carPrice);
+  setInput("downPayment", d.downPayment);
+  setInput("loanAmount", Math.round(c.loan));
+  setInput("ratePct", d.ratePct);
+  setText("carPriceHint", lakh(d.carPrice));
+  setText("downHint", downPct.toFixed(1) + "% of the price");
+  setInput("rateSlider", clamp(d.ratePct, 6.5, 15));
+  setText("rateLabel", d.ratePct.toFixed(2) + "%");
+  setInput("tenureSlider", clamp(d.tenureMonths, 12, 84));
+  setText("tenureLabel", d.tenureMonths + " months");
+  setText("sumBorrow", lakh(c.loan));
+  setText("sumInterest", lakh(c.totalInterest));
+  setText("sumRepaid", lakh(c.totalPayable + c.sim.totalCharges));
+  setText("sumFinal", lakh(c.finalCost));
+  setText("sumFinalFormula", "Final cost = down payment " +
+    lakh(d.downPayment) + " + loan " + lakh(c.loan) + " + interest " +
+    lakh(c.totalInterest) +
+    (c.sim.totalCharges > 0 ? " + charges " + lakh(c.sim.totalCharges) : ""));
+
+  /* Prepayments */
+  Array.prototype.forEach.call(el("freqBtns").children, function (b) {
+    var active = Number(b.getAttribute("data-freq")) === d.extraEveryMonths;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  setText("extraLabel",
+    "Extra payment " + frequencyLabel(d.extraEveryMonths));
+  setInput("extraAmount", d.extraMonthly === null ? "" : d.extraMonthly);
+  el("extraAmount").placeholder = "e.g. " + 5000 * d.extraEveryMonths;
+  setText("extraHint",
+    hasExtra && c.extraEveryMonths > d.tenureMonths
+      ? "First payment would be in month " + c.extraEveryMonths +
+        ", after this " + d.tenureMonths +
+        "-month loan ends — pick a shorter interval"
+      : hasExtra
+        ? (extraIsPeriodic
+            ? "Paid in " + scheduleLabel(c.extraEveryMonths) + " · averages " +
+              inr(c.extraMonthlyEquivalent) + "/month · " +
+              inr(c.paymentMonthTotal) + " total in payment months (EMI " +
+              inr(c.emi) + " + extra)"
+            : "Total monthly payment " + inr(c.monthlyPayment) + " (EMI " +
+              inr(c.emi) + " + extra)")
+        : "On top of the EMI, straight to principal · first payment in month " +
+          d.extraEveryMonths);
+  var quick = [2500, 5000, 10000].map(function (perMonth) {
+    var amt = perMonth * d.extraEveryMonths;
+    return "<button type='button' class='mono" +
+      (d.extraMonthly === amt ? " active" : "") +
+      "' data-action='quick-extra' data-amt='" + amt +
+      "' aria-label='Set extra payment to " + inr(amt) + " " +
+      frequencyLabel(d.extraEveryMonths) + "'>" + inr(amt) +
+      frequencySuffix(d.extraEveryMonths) + "</button>";
+  }).join("");
+  if (hasExtra) {
+    quick += "<button type='button' data-action='clear-extra' " +
+      "aria-label='Clear recurring extra payment'>Clear</button>";
+  }
+  el("extraQuick").innerHTML = quick;
+
+  show("lumpEmpty", d.prepayments.length === 0);
+  d.prepayments.forEach(function (p) {
+    var warnEl = document.querySelector("[data-lump-note='" + p.id + "']");
+    if (!warnEl) return;
+    var applied = c.sim.appliedPrepaymentIds.indexOf(p.id) !== -1;
+    if (p.month < 1) {
+      warnEl.className = "xs warn";
+      warnEl.textContent = "Enter which month you’d pay this in — month 1 " +
+        "is the first EMI month.";
+    } else if (p.month > d.tenureMonths) {
+      warnEl.className = "xs medium bad";
+      warnEl.textContent = "That’s after the loan’s " + d.tenureMonths +
+        "-month tenure, so this prepayment won’t apply.";
+    } else if ((p.amount || 0) > 0 && !applied) {
+      warnEl.className = "xs medium bad";
+      warnEl.textContent = "Won’t apply — with your other payments the " +
+        "loan is already paid off by month " + c.sim.monthsTaken + ".";
+    } else {
+      warnEl.className = "xs dim";
+      warnEl.textContent = monthsLabel(p.month) + " into the loan" +
+        ((p.amount || 0) > 0
+          ? " · " + lakh(p.amount) + " to principal in month " + p.month
+          : " · enter an amount");
+    }
+  });
+
+  Array.prototype.forEach.call(el("strategyBtns").children, function (b) {
+    var active = b.getAttribute("data-strategy") === d.prepayStrategy;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  setText("stratTenureSub", "EMI stays " + inr(c.emi) +
+    ", tenure shrinks — saves the most interest");
+  setText("stratEmiSub", "Tenure stays " + d.tenureMonths +
+    " months, EMI is recalculated down");
+  setInput("chargeSlider", clamp(d.prepayChargePct, 0, 5));
+  setText("chargeLabel", d.prepayChargePct.toFixed(1) + "%");
+
+  renderPrepayResult(c);
+
+  /* Your month */
+  setInput("salary", d.salary === null ? "" : d.salary);
+  setText("salaryHint", d.salary ? inr(d.salary) + " a month"
+    : "What actually lands in your account");
+  setText("expTotal", inr(c.expensesTotal));
+  setText("expLeftover", c.hasSalary ? inr(c.leftoverBefore) : "—");
+  setText("expEmi", "− " + inr(c.emi));
+  show("expExtraRow", hasExtra);
+  if (hasExtra) {
+    setText("expExtraLabel", "Extra prepayment" + (extraIsPeriodic
+      ? " (" + inr(c.extraAmount) + " " +
+        frequencyLabel(c.extraEveryMonths) + ", averaged)" : ""));
+    setText("expExtraVal", "− " + inr(c.extraMonthlyEquivalent) +
+      (extraIsPeriodic ? "/mo" : ""));
+  }
+  setText("expLeftLabel", (hasExtra ? "Left after EMI + extra"
+    : "Left after EMI") + (extraIsPeriodic ? " (average month)" : ""));
+  setText("expLeft", c.hasSalary ? inr(c.remaining) : "—");
+  el("expLeft").style.color =
+    c.hasSalary && c.remaining < 0 ? "var(--bad)" : "";
+  show("expPayRow", extraIsPeriodic);
+  if (extraIsPeriodic) {
+    setText("expPayLabel", "Left in a payment month (" +
+      scheduleLabel(c.extraEveryMonths) + ")");
+    setText("expPayVal",
+      c.hasSalary ? inr(c.remainingInPaymentMonth) : "—");
+    el("expPayVal").style.color =
+      c.hasSalary && c.remainingInPaymentMonth < 0 ? "var(--bad)" : "";
+  }
+
+  renderTenureCompare(c);
+  renderMovers(c);
+  renderChart(c);
+  persist();
+}
+
+function renderPrepayResult(c) {
+  var d = state;
+  var box = el("prepayResult");
+  if (c.hasPrepayment) {
+    var prepaidDetail = "";
+    if (c.sim.extraPrepaid > 0) {
+      prepaidDetail += inr(c.sim.extraPrepaid) + " recurring extra (" +
+        c.sim.extraPayments + (c.sim.extraPayments === 1
+          ? " payment " : " payments ") +
+        frequencyLabel(c.extraEveryMonths) + ")";
+    }
+    if (c.sim.extraPrepaid > 0 && c.sim.lumpPrepaid > 0) prepaidDetail += " · ";
+    if (c.sim.lumpPrepaid > 0) {
+      prepaidDetail += inr(c.sim.lumpPrepaid) + " lump sum";
+    }
+    var html = "<div class='resultbox'><div class='resultgrid'>" +
+      "<div><p class='stat-label'>Interest saved</p>" +
+      "<p class='stat-value mono good' style='font-size:24px'>" +
+      inr(c.interestSaved) + "</p><p class='stat-sub'>" +
+      inr(c.totalInterest) + " interest vs " + inr(c.baselineInterest) +
+      " without</p></div>" +
+      "<div><p class='stat-label'>Loan paid off</p>" +
+      "<p class='stat-value mono' style='font-size:24px'>" +
+      monthsLabel(c.sim.monthsTaken) + "</p><p class='stat-sub'>month " +
+      c.sim.monthsTaken + " of " + d.tenureMonths +
+      (c.monthsSaved > 0
+        ? " · " + c.monthsSaved +
+          (c.monthsSaved === 1 ? " month" : " months") + " early"
+        : " · tenure unchanged") + "</p></div>" +
+      "<div><p class='stat-label'>Total prepaid</p>" +
+      "<p class='stat-value mono' style='font-size:20px'>" +
+      inr(c.sim.totalPrepaid) + "</p><p class='stat-sub'>" +
+      prepaidDetail + "</p></div>" +
+      "<div><p class='stat-label'>Final cost of car</p>" +
+      "<p class='stat-value mono' style='font-size:20px'>" +
+      inr(c.finalCost) + "</p><p class='stat-sub'>vs " +
+      inr(c.baselineFinalCost) + " without prepaying</p></div></div>";
+    if (c.sim.totalCharges > 0) {
+      html += "<p class='small' style='border-top:1px solid var(--border);" +
+        "padding-top:12px;margin-bottom:0'>Prepayment charges come to " +
+        inr(c.sim.totalCharges) + ", so the net saving is " +
+        "<span class='mono semibold' style='color:" +
+        (c.netSaving >= 0 ? "var(--good)" : "var(--bad)") + "'>" +
+        inr(c.netSaving) + "</span>.</p>";
+    }
+    if (c.sim.emiAfterLump !== null && c.sim.emiAfterLumpMonth !== null) {
+      html += "<p class='small' style='border-top:1px solid var(--border);" +
+        "padding-top:12px;margin-bottom:0'>EMI falls from " + inr(c.emi) +
+        " to <span class='mono semibold'>" + inr(c.sim.emiAfterLump) +
+        "</span> after month " + c.sim.emiAfterLumpMonth + ".</p>";
+    }
+    if (c.sim.totalPrepaid === 0) {
+      html += "<p class='small medium warn' style='border-top:1px solid " +
+        "var(--border);padding-top:12px;margin-bottom:0'>None of these " +
+        "prepayments apply yet — check the amounts and months above.</p>";
+    }
+    box.innerHTML = html + "</div>";
+    return;
+  }
+  if (c.loan > 0) {
+    var illustrativeAmount = 5000 * c.extraEveryMonths;
+    var ill = simulate(c.loan, d.ratePct, d.tenureMonths,
+      illustrativeAmount, c.extraEveryMonths, [], "tenure", 0);
+    box.innerHTML = "<p class='resultbox small dim' style='margin-bottom:0'>" +
+      "For scale: prepaying " + inr(illustrativeAmount) + " extra " +
+      frequencyLabel(c.extraEveryMonths) + " on this loan would save " +
+      "<span class='mono semibold good'>" +
+      inr(c.baselineInterest - ill.totalInterest) +
+      "</span> in interest and finish the loan " +
+      Math.max(d.tenureMonths - ill.monthsTaken, 0) +
+      " months early. Try it with the " + inr(illustrativeAmount) +
+      frequencySuffix(c.extraEveryMonths) + " button above.</p>";
+    return;
+  }
+  box.innerHTML = "";
+}
+
+function renderTenureCompare(c) {
+  var d = state;
+  el("tenureCompare").innerHTML = TENURE_CHOICES.map(function (m) {
+    var e = emiFor(c.loan, d.ratePct, m);
+    var simT = simFor(c, c.loan, d.ratePct, m);
+    var share = c.leftoverBefore > 0
+      ? (e + c.extraMonthlyEquivalent) / c.leftoverBefore * 100 : null;
+    var active = d.tenureMonths === m;
+    return "<button type='button' class='tenure-row" +
+      (active ? " active" : "") + "' data-action='tenure' data-months='" + m +
+      "' aria-pressed='" + active + "' aria-label='Use " + m / 12 +
+      " year tenure, EMI " + inr(e) + "'>" +
+      "<span class='mono small semibold'>" + m / 12 + " yrs</span>" +
+      "<span class='mono semibold'>" + inr(e) +
+      "<span class='xs dim' style='font-weight:400'>/mo</span></span>" +
+      "<span class='xs dim' style='text-align:right'>interest " +
+      lakh(Math.max(simT.totalInterest, 0)) +
+      (simT.monthsTaken > 0 && simT.monthsTaken < m
+        ? " · paid off in " + monthsLabel(simT.monthsTaken) : "") +
+      (share !== null ? "<br>" + pct(share) + " of leftover" : "") +
+      "</span></button>";
+  }).join("");
+  setText("tenureCompareNote", "Tap a row to apply that tenure. Longer " +
+    "tenure lowers the EMI but costs more interest overall." +
+    (c.hasPrepayment
+      ? " Interest and payoff here include your prepayment plan." : ""));
+}
+
+function renderMovers(c) {
+  var d = state;
+  var movers = [];
+  if (d.downPayment + 100000 <= d.carPrice) {
+    var e1 = emiFor(c.loan - 100000, d.ratePct, d.tenureMonths);
+    var s1 = c.totalInterest -
+      simFor(c, c.loan - 100000, d.ratePct, d.tenureMonths).totalInterest;
+    movers.push({ label: "Put ₹1 lakh more down", delta: e1 - c.emi,
+      note: "EMI becomes " + inr(e1) + " · saves " + inr(s1) + " interest" });
+  }
+  if (d.downPayment >= 100000) {
+    var e2 = emiFor(c.loan + 100000, d.ratePct, d.tenureMonths);
+    var s2 = simFor(c, c.loan + 100000, d.ratePct, d.tenureMonths)
+      .totalInterest - c.totalInterest;
+    movers.push({ label: "Put ₹1 lakh less down", delta: e2 - c.emi,
+      note: "EMI becomes " + inr(e2) + " · " + inr(s2) + " more interest" });
+  }
+  if (d.ratePct >= 0.5) {
+    var e3 = emiFor(c.loan, d.ratePct - 0.5, d.tenureMonths);
+    var s3 = c.totalInterest -
+      simFor(c, c.loan, d.ratePct - 0.5, d.tenureMonths).totalInterest;
+    movers.push({ label: "Rate 0.5% lower", delta: e3 - c.emi,
+      note: "at " + (d.ratePct - 0.5).toFixed(2) + "% instead of " +
+        d.ratePct.toFixed(2) + "% · saves " + inr(s3) + " interest" });
+  }
+  if (c.extraMonthlyEquivalent < 5000 && c.loan > 0) {
+    var step = 5000 * c.extraEveryMonths;
+    var withExtra = simulate(c.loan, d.ratePct, d.tenureMonths,
+      c.extraAmount + step, c.extraEveryMonths, c.activePrepayments,
+      d.prepayStrategy, d.prepayChargePct);
+    movers.push({
+      label: "Prepay " + inr(step) + " more " +
+        frequencyLabel(c.extraEveryMonths),
+      delta: 5000,
+      note: "saves " + inr(c.totalInterest - withExtra.totalInterest) +
+        " interest · loan ends " +
+        Math.max(c.sim.monthsTaken - withExtra.monthsTaken, 0) +
+        " months sooner" });
+  }
+  if (d.tenureMonths + 12 <= 84) {
+    var e4 = emiFor(c.loan, d.ratePct, d.tenureMonths + 12);
+    var s4 = simFor(c, c.loan, d.ratePct, d.tenureMonths + 12)
+      .totalInterest - c.totalInterest;
+    movers.push({
+      label: "Stretch tenure by a year (" + (d.tenureMonths + 12) / 12 +
+        " yrs)",
+      delta: e4 - c.emi,
+      note: s4 > 0 ? "but " + inr(s4) + " more interest overall"
+        : "interest barely changes with your prepayments" });
+  }
+  if (d.tenureMonths - 12 >= 24) {
+    var e5 = emiFor(c.loan, d.ratePct, d.tenureMonths - 12);
+    var s5 = c.totalInterest -
+      simFor(c, c.loan, d.ratePct, d.tenureMonths - 12).totalInterest;
+    movers.push({
+      label: "Shorten tenure by a year (" + (d.tenureMonths - 12) / 12 +
+        " yrs)",
+      delta: e5 - c.emi,
+      note: s5 > 0 ? "and saves " + inr(s5) + " in interest"
+        : "interest barely changes with your prepayments" });
+  }
+  el("moversList").innerHTML = movers.map(function (m) {
+    return "<div class='mover'><span style='min-width:0'>" +
+      "<span class='small medium' style='display:block'>" + esc(m.label) +
+      "</span><span class='xs dim' style='display:block'>" + esc(m.note) +
+      "</span></span><span class='mono small semibold' style='color:" +
+      (m.delta < 0 ? "var(--good)" : "var(--bad)") + ";flex-shrink:0'>" +
+      (m.delta < 0 ? "−" : "+") + inr(Math.abs(m.delta)) +
+      "/mo</span></div>";
+  }).join("");
+}
+
+function renderChart(c) {
+  el("chart").innerHTML = c.sim.yearly.map(function (y) {
+    var baseRow = c.baseline.yearly[y.year - 1];
+    var baseBalance = baseRow ? baseRow.balanceEnd : 0;
+    var barH = c.loan > 0
+      ? Math.max(y.balanceEnd / c.loan * 96, y.balanceEnd > 0 ? 3 : 0) : 0;
+    var baseH = c.loan > 0 ? baseBalance / c.loan * 96 : 0;
+    var vlab = y.balanceEnd >= 100000
+      ? (y.balanceEnd / 100000).toFixed(1) + "L"
+      : y.balanceEnd > 0 ? inr(y.balanceEnd) : "₹0";
+    var opacity = 0.35 + 0.65 * (c.loan > 0 ? y.balanceEnd / c.loan : 0);
+    return "<div class='col'><span class='vlab mono'>" + vlab + "</span>" +
+      "<div class='barwrap'><div class='bar' style='height:" + barH +
+      "px;opacity:" + opacity + "'></div>" +
+      (c.hasPrepayment && baseBalance > y.balanceEnd + 1
+        ? "<div class='dash' style='bottom:" + baseH + "px'></div>" : "") +
+      "</div><span class='vlab'>Yr " + y.year + "</span></div>";
+  }).join("");
+  el("chart").setAttribute("aria-label", c.sim.yearly.map(function (y) {
+    var baseRow = c.baseline.yearly[y.year - 1];
+    return "After year " + y.year + ": " + lakh(y.balanceEnd) +
+      (c.hasPrepayment
+        ? " with prepayments, " + lakh(baseRow ? baseRow.balanceEnd : 0) +
+          " without"
+        : "");
+  }).join(", "));
+  show("chartLegend", c.hasPrepayment);
+  setText("chartNote", "Early EMIs are mostly interest, so the balance " +
+    "falls slowly at first and faster later." +
+    (c.hasPrepayment
+      ? " Prepayments cut principal directly, which is why the balance " +
+        "drops faster."
+      : ""));
+  el("yearTableBody").innerHTML = c.sim.yearly.filter(function (y) {
+    return y.year * 12 - 11 <= Math.max(c.sim.monthsTaken, 1);
+  }).map(function (y) {
+    return "<tr><th scope='row' style='font-family:inherit;font-weight:500'>" +
+      y.year + "</th><td>" + inr(y.interest) + "</td><td>" +
+      (y.prepaid > 0 ? inr(y.prepaid) : "—") +
+      "</td><td class='semibold'>" + inr(y.balanceEnd) + "</td></tr>";
+  }).join("");
+}
+
+function buildExpenseList() {
+  el("expenseList").innerHTML = state.expenses.map(function (e) {
+    return "<div class='listrow'>" +
+      "<input type='text' class='boxed grow' maxlength='60' " +
+      "placeholder='Expense name' data-expense-label='" + esc(e.id) +
+      "' aria-label='Expense name " + esc(e.label || "(unnamed)") +
+      "' value='" + esc(e.label) + "'>" +
+      "<span class='inwrap amt'><span class='rs mono xs'>₹</span>" +
+      "<input type='text' inputmode='numeric' class='mono' placeholder='0' " +
+      "data-expense-amount='" + esc(e.id) +
+      "' aria-label='Monthly amount for " + esc(e.label || "expense") +
+      "' value='" + (e.amount === null ? "" : e.amount) + "'></span>" +
+      "<button type='button' class='x' data-action='remove-expense' " +
+      "data-id='" + esc(e.id) + "' aria-label='Remove " +
+      esc(e.label || "expense") + "'>×</button></div>";
+  }).join("");
+}
+
+function buildLumpList() {
+  el("lumpList").innerHTML = state.prepayments.map(function (p, i) {
+    return "<div style='margin-top:12px'><div class='listrow' " +
+      "style='margin-top:0'>" +
+      "<span class='inwrap grow'><span class='rs mono'>₹</span>" +
+      "<input type='text' inputmode='numeric' class='mono' " +
+      "placeholder='e.g. 200000' data-lump-amount='" + esc(p.id) +
+      "' aria-label='Lump-sum prepayment " + (i + 1) + " amount' value='" +
+      (p.amount === null ? "" : p.amount) + "'></span>" +
+      "<span class='small dim' style='flex-shrink:0'>after</span>" +
+      "<input type='text' inputmode='numeric' class='boxed mono month-in' " +
+      "placeholder='12' data-lump-month='" + esc(p.id) +
+      "' aria-label='Lump-sum prepayment " + (i + 1) + " month' value='" +
+      (p.month < 1 ? "" : p.month) + "'>" +
+      "<span class='small dim' style='flex-shrink:0'>mo</span>" +
+      "<button type='button' class='x' data-action='remove-lump' data-id='" +
+      esc(p.id) + "' aria-label='Remove lump-sum prepayment " + (i + 1) +
+      "'>×</button></div>" +
+      "<p class='xs dim' data-lump-note='" + esc(p.id) +
+      "' style='margin:4px 0 0'></p></div>";
+  }).join("");
+}
+
+function renderScenarios() {
+  if (scenarios.length === 0) {
+    el("scenarioList").innerHTML =
+      "<p class='small dim' style='margin-top:16px'>No scenarios saved " +
+      "yet.</p>";
+    return;
+  }
+  el("scenarioList").innerHTML = scenarios.map(function (s) {
+    var sd = normalize(s.data);
+    var sc = compute(sd);
+    var line = lakh(sd.carPrice) + " · " + lakh(sd.downPayment) +
+      " down · " + sd.ratePct.toFixed(2) + "% · " +
+      sd.tenureMonths / 12 + " yrs" +
+      (sc.extraAmount > 0
+        ? " · +" + inr(sc.extraAmount) +
+          frequencySuffix(sc.extraEveryMonths) + " extra" : "") +
+      (sc.sim.lumpPrepaid > 0
+        ? " · " + lakh(sc.sim.lumpPrepaid) + " lump-sum prepaid" : "") +
+      (sc.hasSalary
+        ? " · " + pct(sc.pctOfSalary) + " of salary · " +
+          pct(sc.pctOfLeftover) + " of leftover · " + inr(sc.remaining) +
+          " left"
+        : "");
+    var line2 = "Final cost <span class='mono semibold' " +
+      "style='color:var(--text)'>" + inr(sc.finalCost) +
+      "</span> · interest " + inr(sc.totalInterest) +
+      (sc.hasPrepayment && sc.netSaving > 0
+        ? " · <span class='medium good'>saves " + inr(sc.netSaving) +
+          "</span> by prepaying" +
+          (sc.monthsSaved > 0
+            ? ", done " + sc.monthsSaved + " mo early" : "")
+        : "");
+    return "<div class='scenario'><div class='row-between'>" +
+      "<p class='small semibold' style='margin:0;min-width:0;" +
+      "overflow:hidden;text-overflow:ellipsis;white-space:nowrap'>" +
+      esc(s.name) + "</p><p class='mono semibold' style='margin:0;" +
+      "flex-shrink:0'>" + inr(sc.emi) +
+      "<span class='xs dim' style='font-weight:400'>/mo</span></p></div>" +
+      "<p class='xs dim' style='margin:4px 0 0'>" + line + "</p>" +
+      "<p class='xs dim' style='margin:4px 0 0'>" + line2 + "</p>" +
+      "<div style='display:flex;gap:8px;margin-top:10px'>" +
+      "<button type='button' data-action='load-scenario' data-id='" + s.id +
+      "' aria-label='Load scenario " + esc(s.name) + "'>Load</button>" +
+      "<button type='button' class='x' data-action='delete-scenario' " +
+      "data-id='" + s.id + "' aria-label='Delete scenario " +
+      esc(s.name) + "'>Delete</button></div></div>";
+  }).join("");
+}
+
+function rebuildLists() {
+  buildExpenseList();
+  buildLumpList();
+  renderScenarios();
+}
+
+function patch(p) {
+  for (var k in p) state[k] = p[k];
+  state.downPayment = clamp(state.downPayment, 0, state.carPrice);
+  render();
+}
+function digitsOnly(v) { return v.replace(/[^\d]/g, ""); }
+function moneyOrNull(v) {
+  var d = digitsOnly(v);
+  return d === "" ? null : Number(d);
+}
+
+document.addEventListener("input", function (ev) {
+  var t = ev.target;
+  if (!t || !t.getAttribute) return;
+  var expenseLabel = t.getAttribute("data-expense-label");
+  var expenseAmount = t.getAttribute("data-expense-amount");
+  var lumpAmount = t.getAttribute("data-lump-amount");
+  var lumpMonth = t.getAttribute("data-lump-month");
+  if (expenseLabel) {
+    state.expenses.forEach(function (e) {
+      if (e.id === expenseLabel) e.label = t.value;
+    });
+    persist();
+    return;
+  }
+  if (expenseAmount) {
+    state.expenses.forEach(function (e) {
+      if (e.id === expenseAmount) e.amount = moneyOrNull(t.value);
+    });
+    render();
+    return;
+  }
+  if (lumpAmount) {
+    state.prepayments.forEach(function (p) {
+      if (p.id === lumpAmount) p.amount = moneyOrNull(t.value);
+    });
+    render();
+    return;
+  }
+  if (lumpMonth) {
+    var digits = digitsOnly(t.value);
+    state.prepayments.forEach(function (p) {
+      if (p.id === lumpMonth) {
+        p.month = digits === "" ? 0 : clamp(Number(digits), 1, 120);
+      }
+    });
+    render();
+    return;
+  }
+  switch (t.id) {
+    case "carPrice":
+      patch({ carPrice: moneyOrNull(t.value) || 0 }); break;
+    case "downPayment":
+      patch({ downPayment: moneyOrNull(t.value) || 0 }); break;
+    case "loanAmount":
+      patch({ downPayment: state.carPrice - (moneyOrNull(t.value) || 0) });
+      break;
+    case "ratePct": {
+      var n = Number(t.value);
+      if (t.value === "") patch({ ratePct: 0 });
+      else if (isFinite(n)) patch({ ratePct: clamp(n, 0, 30) });
+      break;
+    }
+    case "downSlider":
+      patch({ downPayment: Number(t.value) }); break;
+    case "rateSlider":
+      patch({ ratePct: Number(t.value) }); break;
+    case "tenureSlider":
+      patch({ tenureMonths: Number(t.value) }); break;
+    case "extraAmount":
+      patch({ extraMonthly: moneyOrNull(t.value) }); break;
+    case "chargeSlider":
+      patch({ prepayChargePct: Number(t.value) }); break;
+    case "salary":
+      patch({ salary: moneyOrNull(t.value) }); break;
+  }
+});
+
+document.addEventListener("click", function (ev) {
+  var t = ev.target;
+  while (t && t !== document && !(t.getAttribute &&
+      (t.getAttribute("data-action") || t.getAttribute("data-tenure") ||
+       t.getAttribute("data-freq") || t.getAttribute("data-strategy")))) {
+    t = t.parentNode;
+  }
+  if (!t || t === document || !t.getAttribute) return;
+  var tenure = t.getAttribute("data-tenure");
+  var freq = t.getAttribute("data-freq");
+  var strategy = t.getAttribute("data-strategy");
+  var action = t.getAttribute("data-action");
+  if (tenure) { patch({ tenureMonths: Number(tenure) }); return; }
+  if (freq) { patch({ extraEveryMonths: Number(freq) }); return; }
+  if (strategy) { patch({ prepayStrategy: strategy }); return; }
+  if (action === "tenure") {
+    patch({ tenureMonths: Number(t.getAttribute("data-months")) });
+  } else if (action === "quick-extra") {
+    patch({ extraMonthly: Number(t.getAttribute("data-amt")) });
+  } else if (action === "clear-extra") {
+    patch({ extraMonthly: null });
+  } else if (action === "remove-expense") {
+    var eid = t.getAttribute("data-id");
+    state.expenses = state.expenses.filter(function (e) {
+      return e.id !== eid;
+    });
+    buildExpenseList();
+    render();
+  } else if (action === "remove-lump") {
+    var pid = t.getAttribute("data-id");
+    state.prepayments = state.prepayments.filter(function (p) {
+      return p.id !== pid;
+    });
+    buildLumpList();
+    render();
+  } else if (action === "load-scenario") {
+    var sid = t.getAttribute("data-id");
+    for (var i = 0; i < scenarios.length; i++) {
+      if (String(scenarios[i].id) === sid) {
+        state = normalize(clone(scenarios[i].data));
+        rebuildLists();
+        render();
+        setStatus("Loaded “" + scenarios[i].name + "”.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        break;
+      }
+    }
+  } else if (action === "delete-scenario") {
+    var did = t.getAttribute("data-id");
+    scenarios = scenarios.filter(function (s) {
+      return String(s.id) !== did;
+    });
+    renderScenarios();
+    persist();
+  }
+});
+
+el("addExpense").addEventListener("click", function () {
+  state.expenses.push({ id: "exp-" + Date.now(), label: "", amount: null });
+  buildExpenseList();
+  render();
+});
+el("addLump").addEventListener("click", function () {
+  state.prepayments.push({
+    id: "prepay-" + Date.now(),
+    amount: null,
+    month: clamp(12 * (state.prepayments.length + 1), 1,
+      state.tenureMonths)
+  });
+  buildLumpList();
+  render();
+});
+el("saveScenario").addEventListener("click", function () {
+  var name = el("scenarioName").value.trim();
+  if (!name) {
+    setStatus("Give the scenario a name first — e.g. “Adventure+ L, " +
+      "5L down”.");
+    el("scenarioName").focus();
+    return;
+  }
+  scenarios.push({ id: Date.now(), name: name, data: clone(state) });
+  el("scenarioName").value = "";
+  renderScenarios();
+  persist();
+  setStatus("Saved scenario “" + name + "”.");
+});
+el("scenarioName").addEventListener("keydown", function (ev) {
+  if (ev.key === "Enter") el("saveScenario").click();
+});
+el("resetBtn").addEventListener("click", function () {
+  state = normalize(clone(INJECTED.data));
+  scenarios = clone(Array.isArray(INJECTED.scenarios)
+    ? INJECTED.scenarios : []);
+  rebuildLists();
+  render();
+  setStatus("Reset to the values this file was downloaded with.");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+rebuildLists();
+render();
+<\/script>
+</body>
+</html>
