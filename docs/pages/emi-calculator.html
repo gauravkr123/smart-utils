@@ -9,13 +9,13 @@
   color-scheme:light dark;
   --bg:#f4f6f5;--surface:#ffffff;--surface-alt:#e9efec;--text:#12211e;
   --dim:#5b6b68;--border:#d5dedb;--accent:#0b3b39;--on-accent:#ffffff;
-  --amber:#c77400;--good:#177245;--warn:#b25e09;--bad:#b42318;--radius:14px;
+  --amber:#c77400;--amber-soft:#f6e3c8;--good:#177245;--warn:#b25e09;--bad:#b42318;--radius:14px;
 }
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#0c1413;--surface:#16201e;--surface-alt:#1e2b28;--text:#e8f0ee;
     --dim:#9db3ae;--border:#2a3a37;--accent:#7fd1c4;--on-accent:#06231f;
-    --amber:#e8a33d;--good:#4cc38a;--warn:#e8a33d;--bad:#ff8a7a;
+    --amber:#e8a33d;--amber-soft:#3d2c12;--good:#4cc38a;--warn:#e8a33d;--bad:#ff8a7a;
   }
 }
 *{box-sizing:border-box}
@@ -142,87 +142,99 @@ thead th{font-size:12px;color:var(--dim);font-weight:500}
 footer{text-align:center;font-size:12px;color:var(--dim);margin-top:8px}
 footer button{margin-top:10px}
 .hidden{display:none!important}
+.jswarn{background:var(--amber-soft);border:1px solid var(--amber);
+  border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;
+  font-size:14px;line-height:1.5}
+.jswarn strong{display:block;margin-bottom:2px}
 .mt{margin-top:16px} .mt8{margin-top:8px} .mb0{margin-bottom:0}
 </style>
 </head>
 <body>
 <main>
+  <div class="jswarn" id="jsWarning" role="alert">
+    <strong>This preview is blocking JavaScript, so the calculator is frozen.</strong>
+    The numbers below are your saved values, but sliders and fields won’t
+    respond here — phone Files, Drive and chat previews often do this.
+    Open this file in a web browser instead (Chrome, Edge or Safari):
+    on a PC, double-click it; on a phone, use Share / “Open in” and pick
+    your browser. It then works fully offline.
+  </div>
 
   <!-- Hero -->
   <section class="card">
     <div class="hero-grid">
       <div>
         <p class="kicker">Monthly EMI</p>
-        <p class="big-emi mono" id="heroEmi">—</p>
-        <p class="small dim" id="heroLoanLine"></p>
-        <p class="small medium amber hidden" id="heroExtra"></p>
+        <p class="big-emi mono" id="heroEmi">₹26,860</p>
+        <p class="small dim" id="heroLoanLine">₹13 lakh loan · 8.80% · 60 months (5 years)</p>
+        <p class="small medium amber " id="heroExtra">+ ₹30,000 extra prepayment every 6 months (months 6, 12, 18, …) — averages ₹5,000/month; ₹56,860 total in payment months</p>
         <p class="small medium good hidden" id="heroEmiDrop"></p>
-        <p class="small medium good hidden" id="heroEarly"></p>
+        <p class="small medium good " id="heroEarly">Loan paid off in 4 yr 1 mo — 11 months early, saving ₹55,874 net</p>
 
-        <div id="allocWrap" class="hidden">
+        <div id="allocWrap" class="">
           <div class="alloc" role="img" id="allocBar" aria-label="">
-            <div id="allocExp" style="background:var(--surface-alt)"></div>
-            <div id="allocEmi" style="background:var(--amber)"></div>
-            <div id="allocRest" style="background:var(--accent)"></div>
+            <div id="allocExp" style="background:var(--surface-alt);width:79.16666666666666%"></div>
+            <div id="allocEmi" style="background:var(--amber);width:13.274937749962703%"></div>
+            <div id="allocRest" style="background:var(--accent);width:7.55839558337064%"></div>
           </div>
-          <div class="legend" id="allocLegend"></div>
+          <div class="legend" id="allocLegend"><span><span class='sw' style='background:var(--surface-alt);border:1px solid var(--border)'></span>Expenses ₹1,90,000</span><span><span class='sw' style='background:var(--amber)'></span>EMI + extra (avg) ₹31,860/mo avg</span><span><span class='sw' style='background:var(--accent)'></span>Left ₹18,140</span></div>
           <p class="xs medium bad hidden" id="allocOverflow"></p>
         </div>
 
         <div class="stats">
           <div>
             <p class="stat-label">% of salary</p>
-            <p class="stat-value mono" id="statPctSalary">—</p>
+            <p class="stat-value mono" id="statPctSalary">13.3%</p>
           </div>
           <div>
             <p class="stat-label">% of leftover</p>
-            <p class="stat-value mono" id="statPctLeftover">—</p>
-            <p class="stat-sub" id="statLeftoverSub"></p>
+            <p class="stat-value mono" id="statPctLeftover">63.7%</p>
+            <p class="stat-sub" id="statLeftoverSub">leftover ₹50,000</p>
           </div>
           <div>
-            <p class="stat-label" id="statLeftLabel">Left after EMI</p>
-            <p class="stat-value mono" id="statLeft">—</p>
-            <p class="stat-sub" id="statLeftSub"></p>
+            <p class="stat-label" id="statLeftLabel">Left after EMI + extra</p>
+            <p class="stat-value mono" id="statLeft">₹18,140</p>
+            <p class="stat-sub" id="statLeftSub">per month on average · −₹6,860 in payment months</p>
           </div>
         </div>
 
         <p class="small" style="margin-top:16px">
-          <span class="dot" id="verdictDot"></span><span id="verdictText"></span>
+          <span class="dot" id="verdictDot" style="background:var(--warn)"></span><span id="verdictText"><span class='semibold'>Tight.</span> <span class='dim'>The EMI + averaged extra prepayment takes 63.7% of your leftover money. Only ₹18,140 a month on average stays free — one bad month would pinch.</span></span>
         </p>
       </div>
 
       <div class="levers">
         <div class="row-between">
           <label class="lab" for="downSlider">Down payment</label>
-          <span class="mono semibold" id="downLabel"></span>
+          <span class="mono semibold" id="downLabel">₹8 lakh <span class='xs dim' style='font-weight:400'>(38% of price)</span></span>
         </div>
         <input type="range" id="downSlider" aria-label="Down payment slider"
-               min="0" step="10000">
+               min="0" max="2100000" step="10000" value="800000">
         <div class="row-between xs dim">
-          <span>₹0</span><span id="downLoanLabel"></span><span id="downPriceLabel"></span>
+          <span>₹0</span><span id="downLoanLabel">Loan ₹13 lakh</span><span id="downPriceLabel">₹21 lakh</span>
         </div>
 
         <p class="lab" style="margin:20px 0 0">Tenure</p>
         <div class="btnrow c5" id="tenureBtns" role="group" aria-label="Tenure in years">
-          <button type="button" data-tenure="36">3 yr</button>
-          <button type="button" data-tenure="48">4 yr</button>
-          <button type="button" data-tenure="60">5 yr</button>
-          <button type="button" data-tenure="72">6 yr</button>
-          <button type="button" data-tenure="84">7 yr</button>
+          <button type="button" data-tenure="36" class="">3 yr</button>
+          <button type="button" data-tenure="48" class="">4 yr</button>
+          <button type="button" data-tenure="60" class="active">5 yr</button>
+          <button type="button" data-tenure="72" class="">6 yr</button>
+          <button type="button" data-tenure="84" class="">7 yr</button>
         </div>
-        <p class="xs dim" id="heroInterest"></p>
+        <p class="xs dim" id="heroInterest">Total interest over the loan: <span class='mono medium' style='color:var(--text)'>₹2,55,717</span> (<span class='medium good'>₹55,874 saved</span> by prepaying, vs ₹3,11,591 without)</p>
       </div>
     </div>
 
     <div class="final">
       <div style="min-width:0">
         <p class="kicker">Final cost of buying the car</p>
-        <p class="small mono dim" id="finalBreakdown" style="margin:8px 0 0"></p>
-        <p class="small dim" id="finalOver" style="margin:4px 0 0"></p>
+        <p class="small mono dim" id="finalBreakdown" style="margin:8px 0 0">Down payment ₹8,00,000 + Loan ₹13,00,000 + Interest ₹2,55,717</p>
+        <p class="small dim" id="finalOver" style="margin:4px 0 0">That’s ₹2,55,717 over the ₹21 lakh on-road price. Without prepayments it would be ₹24,11,591 — prepaying saves you ₹55,874.</p>
       </div>
       <div>
-        <p class="final-cost mono" id="finalCost">—</p>
-        <p class="small dim" id="finalLakh" style="text-align:right;margin:0"></p>
+        <p class="final-cost mono" id="finalCost">₹23,55,717</p>
+        <p class="small dim" id="finalLakh" style="text-align:right;margin:0">₹23.56 lakh all-in</p>
       </div>
     </div>
   </section>
@@ -237,28 +249,28 @@ footer button{margin-top:10px}
             <span class="lab">On-road price</span>
             <span class="inwrap"><span class="rs mono">₹</span>
               <input type="text" inputmode="numeric" id="carPrice" class="mono"
-                     aria-label="On-road price"></span>
-            <span class="hint" id="carPriceHint"></span>
+                     aria-label="On-road price" value="2100000"></span>
+            <span class="hint" id="carPriceHint">₹21 lakh</span>
           </label>
           <label class="field">
             <span class="lab">Down payment</span>
             <span class="inwrap"><span class="rs mono">₹</span>
               <input type="text" inputmode="numeric" id="downPayment" class="mono"
-                     aria-label="Down payment"></span>
-            <span class="hint" id="downHint"></span>
+                     aria-label="Down payment" value="800000"></span>
+            <span class="hint" id="downHint">38.1% of the price</span>
           </label>
           <label class="field">
             <span class="lab">Loan amount</span>
             <span class="inwrap"><span class="rs mono">₹</span>
               <input type="text" inputmode="numeric" id="loanAmount" class="mono"
-                     aria-label="Loan amount"></span>
+                     aria-label="Loan amount" value="1300000"></span>
             <span class="hint">Editing this adjusts the down payment</span>
           </label>
           <label class="field">
             <span class="lab">Interest rate (% per year)</span>
             <span class="inwrap">
               <input type="text" inputmode="decimal" id="ratePct" class="mono"
-                     aria-label="Interest rate percent per year">
+                     aria-label="Interest rate percent per year" value="8.8">
               <span class="rs mono">%</span></span>
             <span class="hint">Use the rate your bank quotes you</span>
           </label>
@@ -266,26 +278,26 @@ footer button{margin-top:10px}
         <div class="mt">
           <div class="row-between">
             <label class="lab" for="rateSlider">Rate</label>
-            <span class="mono small semibold" id="rateLabel"></span>
+            <span class="mono small semibold" id="rateLabel">8.80%</span>
           </div>
           <input type="range" id="rateSlider" aria-label="Interest rate slider"
-                 min="6.5" max="15" step="0.05">
+                 min="6.5" max="15" step="0.05" value="8.8">
         </div>
         <div>
           <div class="row-between">
             <label class="lab" for="tenureSlider">Tenure</label>
-            <span class="mono small semibold" id="tenureLabel"></span>
+            <span class="mono small semibold" id="tenureLabel">60 months</span>
           </div>
           <input type="range" id="tenureSlider" aria-label="Tenure in months slider"
-                 min="12" max="84" step="6">
+                 min="12" max="84" step="6" value="60">
         </div>
         <dl class="sum">
-          <div><dt>You borrow</dt><dd class="mono" id="sumBorrow"></dd></div>
-          <div><dt>Total interest</dt><dd class="mono" id="sumInterest"></dd></div>
-          <div><dt>Total repaid to bank</dt><dd class="mono" id="sumRepaid"></dd></div>
-          <div><dt>Final cost of car</dt><dd class="mono" id="sumFinal"></dd></div>
+          <div><dt>You borrow</dt><dd class="mono" id="sumBorrow">₹13 lakh</dd></div>
+          <div><dt>Total interest</dt><dd class="mono" id="sumInterest">₹2.56 lakh</dd></div>
+          <div><dt>Total repaid to bank</dt><dd class="mono" id="sumRepaid">₹15.56 lakh</dd></div>
+          <div><dt>Final cost of car</dt><dd class="mono" id="sumFinal">₹23.56 lakh</dd></div>
         </dl>
-        <p class="xs dim" id="sumFinalFormula" style="text-align:center"></p>
+        <p class="xs dim" id="sumFinalFormula" style="text-align:center">Final cost = down payment ₹8 lakh + loan ₹13 lakh + interest ₹2.56 lakh</p>
       </section>
 
       <!-- Prepayments -->
@@ -298,19 +310,19 @@ footer button{margin-top:10px}
         <p class="lab" style="margin:16px 0 0">Recurring extra prepayment</p>
         <div class="btnrow c3" id="freqBtns" role="group"
              aria-label="How often the extra prepayment is made">
-          <button type="button" data-freq="1">Every month</button>
-          <button type="button" data-freq="2">Every 2 months</button>
-          <button type="button" data-freq="3">Every 3 months</button>
-          <button type="button" data-freq="4">Every 4 months</button>
-          <button type="button" data-freq="6">Every 6 months</button>
-          <button type="button" data-freq="12">Every year</button>
+          <button type="button" data-freq="1" class="">Every month</button>
+          <button type="button" data-freq="2" class="">Every 2 months</button>
+          <button type="button" data-freq="3" class="">Every 3 months</button>
+          <button type="button" data-freq="4" class="">Every 4 months</button>
+          <button type="button" data-freq="6" class="active">Every 6 months</button>
+          <button type="button" data-freq="12" class="">Every year</button>
         </div>
         <label class="field" style="margin-top:12px">
-          <span class="lab" id="extraLabel">Extra payment every month</span>
+          <span class="lab" id="extraLabel">Extra payment every 6 months</span>
           <span class="inwrap"><span class="rs mono">₹</span>
             <input type="text" inputmode="numeric" id="extraAmount" class="mono"
-                   aria-label="Extra prepayment amount"></span>
-          <span class="hint" id="extraHint"></span>
+                   aria-label="Extra prepayment amount" value="30000"></span>
+          <span class="hint" id="extraHint">Paid in months 6, 12, 18, … · averages ₹5,000/month · ₹56,860 total in payment months (EMI ₹26,860 + extra)</span>
         </label>
         <div class="chips" id="extraQuick"></div>
 
@@ -324,13 +336,13 @@ footer button{margin-top:10px}
         <p class="lab" style="margin:20px 0 0">When you make a lump-sum prepayment</p>
         <div class="btnrow c2" id="strategyBtns" role="group"
              aria-label="Lump-sum prepayment strategy">
-          <button type="button" class="strat" data-strategy="tenure">
+          <button type="button" class="strat active" data-strategy="tenure">
             <span class="t">Finish early</span>
-            <span class="s" id="stratTenureSub"></span>
+            <span class="s" id="stratTenureSub">EMI stays ₹26,860, tenure shrinks — saves the most interest</span>
           </button>
-          <button type="button" class="strat" data-strategy="emi">
+          <button type="button" class="strat " data-strategy="emi">
             <span class="t">Lower the EMI</span>
-            <span class="s" id="stratEmiSub"></span>
+            <span class="s" id="stratEmiSub">Tenure stays 60 months, EMI is recalculated down</span>
           </button>
         </div>
         <p class="xs dim">Recurring extra payments always shorten the loan.
@@ -339,11 +351,11 @@ footer button{margin-top:10px}
         <div class="mt">
           <div class="row-between">
             <label class="lab" for="chargeSlider">Prepayment charge</label>
-            <span class="mono small semibold" id="chargeLabel"></span>
+            <span class="mono small semibold" id="chargeLabel">0.0%</span>
           </div>
           <input type="range" id="chargeSlider"
                  aria-label="Prepayment charge percent slider"
-                 min="0" max="5" step="0.5">
+                 min="0" max="5" step="0.5" value="0">
           <p class="xs dim" style="margin-top:0">If your bank levies a charge on the
             prepaid amount, set it here — leave at 0 if there is none. Check your
             loan agreement.</p>
@@ -359,23 +371,24 @@ footer button{margin-top:10px}
           <span class="lab">Monthly take-home salary</span>
           <span class="inwrap"><span class="rs mono">₹</span>
             <input type="text" inputmode="numeric" id="salary" class="mono"
-                   placeholder="e.g. 150000" aria-label="Monthly take-home salary"></span>
-          <span class="hint" id="salaryHint"></span>
+                   placeholder="e.g. 150000" aria-label="Monthly take-home salary"
+                   value="240000"></span>
+          <span class="hint" id="salaryHint">₹2,40,000 a month</span>
         </label>
         <p class="lab" style="margin:20px 0 0">Monthly expenses</p>
-        <div id="expenseList"></div>
+        <div id="expenseList"><div class='listrow'><input type='text' class='boxed grow' maxlength='60' placeholder='Expense name' data-expense-label='rent' aria-label='Expense name Rent / home loan' value='Rent / home loan'><span class='inwrap amt'><span class='rs mono xs'>₹</span><input type='text' inputmode='numeric' class='mono' placeholder='0' data-expense-amount='rent' aria-label='Monthly amount for Rent / home loan' value='40000'></span><button type='button' class='x' data-action='remove-expense' data-id='rent' aria-label='Remove Rent / home loan'>×</button></div><div class='listrow'><input type='text' class='boxed grow' maxlength='60' placeholder='Expense name' data-expense-label='food' aria-label='Expense name Groceries &amp; food' value='Groceries &amp; food'><span class='inwrap amt'><span class='rs mono xs'>₹</span><input type='text' inputmode='numeric' class='mono' placeholder='0' data-expense-amount='food' aria-label='Monthly amount for Groceries &amp; food' value='10000'></span><button type='button' class='x' data-action='remove-expense' data-id='food' aria-label='Remove Groceries &amp; food'>×</button></div><div class='listrow'><input type='text' class='boxed grow' maxlength='60' placeholder='Expense name' data-expense-label='travel' aria-label='Expense name Travel &amp; fuel' value='Travel &amp; fuel'><span class='inwrap amt'><span class='rs mono xs'>₹</span><input type='text' inputmode='numeric' class='mono' placeholder='0' data-expense-amount='travel' aria-label='Monthly amount for Travel &amp; fuel' value=''></span><button type='button' class='x' data-action='remove-expense' data-id='travel' aria-label='Remove Travel &amp; fuel'>×</button></div><div class='listrow'><input type='text' class='boxed grow' maxlength='60' placeholder='Expense name' data-expense-label='bills' aria-label='Expense name Bills &amp; subscriptions' value='Bills &amp; subscriptions'><span class='inwrap amt'><span class='rs mono xs'>₹</span><input type='text' inputmode='numeric' class='mono' placeholder='0' data-expense-amount='bills' aria-label='Monthly amount for Bills &amp; subscriptions' value='10000'></span><button type='button' class='x' data-action='remove-expense' data-id='bills' aria-label='Remove Bills &amp; subscriptions'>×</button></div><div class='listrow'><input type='text' class='boxed grow' maxlength='60' placeholder='Expense name' data-expense-label='emis' aria-label='Expense name Existing EMIs' value='Existing EMIs'><span class='inwrap amt'><span class='rs mono xs'>₹</span><input type='text' inputmode='numeric' class='mono' placeholder='0' data-expense-amount='emis' aria-label='Monthly amount for Existing EMIs' value='10000'></span><button type='button' class='x' data-action='remove-expense' data-id='emis' aria-label='Remove Existing EMIs'>×</button></div><div class='listrow'><input type='text' class='boxed grow' maxlength='60' placeholder='Expense name' data-expense-label='car-running' aria-label='Expense name Car fuel &amp; running (est.)' value='Car fuel &amp; running (est.)'><span class='inwrap amt'><span class='rs mono xs'>₹</span><input type='text' inputmode='numeric' class='mono' placeholder='0' data-expense-amount='car-running' aria-label='Monthly amount for Car fuel &amp; running (est.)' value=''></span><button type='button' class='x' data-action='remove-expense' data-id='car-running' aria-label='Remove Car fuel &amp; running (est.)'>×</button></div><div class='listrow'><input type='text' class='boxed grow' maxlength='60' placeholder='Expense name' data-expense-label='other' aria-label='Expense name Everything else' value='Everything else'><span class='inwrap amt'><span class='rs mono xs'>₹</span><input type='text' inputmode='numeric' class='mono' placeholder='0' data-expense-amount='other' aria-label='Monthly amount for Everything else' value=''></span><button type='button' class='x' data-action='remove-expense' data-id='other' aria-label='Remove Everything else'>×</button></div><div class='listrow'><input type='text' class='boxed grow' maxlength='60' placeholder='Expense name' data-expense-label='exp-1798101947833' aria-label='Expense name SIP' value='SIP'><span class='inwrap amt'><span class='rs mono xs'>₹</span><input type='text' inputmode='numeric' class='mono' placeholder='0' data-expense-amount='exp-1798101947833' aria-label='Monthly amount for SIP' value='120000'></span><button type='button' class='x' data-action='remove-expense' data-id='exp-1798101947833' aria-label='Remove SIP'>×</button></div></div>
         <button type="button" id="addExpense" style="margin-top:12px">
           + Add expense</button>
         <dl class="totals mono">
-          <div><dt>Total expenses</dt><dd id="expTotal"></dd></div>
-          <div><dt>Leftover before EMI</dt><dd id="expLeftover"></dd></div>
-          <div><dt>EMI</dt><dd class="amber" id="expEmi"></dd></div>
-          <div id="expExtraRow" class="hidden">
-            <dt id="expExtraLabel"></dt><dd class="amber" id="expExtraVal"></dd></div>
-          <div class="rule"><dt id="expLeftLabel">Left after EMI</dt>
-            <dd id="expLeft"></dd></div>
-          <div id="expPayRow" class="hidden">
-            <dt id="expPayLabel"></dt><dd id="expPayVal"></dd></div>
+          <div><dt>Total expenses</dt><dd id="expTotal">₹1,90,000</dd></div>
+          <div><dt>Leftover before EMI</dt><dd id="expLeftover">₹50,000</dd></div>
+          <div><dt>EMI</dt><dd class="amber" id="expEmi">− ₹26,860</dd></div>
+          <div id="expExtraRow" class="">
+            <dt id="expExtraLabel">Extra prepayment (₹30,000 every 6 months, averaged)</dt><dd class="amber" id="expExtraVal">− ₹5,000/mo</dd></div>
+          <div class="rule"><dt id="expLeftLabel">Left after EMI + extra (average month)</dt>
+            <dd id="expLeft">₹18,140</dd></div>
+          <div id="expPayRow" class="">
+            <dt id="expPayLabel">Left in a payment month (months 6, 12, 18, …)</dt><dd id="expPayVal">−₹6,860</dd></div>
         </dl>
       </section>
     </div>
@@ -434,6 +447,28 @@ footer button{margin-top:10px}
 </main>
 <script>
 "use strict";
+/* If this script is running at all, JavaScript is not blocked: hide the
+   frozen-preview warning. If anything later throws, show it again with an
+   explanation rather than leaving a silently frozen page. */
+function showJsWarning(msg) {
+  try {
+    var w = document.getElementById("jsWarning");
+    if (w) {
+      if (msg) w.innerHTML = msg;
+      w.style.display = "";
+    }
+  } catch (e) { /* ignore */ }
+}
+try {
+  var jsWarningEl = document.getElementById("jsWarning");
+  if (jsWarningEl) jsWarningEl.style.display = "none";
+  window.addEventListener("error", function () {
+    showJsWarning("<strong>Something went wrong in this copy of the " +
+      "calculator.</strong> The numbers shown may not update. Re-download " +
+      "it from the EMI Calculator and open the fresh file in a web " +
+      "browser (Chrome, Edge or Safari).");
+  });
+} catch (e) { /* ignore */ }
 var INJECTED = {"data":{"carPrice":2100000,"downPayment":800000,"ratePct":8.8,"tenureMonths":60,"salary":240000,"expenses":[{"amount":40000,"id":"rent","label":"Rent / home loan"},{"amount":10000,"id":"food","label":"Groceries & food"},{"amount":null,"id":"travel","label":"Travel & fuel"},{"amount":10000,"id":"bills","label":"Bills & subscriptions"},{"amount":10000,"id":"emis","label":"Existing EMIs"},{"amount":null,"id":"car-running","label":"Car fuel & running (est.)"},{"amount":null,"id":"other","label":"Everything else"},{"amount":120000,"id":"exp-1798101947833","label":"SIP"}],"extraMonthly":30000,"extraEveryMonths":6,"prepayments":[],"prepayStrategy":"tenure","prepayChargePct":0},"scenarios":[]};
 var STORAGE_KEY = "emi-calculator-offline-v1";
 var TENURE_CHOICES = [36, 48, 60, 72, 84];
@@ -1466,8 +1501,15 @@ el("resetBtn").addEventListener("click", function () {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-rebuildLists();
-render();
+try {
+  rebuildLists();
+  render();
+} catch (err) {
+  showJsWarning("<strong>Something went wrong starting this copy of the " +
+    "calculator.</strong> The numbers below are your saved values, but " +
+    "they won’t update. Re-download it from the EMI Calculator and open " +
+    "the fresh file in a web browser (Chrome, Edge or Safari).");
+}
 <\/script>
 </body>
 </html>
