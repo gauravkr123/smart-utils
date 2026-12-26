@@ -376,6 +376,37 @@ value="240000"></span>
 </section>
 </div>
 <div>
+<section class="card" id="fd-panel">
+<h2>If the loan amount sat in an FD</h2>
+<p class="small dim" style="margin-top:0">Instead of borrowing, imagine the
+same amount is put in a fixed deposit for the loan's tenure. Here is what it
+nets after tax.</p>
+<div class="fields2">
+<label class="field">
+<span class="lab">FD interest rate (% per year)</span>
+<span class="inwrap">
+<input type="text" inputmode="decimal" id="fdRate" class="mono"
+aria-label="FD interest rate percent per year" value="7">
+<span class="rs mono">%</span></span>
+<span class="hint">Compounded quarterly, cumulative FD</span>
+</label>
+<label class="field">
+<span class="lab">Other taxable income per year</span>
+<span class="inwrap"><span class="rs mono">₹</span>
+<input type="text" inputmode="numeric" id="fdIncome" class="mono"
+aria-label="Yearly taxable income excluding FD interest" value="1500000"></span>
+<span class="hint" id="fdIncomeHint">After standard deduction and other deductions</span>
+</label>
+</div>
+<input type="range" id="fdRateSlider" aria-label="FD rate slider"
+min="3" max="10" step="0.05" value="7">
+<p class="lab" style="margin:12px 0 0">Tax regime</p>
+<div class="btnrow c2" role="group" aria-label="Tax regime">
+<button type="button" data-action="fd-regime" data-regime="new" class="active">New regime</button>
+<button type="button" data-action="fd-regime" data-regime="old" class="">Old regime</button>
+</div>
+<div id="fdResult"></div>
+</section>
 <section class="card">
 <h2>Same loan, different tenure</h2>
 <div id="tenureCompare"></div>
@@ -463,7 +494,8 @@ expenses: [
 { id: "other", label: "Everything else", amount: null }
 ],
 extraMonthly: null, extraEveryMonths: 1, prepayments: [],
-prepayStrategy: "tenure", prepayChargePct: 0
+prepayStrategy: "tenure", prepayChargePct: 0,
+fdRatePct: 7, fdIncome: 1500000, fdRegime: "new"
 };
 function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -521,6 +553,9 @@ month: Math.round(toNum(p.month, 0))
 });
 }
 out.prepayStrategy = d.prepayStrategy === "emi" ? "emi" : "tenure";
+out.fdRatePct = clamp(toNum(d.fdRatePct, DEFAULTS.fdRatePct), 0, 20);
+out.fdIncome = Math.max(toNum(d.fdIncome, DEFAULTS.fdIncome), 0);
+out.fdRegime = d.fdRegime === "old" ? "old" : "new";
 out.downPayment = clamp(out.downPayment, 0, out.carPrice);
 return out;
 }
@@ -1052,7 +1087,100 @@ c.hasSalary && c.remainingInPaymentMonth < 0 ? "var(--bad)" : "";
 renderTenureCompare(c);
 renderMovers(c);
 renderChart(c);
+renderFd(c);
 persist();
+}
+/* FD comparison. Slabs are FY 2025-26 with 4% cess; surcharge ignored. */
+var FD_SLABS = {
+new: [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15],
+[2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]],
+old: [[250000, 0], [500000, 0.05], [1000000, 0.20], [Infinity, 0.30]]
+};
+function slabTax(income, regime) {
+var slabs = FD_SLABS[regime], tax = 0, lo = 0;
+for (var i = 0; i < slabs.length && income > lo; i++) {
+tax += (Math.min(income, slabs[i][0]) - lo) * slabs[i][1];
+lo = slabs[i][0];
+}
+if (regime === "new") {
+if (income <= 1200000) tax = 0;
+else tax = Math.min(tax, income - 1200000);
+} else if (income <= 500000) {
+tax = 0;
+}
+return tax * 1.04;
+}
+/* Interest accrues quarterly-compounded; each 12-month block is taxed at
+the slab rate it adds to the other income, and the tax is paid out of
+the FD at the end of that block. */
+function fdSimulate(principal, ratePct, months, income, regime) {
+var g = Math.pow(1 + ratePct / 400, 1 / 3) - 1;
+var bal = principal, block = 0, gross = 0, tax = 0, tds = 0;
+for (var m = 1; m <= months; m++) {
+var gi = bal * g;
+bal += gi; block += gi; gross += gi;
+if (m % 12 === 0 || m === months) {
+var t = slabTax(income + block, regime) - slabTax(income, regime);
+bal -= t; tax += t;
+if (block > 50000) tds += block * 0.10;
+block = 0;
+}
+}
+return { maturity: bal, gross: gross, tax: tax, tds: tds, net: bal - principal };
+}
+function renderFd(c) {
+var d = state, box = el("fdResult");
+setInput("fdRate", String(d.fdRatePct));
+setInput("fdIncome", d.fdIncome ? String(d.fdIncome) : "");
+el("fdRateSlider").value = d.fdRatePct;
+setText("fdIncomeHint", d.fdIncome ? inr(d.fdIncome) + " a year" :
+"After standard deduction and other deductions");
+var btns = document.querySelectorAll("[data-regime]");
+for (var i = 0; i < btns.length; i++) {
+btns[i].classList.toggle("active",
+btns[i].getAttribute("data-regime") === d.fdRegime);
+}
+if (c.loan <= 0) {
+box.innerHTML = "<p class='resultbox small dim'>There is no loan amount, " +
+"so there is nothing to put in an FD.</p>";
+return;
+}
+var f = fdSimulate(c.loan, d.fdRatePct, d.tenureMonths, d.fdIncome, d.fdRegime);
+var untaxed = c.loan * Math.pow(1 + d.fdRatePct / 400, d.tenureMonths / 3) - c.loan;
+var postYield = (Math.pow(f.maturity / c.loan, 12 / d.tenureMonths) - 1) * 100;
+var taxPct = f.gross > 0 ? f.tax / f.gross * 100 : 0;
+var diff = f.net - c.totalInterest;
+var tdsGap = f.tax - f.tds;
+box.innerHTML = "<div class='resultbox'><div class='resultgrid'>" +
+"<div><p class='stat-label'>FD matures at</p>" +
+"<p class='stat-value mono good' style='font-size:24px'>" +
+inr(f.maturity) + "</p><p class='stat-sub'>after " +
+monthsLabel(d.tenureMonths) + ", tax paid each year</p></div>" +
+"<div><p class='stat-label'>Net interest earned</p>" +
+"<p class='stat-value mono' style='font-size:24px'>" + inr(f.net) +
+"</p><p class='stat-sub'>" + inr(f.gross) + " gross − " + inr(f.tax) +
+" tax</p></div>" +
+"<div><p class='stat-label'>Tax on the interest</p>" +
+"<p class='stat-value mono' style='font-size:20px'>" + inr(f.tax) +
+"</p><p class='stat-sub'>" + taxPct.toFixed(1) + "% of the interest · " +
+"banks deduct " + inr(f.tds) + " TDS</p></div>" +
+"<div><p class='stat-label'>Post-tax yield</p>" +
+"<p class='stat-value mono' style='font-size:20px'>" +
+postYield.toFixed(2) + "%</p><p class='stat-sub'>a year vs " +
+d.fdRatePct.toFixed(2) + "% quoted</p></div></div>" +
+"<p class='small' style='border-top:1px solid var(--border);" +
+"padding-top:12px;margin-bottom:0'>The loan costs " + inr(c.totalInterest) +
+" in interest. The FD would earn " + inr(f.net) + " after tax, so it " +
+(diff >= 0 ? "covers the interest with <span class='mono semibold' " +
+"style='color:var(--good)'>" + inr(diff) + "</span> to spare."
+: "falls short of it by <span class='mono semibold' " +
+"style='color:var(--bad)'>" + inr(-diff) + "</span>.") + "</p>" +
+"<p class='xs dim' style='margin-bottom:0'>" + (tdsGap > 0
+? "TDS (10% once a bank's interest passes ₹50,000 a year) is less than " +
+"the tax due, so about " + inr(tdsGap) + " is payable when you file."
+: "TDS exceeds the tax due by " + inr(-tdsGap) + "; claim it back as a " +
+"refund when you file.") + " Without tax the FD would earn " +
+inr(untaxed) + ". Surcharge is not included.</p></div>";
 }
 function renderPrepayResult(c) {
 var d = state;
@@ -1437,6 +1565,16 @@ case "tenureSlider":
 patch({ tenureMonths: Number(t.value) }); break;
 case "extraAmount":
 patch({ extraMonthly: moneyOrNull(t.value) }); break;
+case "fdRate": {
+var fr = Number(t.value);
+if (t.value === "") patch({ fdRatePct: 0 });
+else if (isFinite(fr)) patch({ fdRatePct: clamp(fr, 0, 20) });
+break;
+}
+case "fdRateSlider":
+patch({ fdRatePct: Number(t.value) }); break;
+case "fdIncome":
+patch({ fdIncome: moneyOrNull(t.value) || 0 }); break;
 case "chargeSlider":
 patch({ prepayChargePct: Number(t.value) }); break;
 case "salary":
@@ -1465,6 +1603,8 @@ if (freq) { patch({ extraEveryMonths: Number(freq) }); return; }
 if (strategy) { patch({ prepayStrategy: strategy }); return; }
 if (action === "tenure") {
 patch({ tenureMonths: Number(t.getAttribute("data-months")) });
+} else if (action === "fd-regime") {
+patch({ fdRegime: t.getAttribute("data-regime") });
 } else if (action === "quick-extra") {
 patch({ extraMonthly: Number(t.getAttribute("data-amt")) });
 } else if (action === "clear-extra") {
